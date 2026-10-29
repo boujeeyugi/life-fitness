@@ -37,8 +37,8 @@
 .lanes { --ecg-x: 4.85rem; --ecg-y: 8rem; }
 .ecg.hero-ecg, .ecg.hero-ecg-v { --ecg-o: 0.75; color: var(--ink); }
 .ecg.lane-ecg, .ecg.lane-ecg-v { --ecg-o: 0.75; color: var(--on-fill); }
-/* Mobile: lanes are rows, so the line runs down through all three, 1rem clear of the arrows; the R peak (~23 px,
-   pointing at the text) stays inside the body padding. */
+/* Mobile: lanes are rows, so the line runs down through all three, ~21 px clear of the arrows (the S dip toward them
+   ~10 px); the R peak (~23 px, pointing at the text) stays inside the body padding. */
 .ecg.hero-ecg, .ecg.lane-ecg { display: none; }
 .ecg.hero-ecg-v, .ecg.lane-ecg-v { --ecg-s: 0.5; position: absolute; top: 0; bottom: 0; right: calc(var(--ecg-x) - var(--ecg-h) * 34 / 90); }
 @media (max-width: 899.98px) { .lane-body { padding-right: 1.75rem; } }
