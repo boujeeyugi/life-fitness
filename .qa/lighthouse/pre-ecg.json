@@ -1,0 +1,29 @@
+{
+ "/": {
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 2110,
+  "cls": 0.015,
+  "tbt": 0
+ },
+ "/miscare/": {
+  "performance": 100,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 1804,
+  "cls": 0,
+  "tbt": 0
+ },
+ "/ru/": {
+  "performance": 99,
+  "accessibility": 100,
+  "best-practices": 100,
+  "seo": 100,
+  "lcp": 2258,
+  "cls": 0.011,
+  "tbt": 0
+ }
+}
