@@ -1,0 +1,1214 @@
+[
+ {
+  "page": "/energie/",
+  "kind": "trial",
+  "param": "trial_energie",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/energie/",
+  "kind": "trial",
+  "param": "trial_energie",
+  "cls": "btn btn-on"
+ },
+ {
+  "page": "/energie/",
+  "kind": "class",
+  "param": "circuit_ma_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/energie/",
+  "kind": "class",
+  "param": "box_ma_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/energie/",
+  "kind": "class",
+  "param": "functional_jo_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/energie/",
+  "kind": "class",
+  "param": "interval_jo_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/energie/",
+  "kind": "class",
+  "param": "box_jo_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/energie/",
+  "kind": "class",
+  "param": "step_vi_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/energie/",
+  "kind": "plan",
+  "param": "abon_12luni",
+  "cls": "btn btn-primary plan-cta"
+ },
+ {
+  "page": "/energie/",
+  "kind": "plan",
+  "param": "abon_grup10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/energie/",
+  "kind": "trial",
+  "param": "trial_energie",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/energie/",
+  "kind": "trial",
+  "param": "trial_energie",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "pilates_lu_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "glutes_lu_1000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "taichi_lu_1100",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "fitball_lu_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "yoga_lu_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "totalbody_lu_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "pilates_lu_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "pilates_ma_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "gymkids_ma_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "core_ma_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "circuit_ma_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "box_ma_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "stretching_ma_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "pilates_mi_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "abs_mi_1000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "taichi_mi_1100",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "bodysculpt_mi_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "yoga_mi_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "upperbody_mi_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "yogalates_mi_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "pilates_jo_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "gymkids_jo_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "functional_jo_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "interval_jo_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "box_jo_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "healthyback_jo_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "pilates_vi_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "totalbody_vi_1000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "taichi_vi_1100",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "bodypump_vi_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "yoga_vi_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "step_vi_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "stretching_vi_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "class",
+  "param": "yoga_sa_1000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_12luni",
+  "cls": "btn btn-primary plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_6luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_3luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_daytime",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_pt10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_grup10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-ink"
+ },
+ {
+  "page": "/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/life-kids/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/life-kids/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-on"
+ },
+ {
+  "page": "/life-kids/",
+  "kind": "class",
+  "param": "gymkids_ma_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/life-kids/",
+  "kind": "class",
+  "param": "gymkids_jo_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/life-kids/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/life-kids/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "trial",
+  "param": "trial_miscare",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "trial",
+  "param": "trial_miscare",
+  "cls": "btn btn-on"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "class",
+  "param": "glutes_lu_1000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "class",
+  "param": "totalbody_lu_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "class",
+  "param": "core_ma_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "class",
+  "param": "abs_mi_1000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "class",
+  "param": "bodysculpt_mi_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "class",
+  "param": "upperbody_mi_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "class",
+  "param": "totalbody_vi_1000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "class",
+  "param": "bodypump_vi_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "abon_12luni",
+  "cls": "btn btn-primary plan-cta"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "abon_pt10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "trial",
+  "param": "trial_miscare",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "trial",
+  "param": "trial_miscare",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "trial",
+  "param": "trial_miscare",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "trial",
+  "param": "trial_miscare",
+  "cls": "btn btn-on"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "class",
+  "param": "glutes_lu_1000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "class",
+  "param": "totalbody_lu_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "class",
+  "param": "core_ma_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "class",
+  "param": "abs_mi_1000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "class",
+  "param": "bodysculpt_mi_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "class",
+  "param": "upperbody_mi_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "class",
+  "param": "totalbody_vi_1000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "class",
+  "param": "bodypump_vi_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "abon_12luni",
+  "cls": "btn btn-primary plan-cta"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "abon_pt10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "trial",
+  "param": "trial_miscare",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "trial",
+  "param": "trial_miscare",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "trial",
+  "param": "trial_energie",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "trial",
+  "param": "trial_energie",
+  "cls": "btn btn-on"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "class",
+  "param": "circuit_ma_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "class",
+  "param": "box_ma_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "class",
+  "param": "functional_jo_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "class",
+  "param": "interval_jo_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "class",
+  "param": "box_jo_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "class",
+  "param": "step_vi_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "plan",
+  "param": "abon_12luni",
+  "cls": "btn btn-primary plan-cta"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "plan",
+  "param": "abon_grup10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "trial",
+  "param": "trial_energie",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "trial",
+  "param": "trial_energie",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "trial",
+  "param": "trial_stare-de-bine",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "trial",
+  "param": "trial_stare-de-bine",
+  "cls": "btn btn-on"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "pilates_lu_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "taichi_lu_1100",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "fitball_lu_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "yoga_lu_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "pilates_lu_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "pilates_ma_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "stretching_ma_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "pilates_mi_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "taichi_mi_1100",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "yoga_mi_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "yogalates_mi_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "pilates_jo_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "healthyback_jo_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "pilates_vi_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "taichi_vi_1100",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "yoga_vi_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "stretching_vi_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "class",
+  "param": "yoga_sa_1000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "plan",
+  "param": "abon_12luni",
+  "cls": "btn btn-primary plan-cta"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "plan",
+  "param": "abon_daytime",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "trial",
+  "param": "trial_stare-de-bine",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "trial",
+  "param": "trial_stare-de-bine",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "pilates_lu_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "glutes_lu_1000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "taichi_lu_1100",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "fitball_lu_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "yoga_lu_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "totalbody_lu_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "pilates_lu_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "pilates_ma_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "gymkids_ma_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "core_ma_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "circuit_ma_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "box_ma_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "stretching_ma_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "pilates_mi_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "abs_mi_1000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "taichi_mi_1100",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "bodysculpt_mi_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "yoga_mi_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "upperbody_mi_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "yogalates_mi_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "pilates_jo_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "gymkids_jo_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "functional_jo_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "interval_jo_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "box_jo_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "healthyback_jo_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "pilates_vi_0900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "totalbody_vi_1000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "taichi_vi_1100",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "bodypump_vi_1800",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "yoga_vi_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "step_vi_1900",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "stretching_vi_2000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "class",
+  "param": "yoga_sa_1000",
+  "cls": "btn btn-sm btn-dir sched-book"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_12luni",
+  "cls": "btn btn-primary plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_6luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_3luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_daytime",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_pt10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_grup10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/ru/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-ink"
+ },
+ {
+  "page": "/ru/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/life-kids/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/ru/life-kids/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-on"
+ },
+ {
+  "page": "/ru/life-kids/",
+  "kind": "class",
+  "param": "gymkids_ma_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/life-kids/",
+  "kind": "class",
+  "param": "gymkids_jo_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/ru/life-kids/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/ru/life-kids/",
+  "kind": "trial",
+  "param": "trial_kids",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "trial",
+  "param": "trial_stare-de-bine",
+  "cls": "btn btn-primary btn-sm header-cta"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "trial",
+  "param": "trial_stare-de-bine",
+  "cls": "btn btn-on"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "pilates_lu_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "taichi_lu_1100",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "fitball_lu_1800",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "yoga_lu_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "pilates_lu_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "pilates_ma_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "stretching_ma_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "pilates_mi_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "taichi_mi_1100",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "yoga_mi_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "yogalates_mi_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "pilates_jo_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "healthyback_jo_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "pilates_vi_0900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "taichi_vi_1100",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "yoga_vi_1900",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "stretching_vi_2000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "class",
+  "param": "yoga_sa_1000",
+  "cls": "week-slot"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "plan",
+  "param": "abon_12luni",
+  "cls": "btn btn-primary plan-cta"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "plan",
+  "param": "abon_daytime",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "trial",
+  "param": "trial_stare-de-bine",
+  "cls": "btn btn-primary"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "trial",
+  "param": "trial_stare-de-bine",
+  "cls": "btn btn-primary"
+ }
+]
