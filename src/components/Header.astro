@@ -5,9 +5,12 @@ import { pathFor, otherLang, type PageKey } from '../lib/routes';
 import Icon from './Icon.astro';
 import Wordmark from './Wordmark.astro';
 import TrialButton from './TrialButton.astro';
+import { directionById } from '../data/directions';
 interface Props { lang: Lang; page: PageKey }
 const { lang, page } = Astro.props;
 const t = ui[lang];
+// Same choice as the mobile bar: a direction page opens the sheet on its own direction.
+const trial = page === 'home' ? 'nehotarat' : page === 'kids' ? 'kids' : directionById[page as 'miscare'].param;
 const home = pathFor(lang, 'home');
 const a = (id: string) => (page === 'home' ? `#${id}` : `${home}#${id}`);
 const links = [
@@ -34,7 +37,7 @@ const other = otherLang(lang);
       <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label={t.theme}>
         <Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" />
       </button>
-      <TrialButton lang={lang} short={t.ctaTrialShort} class="btn btn-primary btn-sm header-cta" />
+      <TrialButton lang={lang} what={trial} short={t.ctaTrialShort} class="btn btn-primary btn-sm header-cta" />
       <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-menu>
         <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /><span class="sr-only">{t.menu}</span>
       </button>
