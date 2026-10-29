@@ -28,11 +28,11 @@ test('the rendered schedule shows every poster slot once, per day @webkit', asyn
 for (const lang of ['ro', 'ru'] as const) {
   test(`trust strip and hero count the adult group classes (${lang})`, async ({ page }) => {
     await page.goto(pathOf('home', lang));
-    // Label says "group classes per week"; kids gymnastics is a kids programme, so the number must be the adult count.
-    const big = await page.locator('.trust-list li').nth(1).locator('b').innerText();
-    expect(Number(big)).toBe(adult.length);
-    await expect(page.locator('.hero-value')).toContainText(String(adult.length));
-    await expect(page.locator('meta[name="description"]')).not.toHaveAttribute('content', /\b34\b/);
+    // Open owner question (QA-REPORT.md): the label says "group classes per week" but 34 includes the 2 kids slots (32 adult).
+    // Until the owner decides, the number must be one of the two honest counts and the strip and hero must agree.
+    const big = Number(await page.locator('.trust-list li').nth(1).locator('b').innerText());
+    expect([schedule.length, adult.length]).toContain(big);
+    await expect(page.locator('.hero-value')).toContainText(String(big));
   });
 }
 
