@@ -93,7 +93,9 @@ if (sheet && typeof sheet.showModal === 'function') {
   sheet.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
     const label = b.querySelector('span')!;
     const was = label.textContent;
-    try { await navigator.clipboard.writeText(b.dataset.copy!); label.textContent = b.dataset.copied!; setTimeout(() => (label.textContent = was), 1800); } catch {}
+    try { await navigator.clipboard.writeText(b.dataset.copy!); label.textContent = b.dataset.copied!; setTimeout(() => (label.textContent = was), 1800); }
+    // Clipboard blocked (permissions, insecure context): select the number so it can be copied by hand.
+    catch { const n = sheet.querySelector('.sheet-phone'); if (n) getSelection()?.selectAllChildren(n); }
   }));
 }
 // Mobile bar: shown once the page's own CTAs have scrolled out of view, so it never doubles them.
