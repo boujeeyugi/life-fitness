@@ -120,6 +120,8 @@ export const ui = {
     kidsWhen: 'Când',
     photoNote: 'Fotografii ilustrative de pe Unsplash, până la pozele reale din club.',
     homeLink: 'Pagina principală',
+    notFoundTitle: 'Pagina nu există',
+    notFoundText: 'Poate linkul e vechi. Orarul, abonamentele și ședința gratuită sunt pe pagina principală.',
     dirLink: 'Află mai mult',
   },
   ru: {
@@ -239,6 +241,8 @@ export const ui = {
     kidsWhen: 'Когда',
     photoNote: 'Иллюстративные фото с Unsplash, пока нет реальных снимков клуба.',
     homeLink: 'Главная',
+    notFoundTitle: 'Такой страницы нет',
+    notFoundText: 'Возможно, ссылка устарела. Расписание, абонементы и бесплатное занятие — на главной.',
     dirLink: 'Подробнее',
   },
 } satisfies Record<Lang, unknown>;

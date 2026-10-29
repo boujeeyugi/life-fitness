@@ -1,0 +1,39 @@
+---
+// One static 404 for both languages: the host serves it for every unknown path, so the RU block wins under /ru/ (no-JS shows RO).
+import '../styles/global.css';
+import { ui } from '../data/ui';
+import { site } from '../data/site';
+import Ecg from '../components/Ecg.astro';
+const langs = ['ro', 'ru'] as const;
+---
+<!doctype html>
+<html lang="ro">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="robots" content="noindex" />
+  <meta name="color-scheme" content="light dark" />
+  <title>404 · {site.name}</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <script is:inline>
+    if (location.pathname.startsWith('/ru/')) document.documentElement.lang = 'ru';
+  </script>
+  <style>
+    .nf { min-height: 100dvh; display: grid; align-content: center; gap: 1.25rem; }
+    .nf-code { color: var(--energie); }
+    .nf p { max-width: 34rem; color: var(--muted); }
+    html[lang='ru'] .nf-ro, html[lang='ro'] .nf-ru { display: none; }
+  </style>
+</head>
+<body>
+  {langs.map((l) => (
+    <main class={`wrap nf nf-${l}`} lang={l}>
+      <p class="display h2 nf-code" aria-hidden="true">404</p>
+      <h1 class="h2">{ui[l].notFoundTitle}</h1>
+      <p>{ui[l].notFoundText}</p>
+      <p><a class="btn btn-primary" href={l === 'ro' ? '/' : '/ru/'}>{ui[l].homeLink}</a></p>
+      <Ecg />
+    </main>
+  ))}
+</body>
+</html>

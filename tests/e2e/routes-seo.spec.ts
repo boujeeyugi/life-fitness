@@ -16,7 +16,7 @@ test.describe('routes', () => {
     const r = await page.goto('/nu-exista/');
     expect(r!.status()).toBe(404);
     await expect(page.locator('html')).toHaveAttribute('lang', /^ro/);
-    await expect(page.locator('h1')).toBeVisible();
+    await expect(page.locator('h1:visible')).toHaveText(/Pagina/);
     await expect(page.locator('a[href="/"]').first()).toBeVisible();
   });
 
