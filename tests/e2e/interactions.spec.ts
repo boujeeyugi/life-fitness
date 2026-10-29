@@ -92,6 +92,26 @@ test.describe('at 390 px @webkit', () => {
     await expect(btn).toBeFocused();
   });
 
+  for (const y of [0, 1500]) {
+    test(`menu: overlay starts at the header bottom (scrollY ${y})`, async ({ page }) => {
+      await page.goto('/');
+      await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
+      await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(y);
+      await page.locator('[data-menu]').click();
+      await expect(page.locator('#main-nav')).toBeVisible();
+      const m = await page.evaluate(() => {
+        const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
+        return { header: box('.site-header').bottom, nav: box('#main-nav').top, logo: box('.brand').bottom, btn: box('[data-menu]').bottom };
+      });
+      expect(Math.abs(m.nav - m.header)).toBeLessThanOrEqual(1);
+      expect(m.logo).toBeLessThanOrEqual(m.nav);
+      expect(m.btn).toBeLessThanOrEqual(m.nav);
+      // The close button is on top, not under the overlay.
+      await page.locator('[data-menu]').click();
+      await expect(page.locator('[data-menu]')).toHaveAttribute('aria-expanded', 'false');
+    });
+  }
+
   test('menu: a nav link closes it and scrolls to the section', async ({ page }) => {
     await page.goto('/');
     await page.locator('[data-menu]').click();

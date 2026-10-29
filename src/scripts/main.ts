@@ -25,7 +25,13 @@ document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) 
 const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
 const nav = document.getElementById('main-nav');
 if (menuBtn && nav) {
-  const set = (open: boolean) => { menuBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); };
+  const header = document.querySelector<HTMLElement>('.site-header');
+  // The overlay starts exactly where the header ends, whatever sits above it (safe area, ribbon) and however far it scrolled.
+  const place = () => { if (header) document.documentElement.style.setProperty('--menu-top', `${header.getBoundingClientRect().bottom}px`); };
+  if (header) new ResizeObserver(place).observe(header);
+  addEventListener('resize', place);
+  addEventListener('scroll', () => { if (document.body.classList.contains('menu-open')) place(); }, { passive: true });
+  const set = (open: boolean) => { if (open) place(); menuBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); };
   menuBtn.addEventListener('click', () => {
     const open = menuBtn.getAttribute('aria-expanded') !== 'true';
     set(open);
