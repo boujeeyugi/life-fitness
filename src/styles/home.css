@@ -180,7 +180,7 @@
 
 /* ---------- Life Kids ---------- */
 .kids { background: var(--kids-fill); color: var(--on-kids); }
-.kids-grid { display: grid; gap: 2rem; }
+.kids-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 2rem; }
 .kids-photo img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border-radius: var(--radius); }
 .kids-body { display: grid; gap: 1.25rem; align-content: start; }
 .kids .lead { color: inherit; opacity: 0.86; }
@@ -191,6 +191,7 @@
 .kids-when.is-tbc { font-weight: 400; font-style: italic; }
 .kids-price { font-size: 0.9375rem; }
 .kids-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
+.kids-ctas .btn { white-space: normal; text-align: center; }
 .kids .btn-ghost { color: var(--on-kids); border-color: currentColor; }
 .kids .btn-ghost:hover { background: var(--on-kids); color: var(--kids-fill); }
 .btn-ink { --b-bg: var(--on-kids); --b-fg: var(--kids-fill); }
