@@ -1,0 +1,15 @@
+---
+// Four facts under the hero. Counts come from the data files, never typed here.
+import type { Lang } from '../data/directions';
+import { ui } from '../data/ui';
+import { site } from '../data/site';
+import { totalClassesPerWeek, trainerCount } from '../lib/data';
+interface Props { lang: Lang }
+const t = ui[Astro.props.lang];
+const facts = [t.trust.machines(site.machineTypes), t.trust.classes(totalClassesPerWeek), t.trust.trainers(trainerCount), t.trust.trial];
+---
+<div class="trust">
+  <ul class="wrap trust-list">
+    {facts.map(([big, label]) => <li><b class="display num">{big}</b><span>{label}</span></li>)}
+  </ul>
+</div>

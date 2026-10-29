@@ -1,0 +1,23 @@
+---
+// Club photos from photos.ts (illustrative stock until the real ones arrive).
+import { Image } from 'astro:assets';
+import type { Lang } from '../data/directions';
+import { photos, gallery, photosAreStock } from '../data/photos';
+import { ui } from '../data/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="section gallery" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="gallery-title">{t.galleryTitle}</h2>
+      {photosAreStock && <p class="lead">{t.galleryNote}</p>}
+    </div>
+    <ul class="gallery-grid">
+      {gallery.map((k) => (
+        <li><Image src={photos[k].src} alt={photos[k].alt[lang]} widths={[400, 700, 1000]} sizes="(min-width: 900px) 33vw, 50vw" loading="lazy" /></li>
+      ))}
+    </ul>
+  </div>
+</section>

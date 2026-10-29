@@ -1,0 +1,7 @@
+---
+import Direction from '../views/Direction.astro';
+import { directions } from '../data/directions';
+export const getStaticPaths = () => directions.map((d) => ({ params: { dir: d.slug.ro }, props: { id: d.id } }));
+const { id } = Astro.props;
+---
+<Direction lang="ro" id={id} />

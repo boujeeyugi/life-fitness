@@ -1,0 +1,65 @@
+---
+// First viewport: headline, CTAs and the three lanes. Desktop lanes widen on hover; phones get stacked rows.
+import { Image } from 'astro:assets';
+import type { Lang } from '../data/directions';
+import { directions } from '../data/directions';
+import { photos, type PhotoKey } from '../data/photos';
+import { ui } from '../data/ui';
+import { pathFor } from '../lib/routes';
+import { classesIn, slotsFor, totalClassesPerWeek } from '../lib/data';
+import { classById } from '../data/classes';
+import Icon from './Icon.astro';
+import Ecg from './Ecg.astro';
+import TrialButton from './TrialButton.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const lanes = directions.map((d, i) => {
+  const slots = slotsFor(d.id)
+    .slice()
+    .sort((a, b) => a.day - b.day || a.time.localeCompare(b.time))
+    .map((s) => [s.day, s.time, classById[s.classId].name[lang]]);
+  const chips = [...d.extras.map((e) => e.name[lang]), ...classesIn(d.id).map((c) => c.name[lang])].slice(0, 5);
+  return { d, n: i + 1, slots, chips, photo: photos[d.photo as PhotoKey] };
+});
+---
+<section class="hero" aria-labelledby="hero-title">
+  <div class="wrap hero-head">
+    <h1 class="display hero-title" id="hero-title">{t.heroTitle}</h1>
+    <div class="hero-side">
+      <p class="lead hero-value">{t.heroValue(totalClassesPerWeek)}</p>
+      <div class="hero-ctas" data-bar-anchor>
+        <TrialButton lang={lang} arrow />
+        <a class="btn btn-ghost" href="#schedule">{t.seeSchedule}</a>
+      </div>
+    </div>
+  </div>
+  <div class="wrap">
+    <nav class="lanes" id="directions" aria-label={t.directionsTitle}>
+      <Ecg class="hero-ecg" animate />
+      <Ecg class="hero-ecg-v" animate vertical />
+      {lanes.map(({ d, n, slots, chips, photo }, i) => (
+        <a class={`lane d-${d.id}`} href={pathFor(lang, d.id)}>
+          <Image class="lane-photo" src={photo.src} alt="" widths={[400, 640, 800, 1080]} quality={40}
+            sizes="(min-width: 900px) 50vw, calc(100vw - 2rem)" loading="eager" fetchpriority="high" />
+          <span class="lane-top">
+            <span class="lane-num display" aria-hidden="true">{n}</span>
+            <Icon name={d.icon} size={28} class="lane-icon" />
+          </span>
+          <span class="lane-body">
+            <span class="lane-word display">{d.word[lang]}</span>
+            <span class="lane-sub">{d.subtitle[lang]}</span>
+            <span class="lane-chips">{chips.map((c) => <span>{c}</span>)}</span>
+            <span class="lane-next num" data-next={JSON.stringify(slots)} data-label={t.nextLabel}
+              data-today={t.nextToday} data-tomorrow={t.nextTomorrow}>{t.nextNone}</span>
+          </span>
+          <span class="lane-go" aria-hidden="true"><Icon name="arrow" size={26} /></span>
+        </a>
+      ))}
+    </nav>
+  </div>
+</section>
+<script>
+  import { fillNext } from '../scripts/next';
+  fillNext();
+</script>

@@ -1,0 +1,107 @@
+/* Direction pages and Life Kids: colored header, what you do here, the week grid, the other directions. */
+
+.dir-hero {
+  position: relative; isolation: isolate; overflow: hidden;
+  background: var(--c-fill); color: var(--c-on);
+  padding-block: clamp(2.5rem, 8vw, 5.5rem) clamp(5.5rem, 10vw, 7rem);
+}
+.dir-photo {
+  position: absolute; inset: 0; z-index: -1; width: 100%; height: 100%; object-fit: cover;
+  filter: grayscale(1) contrast(1.15); mix-blend-mode: multiply; opacity: 0.5;
+}
+.dir-hero-in { display: grid; gap: 1rem; justify-items: start; }
+.dir-top { display: flex; align-items: center; gap: 1rem; }
+.dir-top .lane-num { font-size: 3rem; }
+.dir-word { font-size: clamp(3.25rem, 15vw, 6rem); line-height: 0.86; overflow-wrap: anywhere; margin-top: 0.5rem; }
+.dir-sub { font-size: clamp(1.125rem, 2.6vw, 1.375rem); font-weight: 600; max-width: 30ch; }
+.dir-intro { font-size: 1.0625rem; max-width: 40rem; }
+.dir-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 0.75rem; }
+.btn-on { --b-bg: var(--c-on); --b-fg: var(--c-fill); }
+.btn-on:hover { --b-bg: oklch(from var(--c-on) calc(l + 0.08) c h); }
+.btn-line { background: transparent; color: var(--c-on); border-color: currentColor; }
+.btn-line:hover { background: var(--c-on); color: var(--c-fill); }
+.dir-hero :focus-visible { outline-color: var(--c-on); }
+.dir-ecg { position: absolute; left: 0; right: 0; bottom: 1rem; height: 44px; color: var(--c-on); opacity: 0.55; pointer-events: none; }
+
+/* What you do here */
+.what { display: grid; border-top: 1px solid var(--rule-strong); }
+.what-item { display: grid; gap: 0.5rem; padding-block: 1.25rem; border-bottom: 1px solid var(--rule); }
+.what-item.is-extra .what-name::after { content: ''; display: inline-block; width: 0.55em; height: 0.55em; margin-left: 0.5em;
+  background: var(--c); border-radius: 50%; vertical-align: 0.1em; }
+.what-name { font-family: var(--font-display); font-weight: 700; font-style: italic; text-transform: uppercase;
+  font-size: clamp(1.5rem, 4vw, 2rem); line-height: 1; letter-spacing: 0.01em; }
+.what-text { color: var(--muted); max-width: 46ch; }
+.what-facts { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem 1.25rem; font-size: 0.9375rem; font-weight: 600; }
+.what-facts .is-tbc { color: var(--muted); font-weight: 500; }
+.intensity { display: inline-flex; align-items: center; gap: 0.5rem; color: var(--muted); font-weight: 500; }
+.intensity .meter { color: var(--c); height: 0.9rem; }
+.intensity .meter i { width: 4px; }
+.meter[data-level='1'] i:nth-child(-n+1), .meter[data-level='2'] i:nth-child(-n+2), .meter[data-level='3'] i { opacity: 1; }
+@media (min-width: 700px) {
+  .what { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: clamp(1.5rem, 4vw, 3rem); }
+}
+@media (min-width: 1100px) {
+  .what { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+/* Week grid: one row per day on mobile, six columns from tablet up */
+.week-section { background: var(--surface); }
+.week { display: grid; border-top: 1px solid var(--rule-strong); }
+.week-day { display: grid; grid-template-columns: 5.5rem minmax(0, 1fr); gap: 0.75rem; padding-block: 0.85rem; border-bottom: 1px solid var(--rule); }
+.week-name { font-weight: 700; padding-top: 0.6rem; }
+.week-short { display: none; }
+.week-none { padding-top: 0.6rem; }
+.week-slots { display: grid; gap: 0.4rem; }
+.week-slot {
+  display: grid; grid-template-columns: auto minmax(0, 1fr); column-gap: 0.75rem; align-items: baseline;
+  min-height: 44px; padding: 0.55rem 0.75rem; border-radius: var(--radius);
+  background: var(--ground); color: var(--ink); text-decoration: none; border: 1px solid var(--rule);
+  transition: background-color 0.2s var(--ease-out), color 0.2s var(--ease-out), border-color 0.2s var(--ease-out);
+}
+.week-slot b { color: var(--c); font-size: 1.0625rem; }
+.week-slot span { font-weight: 600; }
+.week-slot small { grid-column: 2; font-size: 0.8125rem; }
+.week-slot:hover { background: var(--c-fill); border-color: var(--c-fill); color: var(--c-on); }
+.week-slot:hover b, .week-slot:hover small { color: inherit; }
+@media (min-width: 800px) {
+  .week { grid-template-columns: repeat(6, minmax(0, 1fr)); border-top: 0; gap: 0.5rem; }
+  .week-day { grid-template-columns: 1fr; align-content: start; border-bottom: 0; border-top: 3px solid var(--c); padding-top: 0.75rem; }
+  .week-name { padding-top: 0; }
+  .week-long { display: none; }
+  .week-short { display: inline; font-family: var(--font-display); font-weight: 700; font-style: italic; text-transform: uppercase; font-size: 1.5rem; }
+  .week-slot { grid-template-columns: 1fr; row-gap: 0.15rem; }
+  .week-slot small { grid-column: 1; }
+}
+
+/* Other directions */
+.others .h2 { margin-bottom: clamp(1.5rem, 4vw, 2.5rem); }
+.others-list { display: grid; gap: 0.5rem; }
+.other {
+  display: grid; grid-template-columns: auto minmax(0, 1fr) auto; grid-template-rows: auto auto; align-items: center;
+  column-gap: 1rem; row-gap: 0.15rem; padding: 1.1rem 1.25rem; border-radius: var(--radius);
+  background: var(--c-fill); color: var(--c-on); text-decoration: none;
+}
+.other > .icon:first-child { grid-row: span 2; }
+.other-word { font-size: clamp(2rem, 6vw, 2.75rem); line-height: 0.9; }
+.other-sub { grid-column: 2; font-size: 0.9375rem; font-weight: 500; }
+.other-go { grid-column: 3; grid-row: 1 / span 2; transition: transform 0.3s var(--ease-out); }
+.other:hover .other-go { transform: translateX(4px); }
+.other:focus-visible { outline: 3px solid var(--ink); outline-offset: 3px; }
+@media (min-width: 800px) {
+  .others-list { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .others-list.is-three { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+}
+
+.text-link { color: var(--ink); font-weight: 600; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.text-link:hover { text-decoration-thickness: 2px; }
+
+/* Team and plan: the heading sits beside the content so two trainers or one plan fill the row. */
+@media (min-width: 900px) {
+  .split { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 2.2fr); column-gap: clamp(2rem, 5vw, 4rem); align-items: start; }
+  .split > .section-head { grid-template-columns: 1fr; margin-bottom: 0; }
+  .plan-pair { display: grid; grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr)); column-gap: 2rem; align-items: start; }
+  .plan-pair .plans { grid-template-columns: 1fr; }
+  .plan-pair .packages { margin-top: 0; }
+  .plan-pair .pack { grid-template-columns: 1fr; gap: 0.75rem; align-items: start; }
+  .plan-pair .pack .btn { grid-column: auto; grid-row: auto; }
+}

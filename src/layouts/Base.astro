@@ -1,0 +1,110 @@
+---
+import '../styles/global.css';
+import '../styles/chrome.css';
+import { getImage } from 'astro:assets';
+import type { Lang } from '../data/directions';
+import { pathFor, otherLang, type PageKey } from '../lib/routes';
+import { seo } from '../data/seo';
+import { site } from '../data/site';
+import { photos } from '../data/photos';
+import { ui } from '../data/ui';
+import Header from '../components/Header.astro';
+import ContactBand from '../components/ContactBand.astro';
+import MobileBar from '../components/MobileBar.astro';
+import BookingDialog from '../components/BookingDialog.astro';
+
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const { title, description } = seo[page][lang];
+const canonical = new URL(pathFor(lang, page), site.url).href;
+const alt = new URL(pathFor(otherLang(lang), page), site.url).href;
+const ro = new URL(pathFor('ro', page), site.url).href;
+const ru = new URL(pathFor('ru', page), site.url).href;
+const og = await getImage({ src: photos.miscare.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
+const ogUrl = new URL(og.src, site.url).href;
+const GA4 = import.meta.env.PUBLIC_GA4_ID;
+const PIXEL = import.meta.env.PUBLIC_META_PIXEL_ID;
+
+const jsonLd = {
+  '@context': 'https://schema.org',
+  '@type': 'ExerciseGym',
+  name: site.name,
+  url: site.url,
+  telephone: site.phone,
+  email: site.email,
+  image: ogUrl,
+  description: seo.home[lang].description,
+  areaServed: { '@type': 'City', name: lang === 'ro' ? 'Chișinău' : 'Кишинёв' },
+  availableLanguage: ['ro', 'ru'],
+};
+---
+<!doctype html>
+<html lang={t.htmlLang}>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>{title}</title>
+  <meta name="description" content={description} />
+  <link rel="canonical" href={canonical} />
+  <link rel="alternate" hreflang="ro" href={ro} />
+  <link rel="alternate" hreflang="ru" href={ru} />
+  <link rel="alternate" hreflang="x-default" href={ro} />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="theme-color" content="#f6f7f4" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#121614" media="(prefers-color-scheme: dark)" />
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  <link rel="preload" href="/fonts/sofia-sans-extra-condensed-latin-wght-italic.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="/fonts/onest-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin />
+  {lang === 'ru' && <link rel="preload" href="/fonts/sofia-sans-extra-condensed-cyrillic-wght-italic.woff2" as="font" type="font/woff2" crossorigin />}
+  {lang === 'ru' && <link rel="preload" href="/fonts/onest-cyrillic-wght-normal.woff2" as="font" type="font/woff2" crossorigin />}
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content={site.name} />
+  <meta property="og:title" content={title} />
+  <meta property="og:description" content={description} />
+  <meta property="og:url" content={canonical} />
+  <meta property="og:image" content={ogUrl} />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:locale" content={lang === 'ro' ? 'ro_MD' : 'ru_MD'} />
+  <meta property="og:locale:alternate" content={lang === 'ro' ? 'ru_MD' : 'ro_MD'} />
+  <meta name="twitter:card" content="summary_large_image" />
+  <script is:inline>
+    try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
+  <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
+  {GA4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA4}`}></script>}
+  {GA4 && <script is:inline define:vars={{ GA4 }}>
+    window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+    gtag('js', new Date()); gtag('config', GA4);
+  </script>}
+  {PIXEL && <script is:inline define:vars={{ PIXEL }}>
+    !function(f,b,e,v,n,t,s){if(f.fbq)return;n=f.fbq=function(){n.callMethod?n.callMethod.apply(n,arguments):n.queue.push(arguments)};
+    if(!f._fbq)f._fbq=n;n.push=n;n.loaded=!0;n.version='2.0';n.queue=[];t=b.createElement(e);t.async=!0;
+    t.src=v;s=b.getElementsByTagName(e)[0];s.parentNode.insertBefore(t,s)}(window,document,'script','https://connect.facebook.net/en_US/fbevents.js');
+    fbq('init', PIXEL); fbq('track', 'PageView');
+  </script>}
+</head>
+<body data-page={page}>
+  <Fragment set:html={`<!--
+THESIS: Three lanes of one track. You pick the lane by how you want to feel: Mișcare (green), Energie (crimson), Stare de bine (lake blue). Kids run outside the lanes in sun yellow.
+OWN-WORLD: sporty editorial print. Lane numbers 1/2/3, huge italic condensed lane words, duotone photo per lane, white tinted ground, hairline rules, no cards-with-shadows.
+STORY: choose a lane, see its next class, book it in Telegram in two taps. The schedule is the proof.
+FIRST VIEWPORT: headline, three lanes side by side (stacked rows on phones), free-session CTA always visible.
+FORM: the ECG pulse is the finish line across all lanes; type size is volume; Now/Next behave like VU meters. Seed ffa77144.
+FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
+-->`} />
+  <a class="skip" href="#main">{t.skip}</a>
+  {site.demo && <div class="demo-ribbon" role="note">{t.demo}</div>}
+  <Header lang={lang} page={page} />
+  <main id="main" tabindex="-1">
+    <slot />
+  </main>
+  <ContactBand lang={lang} page={page} />
+  <MobileBar lang={lang} page={page} />
+  <BookingDialog lang={lang} />
+  <script>
+    import '../scripts/main.ts';
+  </script>
+</body>
+</html>

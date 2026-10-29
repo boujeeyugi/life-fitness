@@ -1,0 +1,117 @@
+---
+// Direction page template: colored header, what you do here, this direction's week, team + plan, the other two directions.
+import '../styles/home.css';
+import '../styles/direction.css';
+import { Image } from 'astro:assets';
+import type { Lang, DirectionId } from '../data/directions';
+import { directions, directionById } from '../data/directions';
+import { photos, type PhotoKey } from '../data/photos';
+import { ui } from '../data/ui';
+import { classesIn, timesPerWeek, countFor } from '../lib/data';
+import { pathFor } from '../lib/routes';
+import Base from '../layouts/Base.astro';
+import TrialButton from '../components/TrialButton.astro';
+import WeekGrid from '../components/WeekGrid.astro';
+import Trainers from '../components/Trainers.astro';
+import Plans from '../components/Plans.astro';
+import Icon from '../components/Icon.astro';
+import Ecg from '../components/Ecg.astro';
+interface Props { lang: Lang; id: DirectionId }
+const { lang, id } = Astro.props;
+const t = ui[lang];
+const d = directionById[id];
+const n = directions.indexOf(d) + 1;
+const photo = photos[d.photo as PhotoKey];
+const list = classesIn(id);
+const others = directions.filter((x) => x.id !== id);
+---
+<Base lang={lang} page={id}>
+  <header class={`dir-hero d-${id}`}>
+    <Image class="dir-photo" src={photo.src} alt="" widths={[480, 800, 1200, 1600]} quality={50} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap dir-hero-in">
+      <p class="dir-top"><span class="lane-num display" aria-hidden="true">{n}</span><Icon name={d.icon} size={32} /></p>
+      <h1 class="dir-word display">{d.word[lang]}</h1>
+      <p class="dir-sub">{d.subtitle[lang]}</p>
+      <p class="dir-intro">{d.intro[lang]}</p>
+      <div class="dir-ctas" data-bar-anchor>
+        <TrialButton lang={lang} what={d.param} label={t.tryFree} class="btn btn-on" arrow />
+        {list.length > 0 && <a class="btn btn-line" href="#week">{t.seeSchedule}</a>}
+      </div>
+    </div>
+    <Ecg class="dir-ecg" />
+  </header>
+
+  <section class={`section d-${id}`} aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2" id="what-title">{t.whatTitle}</h2></div>
+      <ul class="what">
+        {d.extras.map((e) => (
+          <li class="what-item is-extra">
+            <h3 class="what-name">{e.name[lang]}</h3>
+            <p class="what-text">{e.text[lang]}</p>
+          </li>
+        ))}
+        {list.map((c) => (
+          <li class="what-item">
+            <h3 class="what-name">{c.name[lang]}</h3>
+            <p class="what-text">{c.text[lang]}</p>
+            <p class="what-facts">
+              <span class="num">{t.timesWeek(timesPerWeek(c.id))}</span>
+              <span class="intensity">
+                <span>{t.intensity}<span class="sr-only">: {t.intensityLevels[c.intensity - 1]}</span></span>
+                <span class="meter" data-level={c.intensity} aria-hidden="true"><i></i><i></i><i></i></span>
+              </span>
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {list.length > 0 && (
+    <section class="section week-section" id="week" aria-labelledby="week-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="week-title">{t.weekTitle}</h2>
+          <p class="lead num">{t.perWeek(countFor(id))}</p>
+        </div>
+        <WeekGrid lang={lang} group={id} />
+      </div>
+    </section>
+  )}
+
+  <section class="section" aria-labelledby="team-title">
+    <div class="wrap split">
+      <div class="section-head"><h2 class="h2" id="team-title">{t.teamFor}</h2></div>
+      <div><Trainers lang={lang} only={id} /></div>
+    </div>
+  </section>
+
+  <section class="section plans-section" aria-labelledby="plan-title">
+    <div class="wrap split">
+      <div class="section-head">
+        <h2 class="h2" id="plan-title">{t.planFor}</h2>
+        <p><a class="text-link" href={`${pathFor(lang, 'home')}#plans`}>{t.allPlans}</a></p>
+      </div>
+      <div class="plan-pair"><Plans lang={lang} only={d.plans} /></div>
+    </div>
+  </section>
+
+  <nav class="section others" aria-labelledby="others-title">
+    <div class="wrap">
+      <h2 class="h2" id="others-title">{t.otherDirections}</h2>
+      <ul class="others-list">
+        {others.map((o) => (
+          <li>
+            <a class={`other d-${o.id}`} href={pathFor(lang, o.id)}>
+              <Icon name={o.icon} size={28} />
+              <span class="other-word display">{o.word[lang]}</span>
+              <span class="other-sub">{o.subtitle[lang]}</span>
+              <Icon name="arrow" size={24} class="other-go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</Base>

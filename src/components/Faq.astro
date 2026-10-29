@@ -1,0 +1,21 @@
+---
+import type { Lang } from '../data/directions';
+import { faq } from '../data/faq';
+import { ui } from '../data/ui';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<section class="section faq" id="faq" aria-labelledby="faq-title">
+  <div class="wrap faq-grid">
+    <h2 class="h2" id="faq-title">{t.faqTitle}</h2>
+    <div class="faq-list">
+      {faq.map((f) => (
+        <details class="faq-item">
+          <summary><span>{f.q[lang]}</span><span class="faq-mark" aria-hidden="true"></span></summary>
+          <p>{f.a[lang]}</p>
+        </details>
+      ))}
+    </div>
+  </div>
+</section>

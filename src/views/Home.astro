@@ -1,0 +1,40 @@
+---
+import '../styles/home.css';
+import type { Lang } from '../data/directions';
+import { ui } from '../data/ui';
+import Base from '../layouts/Base.astro';
+import Hero from '../components/Hero.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import Schedule from '../components/Schedule.astro';
+import Plans from '../components/Plans.astro';
+import Kids from '../components/Kids.astro';
+import Trainers from '../components/Trainers.astro';
+import Gallery from '../components/Gallery.astro';
+import Faq from '../components/Faq.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<Base lang={lang} page="home">
+  <Hero lang={lang} />
+  <TrustStrip lang={lang} />
+  <Schedule lang={lang} />
+  <section class="section plans-section" id="plans" aria-labelledby="plans-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="plans-title">{t.plansTitle}</h2>
+        <p class="lead">{t.plansLead}</p>
+      </div>
+      <Plans lang={lang} />
+    </div>
+  </section>
+  <Kids lang={lang} />
+  <section class="section team-section" id="team" aria-labelledby="team-title">
+    <div class="wrap">
+      <div class="section-head"><h2 class="h2" id="team-title">{t.trainersTitle}</h2></div>
+      <Trainers lang={lang} />
+    </div>
+  </section>
+  <Gallery lang={lang} />
+  <Faq lang={lang} />
+</Base>

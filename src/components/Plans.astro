@@ -1,0 +1,64 @@
+---
+// Memberships and packages. Per-month prices are computed from price, days and bonus days (lib/data.ts).
+import type { Lang } from '../data/directions';
+import { plans, type Perk } from '../data/plans';
+import { packages } from '../data/packages';
+import { ui } from '../data/ui';
+import { perMonth, formatMDL, planParam, tgLink } from '../lib/data';
+import Icon from './Icon.astro';
+interface Props { lang: Lang; only?: string[] }
+const { lang, only } = Astro.props;
+const t = ui[lang];
+const list = only ? plans.filter((p) => only.includes(p.id)) : plans;
+const packs = only ? packages.filter((k) => only.includes(k.id)) : packages;
+const perk = (p: Perk) =>
+  p.type === 'solarium' ? t.perk.solarium(p.minutes)
+  : p.type === 'pt' ? t.perk.pt(p.count)
+  : p.type === 'massage' ? t.perk.massage(p.count, p.minutes)
+  : p.type === 'invites' ? t.perk.invites(p.count)
+  : t.perk.access(p.from, p.to);
+const facts = (price: number) => JSON.stringify([[t.sheetPrice, `${formatMDL(price)} MDL`]]);
+---
+<ul class={`plans${list.length < 4 ? ' plans-few' : ''}`}>
+  {list.map((p) => {
+    const pm = perMonth(p);
+    return (
+      <li class={`plan${p.best ? ' is-best' : ''}`}>
+        <div class="plan-head">
+          <h3 class="plan-name display">{p.name[lang]}</h3>
+          {p.best && <p class="plan-flag">{t.bestValue}</p>}
+        </div>
+        <p class="plan-price"><b class="display num">{formatMDL(p.price)}</b> <span>MDL</span></p>
+        {pm !== null && <p class="plan-month num">{t.perMonth(formatMDL(pm))} <small>{t.perMonthNote}</small></p>}
+        <ul class="plan-perks">
+          <li><Icon name="check" size={18} />{t.bonusDays(p.bonusDays)}</li>
+          {p.perks.map((k) => <li><Icon name="check" size={18} />{perk(k)}</li>)}
+        </ul>
+        <a class={`btn ${p.best ? 'btn-primary' : 'btn-ghost'} plan-cta`} href={tgLink(planParam(p.id))}
+          data-book="plan" data-param={planParam(p.id)} data-title={`${t.plansTitle}: ${p.name[lang]}`} data-facts={facts(p.price)}>
+          {t.choose} <span class="sr-only">{p.name[lang]}</span>
+        </a>
+      </li>
+    );
+  })}
+</ul>
+{packs.length > 0 && (
+  <div class="packages">
+    <h3 class="h3">{t.packagesTitle}</h3>
+    <ul class="pack-list">
+      {packs.map((k) => (
+        <li class="pack">
+          <div class="pack-head">
+            <p class="pack-name">{k.name[lang]}</p>
+            <p class="pack-price num"><b class="display">{formatMDL(k.price)} MDL</b> <span class="muted">{t.insteadOf} <s>{formatMDL(k.oldPrice)}</s></span></p>
+          </div>
+          <ul class="pack-items">{k.items.map((i) => <li>{i[lang]}</li>)}</ul>
+          <a class="btn btn-ghost btn-sm" href={tgLink(planParam(k.id))} data-book="plan" data-param={planParam(k.id)}
+            data-title={`${t.packagesTitle}: ${k.name[lang]}`} data-facts={facts(k.price)}>
+            {t.choose} <span class="sr-only">{k.name[lang]}</span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+)}

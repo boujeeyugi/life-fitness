@@ -1,0 +1,86 @@
+---
+// Life Kids page: its own accent, programs with times from the schedule, the kids week, a free first session for the child.
+import '../styles/home.css';
+import '../styles/direction.css';
+import { Image } from 'astro:assets';
+import type { Lang } from '../data/directions';
+import { directions } from '../data/directions';
+import { kidsPrograms } from '../data/kids';
+import { photos } from '../data/photos';
+import { ui } from '../data/ui';
+import { slotsFor, timesPerWeek, countFor } from '../lib/data';
+import { pathFor } from '../lib/routes';
+import Base from '../layouts/Base.astro';
+import TrialButton from '../components/TrialButton.astro';
+import WeekGrid from '../components/WeekGrid.astro';
+import Icon from '../components/Icon.astro';
+import Ecg from '../components/Ecg.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const hasWeek = slotsFor('kids').length > 0;
+---
+<Base lang={lang} page="kids">
+  <header class="dir-hero d-kids">
+    <Image class="dir-photo" src={photos.kids.src} alt="" widths={[600, 1000, 1600]} sizes="100vw" loading="eager" fetchpriority="high" />
+    <div class="wrap dir-hero-in">
+      <h1 class="dir-word display">{t.kidsTitle}</h1>
+      <p class="dir-intro">{t.kidsLead}</p>
+      <div class="dir-ctas" data-bar-anchor>
+        <TrialButton lang={lang} what="kids" label={t.kidsCta} class="btn btn-on" arrow />
+        {hasWeek && <a class="btn btn-line" href="#week">{t.seeSchedule}</a>}
+      </div>
+    </div>
+    <Ecg class="dir-ecg" />
+  </header>
+
+  <section class="section d-kids" aria-labelledby="what-title">
+    <div class="wrap">
+      <div class="section-head">
+        <h2 class="h2" id="what-title">{t.kidsProgramsTitle}</h2>
+        <p class="lead">{t.kidsPrice}</p>
+      </div>
+      <ul class="what">
+        {kidsPrograms.map((k) => (
+          <li class="what-item">
+            <h3 class="what-name">{k.name[lang]}</h3>
+            <p class="what-text">{k.text[lang]}</p>
+            <p class="what-facts">
+              {k.classId ? <span class="num">{t.timesWeek(timesPerWeek(k.classId))}</span> : <span class="is-tbc">{t.kidsTbc}</span>}
+            </p>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </section>
+
+  {hasWeek && (
+    <section class="section week-section" id="week" aria-labelledby="week-title">
+      <div class="wrap">
+        <div class="section-head">
+          <h2 class="h2" id="week-title">{t.kidsTimes}</h2>
+          <p class="lead num">{t.perWeek(countFor('kids'))}</p>
+        </div>
+        <WeekGrid lang={lang} group="kids" />
+      </div>
+    </section>
+  )}
+
+  <nav class="section others" aria-labelledby="others-title">
+    <div class="wrap">
+      <h2 class="h2" id="others-title">{t.directionsTitle}</h2>
+      <ul class="others-list is-three">
+        {directions.map((o) => (
+          <li>
+            <a class={`other d-${o.id}`} href={pathFor(lang, o.id)}>
+              <Icon name={o.icon} size={28} />
+              <span class="other-word display">{o.word[lang]}</span>
+              <span class="other-sub">{o.subtitle[lang]}</span>
+              <Icon name="arrow" size={24} class="other-go" />
+            </a>
+          </li>
+        ))}
+      </ul>
+    </div>
+  </nav>
+</Base>

@@ -1,0 +1,37 @@
+---
+// Mon–Sat grid of one group's classes (a direction or kids). Every slot books itself.
+import type { Lang } from '../data/directions';
+import { classById, type ClassGroup } from '../data/classes';
+import { ui, days } from '../data/ui';
+import { slotsFor, slotParam, tgLink } from '../lib/data';
+interface Props { lang: Lang; group: ClassGroup }
+const { lang, group } = Astro.props;
+const t = ui[lang];
+const slots = slotsFor(group).sort((a, b) => a.time.localeCompare(b.time));
+const week = [1, 2, 3, 4, 5, 6].map((d) => ({ d, items: slots.filter((s) => s.day === d) }));
+---
+<ol class={`week d-${group}`}>
+  {week.map(({ d, items }) => (
+    <li class="week-day">
+      <p class="week-name"><span class="week-long">{days[lang].long[d]}</span><span class="week-short" aria-hidden="true">{days[lang].short[d]}</span></p>
+      {items.length === 0 ? <p class="week-none muted">·</p> : (
+        <ul class="week-slots">
+          {items.map((s) => {
+            const c = classById[s.classId];
+            return (
+              <li>
+                <a class="week-slot" href={tgLink(slotParam(s))} data-book="class" data-param={slotParam(s)} data-title={c.name[lang]}
+                  data-dir={`d-${group}`}
+                  data-facts={JSON.stringify([[t.sheetDay, days[lang].long[d]], [t.sheetTime, s.time], [t.sheetStudio, t.studio(s.studio)]])}>
+                  <b class="num">{s.time}</b>
+                  <span>{c.name[lang]}</span>
+                  <small class="muted">{t.studio(s.studio)}</small>
+                </a>
+              </li>
+            );
+          })}
+        </ul>
+      )}
+    </li>
+  ))}
+</ol>

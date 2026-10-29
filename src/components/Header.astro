@@ -1,0 +1,43 @@
+---
+import type { Lang } from '../data/directions';
+import { ui } from '../data/ui';
+import { pathFor, otherLang, type PageKey } from '../lib/routes';
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+import TrialButton from './TrialButton.astro';
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const home = pathFor(lang, 'home');
+const a = (id: string) => (page === 'home' ? `#${id}` : `${home}#${id}`);
+const links = [
+  { href: a('directions'), label: t.nav.directions },
+  { href: a('schedule'), label: t.nav.schedule },
+  { href: a('plans'), label: t.nav.plans },
+  { href: pathFor(lang, 'kids'), label: t.nav.kids, current: page === 'kids' },
+  { href: a('contact'), label: t.nav.contact },
+];
+const other = otherLang(lang);
+---
+<header class="site-header">
+  <div class="wrap header-row">
+    <a class="brand" href={home}><Wordmark /><span class="sr-only">, {t.homeLink}</span></a>
+    <nav class="main-nav" id="main-nav" aria-label={t.menu}>
+      <ul>
+        {links.map((l) => <li><a href={l.href} aria-current={l.current ? 'page' : undefined}>{l.label}</a></li>)}
+      </ul>
+    </nav>
+    <div class="header-tools">
+      <a class="lang-switch" href={pathFor(other, page)} hreflang={other} lang={other} title={t.langSwitch}>
+        <span class="sr-only">{t.langSwitch}</span><span aria-hidden="true">{t.langShort}</span>
+      </a>
+      <button class="icon-btn theme-toggle" type="button" data-theme-toggle aria-label={t.theme}>
+        <Icon name="moon" class="i-moon" /><Icon name="sun" class="i-sun" />
+      </button>
+      <TrialButton lang={lang} class="btn btn-primary btn-sm header-cta" />
+      <button class="icon-btn menu-btn" type="button" aria-expanded="false" aria-controls="main-nav" data-menu>
+        <Icon name="menu" class="i-open" /><Icon name="close" class="i-close" /><span class="sr-only">{t.menu}</span>
+      </button>
+    </div>
+  </div>
+</header>

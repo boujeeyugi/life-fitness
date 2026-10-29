@@ -1,0 +1,14 @@
+---
+// The brand pulse line. Drawn once on load (see .ecg-draw in global.css), static under reduced motion.
+interface Props { class?: string; animate?: boolean; vertical?: boolean }
+const { class: cls, animate = false, vertical = false } = Astro.props;
+// One flat run, a beat, flat again: the finish line across the lanes.
+const h = 'M0 50 H560 L585 50 L600 20 L620 86 L642 4 L664 74 L680 50 H1200';
+// Vertical: the same run with x and y swapped, for lanes stacked as rows on mobile.
+const v = 'M50 0 V560 L50 585 L20 600 L86 620 L4 642 L74 664 L50 680 V1200';
+const d = vertical ? v : h;
+---
+<svg class:list={['ecg', cls, { 'ecg-draw': animate }]} viewBox={vertical ? '0 0 90 1200' : '0 0 1200 90'} preserveAspectRatio="none" aria-hidden="true" focusable="false">
+  <path class="ecg-base" d={d} pathLength="1" />
+  {animate && <path class="ecg-spark" d={d} pathLength="1" />}
+</svg>

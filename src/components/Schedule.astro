@@ -1,0 +1,87 @@
+---
+// Weekly schedule: day tabs (opens on today, Chișinău time), direction filters, Now / Next markers. Every row books its own slot.
+import type { Lang } from '../data/directions';
+import { directions, directionById } from '../data/directions';
+import { classById, type ClassGroup } from '../data/classes';
+import { ui, days } from '../data/ui';
+import { groupOf, slotsOn, slotParam, tgLink, countFor } from '../lib/data';
+import { toMinutes } from '../scripts/clock';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const order = [1, 2, 3, 4, 5, 6, 0];
+const groups: ClassGroup[] = [...directions.map((d) => d.id), 'kids'];
+const groupName = (g: ClassGroup) => (g === 'kids' ? t.kidsTitle : directionById[g].word[lang]);
+---
+<section class="section schedule" id="schedule" aria-labelledby="schedule-title">
+  <div class="wrap">
+    <div class="section-head">
+      <h2 class="h2" id="schedule-title">{t.scheduleTitle}</h2>
+      <p class="lead">{t.scheduleLead}</p>
+    </div>
+    <div class="sched-controls" data-schedule data-t-now={t.now} data-t-next={t.next} data-t-past={t.past} data-today-label={t.nextToday}>
+      <div class="day-tabs" role="tablist" aria-label={t.daysLabel}>
+        {order.map((d, i) => (
+          <button class="day-tab" type="button" role="tab" id={`tab-${d}`} aria-controls={`day-${d}`}
+            aria-selected={i === 0 ? 'true' : 'false'} tabindex={i === 0 ? 0 : -1} data-day={d}>
+            <b>{days[lang].short[d]}</b>
+            <small class="num">{slotsOn(d).length || '·'}</small>
+          </button>
+        ))}
+      </div>
+      <div class="filters" role="group" aria-label={t.filterLabel}>
+        <button class="chip" type="button" aria-pressed="true" data-filter="all">{t.filterAll}</button>
+        {groups.filter((g) => countFor(g) > 0).map((g) => (
+          <button class={`chip d-${g}`} type="button" aria-pressed="false" data-filter={g}>
+            <span class="dot" aria-hidden="true"></span>{groupName(g)}
+          </button>
+        ))}
+      </div>
+    </div>
+    {order.map((d, i) => {
+      const slots = slotsOn(d);
+      return (
+        <div class="day-panel" role="tabpanel" id={`day-${d}`} aria-labelledby={`tab-${d}`} tabindex="0" hidden={i !== 0} data-day={d}>
+          {slots.length === 0 ? (
+            <div class="sunday">
+              <p class="h3">{t.sundayTitle}</p>
+              <p class="muted">{t.sundayText}</p>
+              <button class="btn btn-ghost" type="button" data-goto-day="1">{t.sundayCta}</button>
+            </div>
+          ) : (
+            <>
+              <ol class="sched-list" aria-label={days[lang].long[d]}>
+                {slots.map((s) => {
+                  const c = classById[s.classId];
+                  const g = groupOf(s);
+                  const param = slotParam(s);
+                  const facts = [[t.sheetDay, days[lang].long[d]], [t.sheetTime, s.time], [t.sheetStudio, t.studio(s.studio)]];
+                  return (
+                    <li class={`sched-row d-${g}`} data-group={g} data-start={toMinutes(s.time)}>
+                      <span class="sched-time num">{s.time}</span>
+                      <span class="sched-what">
+                        <span class="sched-name">{c.name[lang]}</span>
+                        <span class="sched-meta"><span class="tag">{groupName(g)}</span><span>{t.studio(s.studio)}</span></span>
+                      </span>
+                      <span class="sched-state" data-state>
+                        <span class="meter" aria-hidden="true"><i></i><i></i><i></i></span><span data-state-text></span>
+                      </span>
+                      <a class="btn btn-sm btn-dir sched-book" href={tgLink(param)} data-book="class" data-param={param}
+                        data-title={c.name[lang]} data-facts={JSON.stringify(facts)} data-dir={`d-${g}`}
+                        aria-label={`${t.book}: ${c.name[lang]}, ${days[lang].long[d]} ${s.time}`}>{t.book}</a>
+                    </li>
+                  );
+                })}
+              </ol>
+              <p class="sched-empty" hidden data-empty>{t.emptyFilter}</p>
+            </>
+          )}
+        </div>
+      );
+    })}
+  </div>
+</section>
+<script>
+  import { initSchedule } from '../scripts/schedule';
+  initSchedule();
+</script>

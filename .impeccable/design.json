@@ -1,0 +1,107 @@
+{
+  "schemaVersion": 2,
+  "name": "Life Fitness",
+  "extensions": {
+    "colorMeta": {
+      "energie": { "role": "primary", "displayName": "Energie Crimson", "canonical": "oklch(0.5 0.19 22)", "tonalRamp": ["oklch(0.95 0.03 22)", "oklch(0.88 0.07 22)", "oklch(0.78 0.12 22)", "oklch(0.66 0.17 22)", "oklch(0.5 0.19 22)", "oklch(0.42 0.17 22)", "oklch(0.33 0.13 22)", "oklch(0.24 0.08 22)"] },
+      "miscare": { "role": "secondary", "displayName": "Mișcare Track Green", "canonical": "oklch(0.45 0.12 155)", "tonalRamp": ["oklch(0.95 0.03 155)", "oklch(0.88 0.06 155)", "oklch(0.78 0.1 155)", "oklch(0.64 0.13 155)", "oklch(0.45 0.12 155)", "oklch(0.38 0.1 155)", "oklch(0.3 0.08 155)", "oklch(0.22 0.05 155)"] },
+      "stare": { "role": "tertiary", "displayName": "Stare Lake Blue", "canonical": "oklch(0.49 0.085 230)", "tonalRamp": ["oklch(0.95 0.02 230)", "oklch(0.88 0.04 230)", "oklch(0.78 0.07 230)", "oklch(0.64 0.09 230)", "oklch(0.49 0.085 230)", "oklch(0.41 0.075 230)", "oklch(0.32 0.06 230)", "oklch(0.23 0.04 230)"] },
+      "kids-fill": { "role": "accent", "displayName": "Kids Sun Yellow", "canonical": "oklch(0.82 0.16 85)", "tonalRamp": ["oklch(0.97 0.04 85)", "oklch(0.93 0.09 85)", "oklch(0.88 0.13 85)", "oklch(0.82 0.16 85)", "oklch(0.7 0.15 80)", "oklch(0.55 0.13 75)", "oklch(0.4 0.09 72)", "oklch(0.22 0.04 70)"] },
+      "ink": { "role": "neutral", "displayName": "Green Ink", "canonical": "oklch(0.2 0.02 160)", "tonalRamp": ["oklch(0.985 0.006 120)", "oklch(0.955 0.01 130)", "oklch(0.85 0.012 140)", "oklch(0.7 0.016 150)", "oklch(0.55 0.018 155)", "oklch(0.43 0.02 160)", "oklch(0.3 0.02 160)", "oklch(0.2 0.02 160)"] },
+      "band": { "role": "neutral", "displayName": "Night Band", "canonical": "oklch(0.19 0.025 160)", "tonalRamp": ["oklch(0.96 0.008 120)", "oklch(0.88 0.012 140)", "oklch(0.78 0.015 150)", "oklch(0.6 0.02 155)", "oklch(0.42 0.022 158)", "oklch(0.3 0.024 160)", "oklch(0.19 0.025 160)", "oklch(0.12 0.015 160)"] }
+    },
+    "typographyMeta": {
+      "display": { "displayName": "Lane word", "style": "italic", "transform": "uppercase", "usage": "Hero headline, direction word, lane names" },
+      "headline": { "displayName": "Section headline", "style": "normal", "transform": "uppercase", "usage": "Section titles (.h2)" },
+      "title": { "displayName": "Title", "transform": "uppercase", "usage": "Sub-headings, schedule times", "features": "tabular-nums lining-nums" },
+      "body": { "displayName": "Body", "usage": "All reading text" },
+      "lead": { "displayName": "Lead", "usage": "Section intros in muted, max 38rem" },
+      "label": { "displayName": "Label", "usage": "Tags, metadata, state badges" }
+    },
+    "shadows": {
+      "pick-ring": { "value": "inset 0 0 0 1px var(--c)", "usage": "Selected pick in the booking sheet; marks state, not height" }
+    },
+    "motion": {
+      "ease-out": "cubic-bezier(0.16, 1, 0.3, 1)",
+      "button": "0.2s ease-out, 1px lift",
+      "sheet-in": "0.32s ease-out",
+      "bar-tuck": "0.25s transform",
+      "ecg-draw": "1.4s stroke line-draw plus spark",
+      "reducedMotion": "All durations go to zero under prefers-reduced-motion"
+    },
+    "breakpoints": { "sm": "700px", "md": "800px", "lg": "900px", "xl": "1100px" }
+  },
+  "components": [
+    {
+      "name": "Primary button",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Prima ședință gratuită</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:.7rem 1.25rem;border:1.5px solid transparent;border-radius:var(--radius);font:650 1rem/1.2 var(--font-body);text-decoration:none;transition:transform .2s var(--ease-out),background-color .2s var(--ease-out)}.ds-btn-primary{background:var(--energie-fill);border-color:var(--energie-fill);color:var(--on-fill)}.ds-btn-primary:hover{transform:translateY(-1px);background:oklch(from var(--energie-fill) calc(l - .05) c h)}.ds-btn:focus-visible{outline:2px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Ghost button",
+      "html": "<a class=\"ds-btn-ghost\" href=\"#\">Vezi orarul</a>",
+      "css": ".ds-btn-ghost{display:inline-flex;align-items:center;min-height:48px;padding:.7rem 1.25rem;border:1.5px solid var(--ink);border-radius:var(--radius);background:transparent;color:var(--ink);font:650 1rem/1.2 var(--font-body);text-decoration:none;transition:background-color .2s var(--ease-out),color .2s var(--ease-out)}.ds-btn-ghost:hover{background:var(--ink);color:var(--ground)}.ds-btn-ghost:focus-visible{outline:2px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Filter chip",
+      "html": "<button class=\"ds-chip d-miscare\" aria-pressed=\"false\">Mișcare</button>",
+      "css": ".ds-chip{min-height:44px;padding:.45rem .95rem;border:1.5px solid var(--rule);border-radius:999px;background:transparent;color:var(--ink);font:550 .9375rem/1 var(--font-body);cursor:pointer}.ds-chip:hover{border-color:var(--c)}.ds-chip[aria-pressed=true]{background:var(--c-fill);border-color:var(--c-fill);color:var(--c-on)}.ds-chip:focus-visible{outline:2px solid var(--c);outline-offset:3px}"
+    },
+    {
+      "name": "Lane tag",
+      "html": "<span class=\"ds-tag d-energie\">Energie</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;gap:.45rem;font:650 .8125rem/1.3 var(--font-body);color:var(--c)}.ds-tag::before{content:'';width:.9rem;height:3px;background:var(--c)}.ds-tag:hover{color:var(--ink)}.ds-tag:focus-visible{outline:2px solid var(--c);outline-offset:3px}"
+    },
+    {
+      "name": "Intensity meter",
+      "html": "<span class=\"ds-meter\" data-level=\"2\" aria-hidden=\"true\"><i></i><i></i><i></i></span>",
+      "css": ".ds-meter{display:inline-flex;align-items:flex-end;gap:2px;height:1rem}.ds-meter i{width:3px;background:var(--c,var(--ink));opacity:.3}.ds-meter i:nth-child(1){height:40%}.ds-meter i:nth-child(2){height:70%}.ds-meter i:nth-child(3){height:100%}.ds-meter[data-level='1'] i:nth-child(-n+1),.ds-meter[data-level='2'] i:nth-child(-n+2),.ds-meter[data-level='3'] i{opacity:1}.ds-meter:hover i{opacity:1}.ds-meter:focus-visible{outline:2px solid var(--ink);outline-offset:3px}"
+    },
+    {
+      "name": "Schedule row",
+      "html": "<li class=\"ds-row d-miscare is-now\"><span class=\"ds-row-time\">18:00</span><span class=\"ds-row-name\">Cross training</span><span class=\"ds-row-state\">Acum</span><a class=\"ds-row-book\" href=\"#\">Rezervă</a></li>",
+      "css": ".ds-row{display:grid;grid-template-columns:auto 1fr auto auto;gap:1rem;align-items:center;padding:1rem 0;border-bottom:1px solid var(--rule);list-style:none}.ds-row-time{font:800 1.75rem/1 var(--font-display);font-variant-numeric:tabular-nums lining-nums}.ds-row.is-now{background:color-mix(in oklch,var(--c-fill) 9%,transparent)}.ds-row-state{font:700 .75rem/1 var(--font-body);text-transform:uppercase;letter-spacing:.04em;padding:.3rem .5rem;border-radius:var(--radius);background:var(--c-fill);color:var(--c-on)}.ds-row-book{min-height:44px;display:inline-flex;align-items:center;padding:0 1rem;border-radius:var(--radius);background:var(--c-fill);color:var(--c-on);text-decoration:none;font:650 .9375rem/1 var(--font-body)}.ds-row-book:hover{background:oklch(from var(--c-fill) calc(l - .05) c h)}.ds-row-book:focus-visible{outline:2px solid var(--c);outline-offset:3px}"
+    },
+    {
+      "name": "Lane panel",
+      "html": "<a class=\"ds-lane d-stare\" href=\"#\"><span class=\"ds-lane-num\">3</span><span class=\"ds-lane-word\">Stare de bine</span><span class=\"ds-lane-next\">Următoarea: Yoga, 19:00</span></a>",
+      "css": ".ds-lane{position:relative;display:grid;gap:.5rem;padding:1.25rem;border-radius:var(--radius);background:var(--c-fill);color:var(--c-on);text-decoration:none;overflow:hidden}.ds-lane-num{font:800 italic 1.5rem/1 var(--font-display)}.ds-lane-word{font:800 italic clamp(3.25rem,15vw,6rem)/.86 var(--font-display);text-transform:uppercase;letter-spacing:-.01em}.ds-lane-next{font:550 .9375rem/1.3 var(--font-body)}.ds-lane:hover .ds-lane-word{transform:translateX(4px);transition:transform .2s var(--ease-out)}.ds-lane:focus-visible{outline:2px solid var(--c);outline-offset:3px}"
+    }
+  ],
+  "narrative": {
+    "northStar": "Track lanes",
+    "overview": "The site is a running track seen from above: three numbered lanes, each a direction of the gym (1 Mișcare, 2 Energie, 3 Stare de bine), each with its own color. Kids sit outside the lanes in sun yellow. The visitor picks a lane by how they want to feel, sees its next class, and books it in Telegram. The look is sporty editorial print, not app chrome: a pale tinted ground, ink hairline rules, huge italic condensed uppercase words, and one duotone photo per lane.",
+    "keyCharacteristics": [
+      "Three lane colors plus kids yellow, each scoped through `--c` / `--c-fill` / `--c-on`.",
+      "Italic condensed uppercase display at 0.86 line-height.",
+      "Hairline rules and color fields instead of cards and shadows.",
+      "Grayscale photos multiplied into the lane color (duotone).",
+      "One action everywhere: book through Telegram."
+    ],
+    "rules": [
+      "The Lane Scope Rule. Components never name a lane color directly. They read `--c`, `--c-fill` and `--c-on`, and a `.d-miscare` / `.d-energie` / `.d-stare` / `.d-kids` ancestor sets them. A new component works in every lane for free.",
+      "The Text-or-Fill Rule. A plain lane token is for text and strokes; a `-fill` token is for areas under text. Never set body text in a `-fill` value, never put white text on a plain lane token in dark mode.",
+      "The One Booking Color Rule. Outside a lane scope, the booking action is Energie Crimson. Inside a lane, it takes the lane's fill (`btn-dir`).",
+      "The Type Is Volume Rule. The size of a word says how much it matters. One display word per viewport; never two competing display lines.",
+      "The Italic Means Lane Rule. Display italic marks lane names and the lane word, plus the mobile menu items that lead to them. Section headlines stay upright.",
+      "The Tabular Clock Rule. Every time, price and count uses tabular lining figures (`.num`), so schedule columns never jitter.",
+      "The Flat Track Rule. Surfaces never lift. Separate things with a rule or a color field. A shadow is allowed only as an inset state ring."
+    ],
+    "dos": [
+      "Do scope every new lane-aware component through `--c` / `--c-fill` / `--c-on`.",
+      "Do keep one display word per viewport and set it in Sofia Sans XC 800 italic uppercase.",
+      "Do separate content with 1px rules and color fields.",
+      "Do run photos through grayscale and multiply them into the lane fill.",
+      "Do use tabular figures for every time, price and count.",
+      "Do keep touch targets at 44px or more and the booking CTA reachable on every phone screen.",
+      "Do honor `prefers-reduced-motion`: the ECG draw, the sheet slide and the bar tuck all switch off."
+    ],
+    "donts": [
+      "Don't use resting drop shadows or floating cards.",
+      "Don't introduce a radius other than 4px, pill or circle.",
+      "Don't put white text on a plain lane token in dark mode; use the `-fill` value.",
+      "Don't add a fifth hue. The palette is three lanes, kids yellow, and neutrals.",
+      "Don't set body copy in the display face."
+    ]
+  }
+}

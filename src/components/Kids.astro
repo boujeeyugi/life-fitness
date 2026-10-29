@@ -1,0 +1,45 @@
+---
+// Life Kids on the home page: its own accent, programs with times from the schedule, a free first session for the child.
+import { Image } from 'astro:assets';
+import type { Lang } from '../data/directions';
+import { kidsPrograms } from '../data/kids';
+import { photos } from '../data/photos';
+import { schedule } from '../data/schedule';
+import { ui, days } from '../data/ui';
+import { pathFor } from '../lib/routes';
+import TrialButton from './TrialButton.astro';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const timesOf = (id: string | null) =>
+  id ? schedule.filter((s) => s.classId === id).map((s) => `${days[lang].short[s.day]} ${s.time}`).join(' · ') : null;
+---
+<section class="section kids d-kids" id="kids" aria-labelledby="kids-title">
+  <div class="wrap kids-grid">
+    <div class="kids-photo">
+      <Image src={photos.kids.src} alt={photos.kids.alt[lang]} widths={[480, 800, 1200]} sizes="(min-width: 900px) 45vw, 100vw" loading="lazy" />
+    </div>
+    <div class="kids-body">
+      <h2 class="h2" id="kids-title">{t.kidsTitle}</h2>
+      <p class="lead kids-lead">{t.kidsLead}</p>
+      <ul class="kids-programs">
+        {kidsPrograms.map((k) => {
+          const times = timesOf(k.classId);
+          return (
+            <li>
+              <p class="kids-name">{k.name[lang]}</p>
+              <p class="kids-text">{k.text[lang]}</p>
+              <p class={`kids-when num${times ? '' : ' is-tbc'}`}>{times ?? t.kidsTbc}</p>
+            </li>
+          );
+        })}
+      </ul>
+      <p class="kids-price">{t.kidsPrice}</p>
+      <div class="kids-ctas">
+        <TrialButton lang={lang} what="kids" label={t.kidsCta} class="btn btn-ink" arrow />
+        <a class="btn btn-ghost" href={pathFor(lang, 'kids')}>{t.kidsMore}<Icon name="arrow" size={20} /></a>
+      </div>
+    </div>
+  </div>
+</section>

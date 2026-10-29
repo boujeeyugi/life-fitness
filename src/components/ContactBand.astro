@@ -1,0 +1,50 @@
+---
+import type { Lang } from '../data/directions';
+import { ui } from '../data/ui';
+import { site } from '../data/site';
+import { photosAreStock } from '../data/photos';
+import { pathFor, otherLang, type PageKey } from '../lib/routes';
+import { directions } from '../data/directions';
+import Icon from './Icon.astro';
+import Wordmark from './Wordmark.astro';
+import TrialButton from './TrialButton.astro';
+import Ecg from './Ecg.astro';
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const other = otherLang(lang);
+const home = pathFor(lang, 'home');
+---
+<section class="band" id="contact" aria-labelledby="contact-title">
+  <Ecg class="band-ecg" />
+  <div class="wrap band-grid">
+    <div class="band-cta">
+      <h2 class="h2 display" id="contact-title">{t.contactTitle}</h2>
+      <p class="lead">{t.contactLead}</p>
+      <TrialButton lang={lang} what={page === 'home' ? 'nehotarat' : page === 'kids' ? 'kids' : directions.find((d) => d.id === page)!.param} arrow />
+    </div>
+    <dl class="band-facts">
+      <div><dt>{t.phone}</dt><dd><a href={`tel:${site.phoneHref}`} class="num">{site.phone}</a></dd></div>
+      <div><dt>Telegram</dt><dd><a href={`https://t.me/${site.telegramBot}`}>{site.telegramBotConfirmed ? `@${site.telegramBot}` : <span class="placeholder">Bot: {t.tbd}</span>}</a></dd></div>
+      <div><dt>{t.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
+      <div><dt>{t.address}</dt><dd>{site.address ? site.address[lang] : <span class="placeholder">{t.address}: {t.tbd}</span>}</dd></div>
+      <div><dt>{t.hours}</dt><dd>{site.hours ? site.hours[lang] : <span class="placeholder">{t.hours}: {t.tbd}</span>}</dd></div>
+    </dl>
+  </div>
+</section>
+<footer class="site-footer">
+  <div class="wrap footer-row">
+    <a class="brand" href={home}><Wordmark /></a>
+    <nav aria-label={t.directionsTitle}>
+      <ul>
+        {directions.map((d) => <li><a href={pathFor(lang, d.id)} class={`d-${d.id} foot-dir`}>{d.word[lang]}</a></li>)}
+        <li><a href={pathFor(lang, 'kids')} class="d-kids foot-dir">Life Kids</a></li>
+      </ul>
+    </nav>
+    <a class="lang-switch lang-switch-wide" href={pathFor(other, page)} hreflang={other} lang={other}>{t.langName}</a>
+  </div>
+  <div class="wrap footer-meta">
+    <p>© {new Date().getFullYear()} {site.name}. {t.footerRights}</p>
+    {photosAreStock && <p>{t.photoNote}</p>}
+  </div>
+</footer>

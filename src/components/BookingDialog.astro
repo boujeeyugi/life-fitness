@@ -1,0 +1,51 @@
+---
+// One sheet for every booking button. JS fills it from the clicked link's data-* attributes.
+import type { Lang } from '../data/directions';
+import { directions } from '../data/directions';
+import { ui } from '../data/ui';
+import { site } from '../data/site';
+import { tgLink, trialParam } from '../lib/data';
+import Icon from './Icon.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const picks = [
+  ...directions.map((d) => ({ cls: `d-${d.id}`, param: trialParam(d.param), name: d.word[lang], text: d.subtitle[lang], icon: d.icon })),
+  { cls: 'd-kids', param: trialParam('kids'), name: t.pickKids, text: t.pickKidsText, icon: 'kids' as const },
+  { cls: 'd-none', param: trialParam('nehotarat'), name: t.pickUnsure, text: t.pickUnsureText, icon: null },
+];
+---
+<dialog class="sheet" id="booking" aria-labelledby="sheet-title"
+  data-t-class={t.sheetTitleClass} data-t-trial={t.sheetTitleTrial} data-t-plan={t.sheetTitlePlan}>
+  <form method="dialog" class="sheet-inner">
+    <div class="sheet-head">
+      <h2 class="sheet-title display" id="sheet-title" data-sheet-title>{t.sheetTitleTrial}</h2>
+      <p class="sheet-kind" data-sheet-kind></p>
+      <button class="icon-btn sheet-x" value="close" aria-label={t.sheetClose}><Icon name="close" /></button>
+    </div>
+    <dl class="sheet-facts" data-sheet-facts hidden></dl>
+    <fieldset class="sheet-pick" data-sheet-pick hidden>
+      <legend>{t.sheetPick}</legend>
+      <div class="pick-list">
+        {picks.map((p) => (
+          <button type="button" class:list={['pick', p.cls]} data-pick={p.param} aria-pressed="false">
+            <span class="pick-mark">{p.icon && <Icon name={p.icon} size={22} />}</span>
+            <span class="pick-name">{p.name}</span>
+            <span class="pick-text">{p.text}</span>
+          </button>
+        ))}
+      </div>
+    </fieldset>
+    <p class="sheet-note">{t.sheetNote}</p>
+    <a class="btn btn-primary sheet-go" href={tgLink(trialParam('nehotarat'))} target="_blank" rel="noopener" data-sheet-go data-tg-base={tgLink('')}>
+      <Icon name="telegram" size={20} /><span>{t.openTelegram}</span>
+    </a>
+    <div class="sheet-call">
+      <span class="muted">{t.orCall}</span>
+      <a class="num sheet-phone" href={`tel:${site.phoneHref}`}><Icon name="phone" size={18} />{site.phone}</a>
+      <button type="button" class="btn btn-ghost btn-sm" data-copy={site.phone} data-copied={t.copied}>
+        <Icon name="copy" size={18} /><span>{t.copy}</span>
+      </button>
+    </div>
+  </form>
+</dialog>

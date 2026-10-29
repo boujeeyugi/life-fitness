@@ -1,0 +1,10 @@
+---
+// Text wordmark until the real logo file is provided. The pulse line is the brand ECG motif.
+interface Props { class?: string }
+const { class: cls } = Astro.props;
+---
+<span class:list={['wordmark', cls]}>
+  <span>Life</span>
+  <svg aria-hidden="true" viewBox="0 0 40 16" width="34" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M1 9h11l3-6 4 11 3-8 2 3h15" /></svg>
+  <span>Fitness</span>
+</span>

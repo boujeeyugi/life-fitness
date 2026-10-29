@@ -1,0 +1,100 @@
+// Site-wide behaviour: theme, mobile menu, booking sheet. Everything works as plain links without JS.
+declare global {
+  interface Window { gtag?: (...a: unknown[]) => void; fbq?: (...a: unknown[]) => void }
+}
+
+// Theme
+const root = document.documentElement;
+const isDark = () => root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+const syncThemeColor = () => {
+  const meta = document.querySelector<HTMLMetaElement>('meta[name="theme-color"]:not([media])');
+  if (meta) meta.content = isDark() ? '#121614' : '#f6f7f4';
+};
+document.querySelectorAll<HTMLButtonElement>('[data-theme-toggle]').forEach((b) => {
+  b.setAttribute('aria-pressed', String(isDark()));
+  b.addEventListener('click', () => {
+    const next = isDark() ? 'light' : 'dark';
+    root.dataset.theme = next;
+    try { localStorage.setItem('theme', next); } catch {}
+    b.setAttribute('aria-pressed', String(next === 'dark'));
+    syncThemeColor();
+  });
+});
+
+// Mobile menu
+const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
+const nav = document.getElementById('main-nav');
+if (menuBtn && nav) {
+  const set = (open: boolean) => { menuBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); };
+  menuBtn.addEventListener('click', () => set(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { set(false); menuBtn.focus(); } });
+}
+
+// Booking sheet
+const sheet = document.getElementById('booking') as HTMLDialogElement | null;
+if (sheet && typeof sheet.showModal === 'function') {
+  const $ = <T extends Element>(s: string) => sheet.querySelector<T>(s)!;
+  const title = $<HTMLElement>('[data-sheet-title]');
+  const kind = $<HTMLElement>('[data-sheet-kind]');
+  const facts = $<HTMLDListElement>('[data-sheet-facts]');
+  const pick = $<HTMLFieldSetElement>('[data-sheet-pick]');
+  const go = $<HTMLAnchorElement>('[data-sheet-go]');
+  const base = go.dataset.tgBase!;
+  const picks = [...sheet.querySelectorAll<HTMLButtonElement>('[data-pick]')];
+
+  const setParam = (param: string) => {
+    go.href = base + param;
+    go.dataset.param = param;
+    picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.pick === param)));
+  };
+  picks.forEach((p) => p.addEventListener('click', () => setParam(p.dataset.pick!)));
+
+  document.addEventListener('click', (e) => {
+    const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-book]');
+    if (!a || e.metaKey || e.ctrlKey || e.shiftKey) return;
+    e.preventDefault();
+    const type = a.dataset.book!;
+    const param = a.dataset.param!;
+    sheet.className = `sheet ${a.dataset.dir ?? ''}`.trim();
+    kind.textContent = type === 'trial' ? '' : (type === 'plan' ? sheet.dataset.tPlan : sheet.dataset.tClass) ?? '';
+    kind.hidden = type === 'trial';
+    title.textContent = type === 'trial' ? sheet.dataset.tTrial! : a.dataset.title ?? '';
+    const rows: [string, string][] = a.dataset.facts ? JSON.parse(a.dataset.facts) : [];
+    facts.replaceChildren(...rows.map(([k, v]) => {
+      const d = document.createElement('div');
+      const dt = document.createElement('dt'); dt.textContent = k;
+      const dd = document.createElement('dd'); dd.textContent = v;
+      d.append(dt, dd);
+      return d;
+    }));
+    facts.hidden = rows.length === 0;
+    pick.hidden = type !== 'trial';
+    setParam(param);
+    sheet.showModal();
+    (type === 'trial' ? sheet.querySelector<HTMLButtonElement>('[aria-pressed="true"]') ?? go : go).focus();
+  });
+
+  // Close on backdrop click
+  sheet.addEventListener('click', (e) => { if (e.target === sheet) sheet.close(); });
+
+  go.addEventListener('click', () => {
+    const param = go.dataset.param;
+    window.gtag?.('event', 'booking_click', { param });
+    window.fbq?.('trackCustom', 'booking_click', { param });
+    setTimeout(() => sheet.close(), 300);
+  });
+
+  sheet.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((b) => b.addEventListener('click', async () => {
+    const label = b.querySelector('span')!;
+    const was = label.textContent;
+    try { await navigator.clipboard.writeText(b.dataset.copy!); label.textContent = b.dataset.copied!; setTimeout(() => (label.textContent = was), 1800); } catch {}
+  }));
+}
+// Mobile bar: shown once the page's own CTAs have scrolled out of view, so it never doubles them.
+const bar = document.querySelector<HTMLElement>('[data-mobile-bar]');
+const anchor = document.querySelector('[data-bar-anchor]');
+if (bar && anchor && 'IntersectionObserver' in window) {
+  new IntersectionObserver(([e]) => bar.classList.toggle('is-tucked', e.isIntersecting || e.boundingClientRect.top > 0)).observe(anchor);
+}
+export {};

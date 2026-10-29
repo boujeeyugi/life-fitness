@@ -1,0 +1,17 @@
+---
+import type { Lang } from '../data/directions';
+import { ui } from '../data/ui';
+import type { PageKey } from '../lib/routes';
+import { directionById } from '../data/directions';
+import TrialButton from './TrialButton.astro';
+interface Props { lang: Lang; page: PageKey }
+const { lang, page } = Astro.props;
+const t = ui[lang];
+const what = page === 'home' ? 'nehotarat' : page === 'kids' ? 'kids' : undefined;
+const trial = what ?? directionById[page as 'miscare'].param;
+const sched = page === 'home' ? '#schedule' : page === 'kids' ? '#kids-week' : '#week';
+---
+<div class="mobile-bar" data-mobile-bar>
+  <TrialButton lang={lang} what={trial} label={t.ctaTrialShort} class="btn btn-primary" />
+  <a class="btn btn-ghost" href={sched}>{t.ctaSchedule}</a>
+</div>

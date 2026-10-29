@@ -1,0 +1,17 @@
+{
+  "name": "life-fitness",
+  "type": "module",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "astro dev",
+    "build": "astro build",
+    "preview": "astro preview"
+  },
+  "dependencies": {
+    "@astrojs/sitemap": "^3.7.4",
+    "@fontsource-variable/onest": "^5.3.1",
+    "@fontsource-variable/sofia-sans-extra-condensed": "^5.3.0",
+    "astro": "^7.4.4"
+  }
+}
