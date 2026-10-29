@@ -194,6 +194,8 @@
 .kids-price { font-size: 0.9375rem; }
 .kids-ctas { display: flex; flex-wrap: wrap; gap: 0.75rem; }
 .kids-ctas .btn { white-space: normal; text-align: center; }
+/* Phones: both CTAs span the column instead of one full and one ragged. */
+@media (max-width: 899.98px) { .kids-ctas .btn { flex: 1 1 100%; } }
 .kids .btn-ghost { color: var(--on-kids); border-color: currentColor; }
 .kids .btn-ghost:hover { background: var(--on-kids); color: var(--kids-fill); }
 .btn-ink { --b-bg: var(--on-kids); --b-fg: var(--kids-fill); }
