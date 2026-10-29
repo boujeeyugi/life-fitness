@@ -26,7 +26,12 @@ const menuBtn = document.querySelector<HTMLButtonElement>('[data-menu]');
 const nav = document.getElementById('main-nav');
 if (menuBtn && nav) {
   const set = (open: boolean) => { menuBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); };
-  menuBtn.addEventListener('click', () => set(menuBtn.getAttribute('aria-expanded') !== 'true'));
+  menuBtn.addEventListener('click', () => {
+    const open = menuBtn.getAttribute('aria-expanded') !== 'true';
+    set(open);
+    // Start keyboard and screen-reader users inside the menu they just opened.
+    if (open) nav.querySelector<HTMLAnchorElement>('a')?.focus();
+  });
   nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
   addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { set(false); menuBtn.focus(); } });
 }
