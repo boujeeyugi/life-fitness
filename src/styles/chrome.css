@@ -120,6 +120,8 @@
   border-radius: 10px 10px 0 0; background: var(--ground); color: var(--ink);
   overflow-y: auto; overscroll-behavior: contain;
 }
+/* The page behind stays put while the sheet is open (iOS ignores overscroll-behavior on a dialog). */
+html:has(.sheet[open]) { overflow: hidden; }
 .sheet::backdrop { background: oklch(0.15 0.02 160 / 0.6); }
 .sheet[open] { animation: sheet-in 0.32s var(--ease-out); }
 @keyframes sheet-in { from { transform: translateY(24px); opacity: 0; } }
