@@ -89,11 +89,11 @@
 @media (max-width: 899.98px) {
   .mobile-bar {
     position: fixed; inset: auto 0 0; z-index: 30;
-    display: grid; grid-template-columns: 1.4fr 1fr; gap: 0.5rem;
+    display: grid; grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr); gap: 0.5rem;
     padding: 0.6rem var(--gutter) calc(0.6rem + env(safe-area-inset-bottom));
     background: var(--ground); border-top: 1px solid var(--rule);
   }
-  .mobile-bar .btn { width: 100%; }
+  .mobile-bar .btn { width: 100%; padding-inline: 0.75rem; white-space: normal; text-align: center; line-height: 1.15; }
   /* Tucked away while the page's own CTAs are on screen; without JS it simply stays visible. */
   .mobile-bar { transition: transform 0.25s var(--ease-out, ease-out), visibility 0s; }
   .mobile-bar.is-tucked { transform: translateY(100%); visibility: hidden; transition: transform 0.25s var(--ease-out, ease-out), visibility 0s 0.25s; }
