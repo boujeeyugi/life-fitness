@@ -33,6 +33,7 @@ for (const lang of ['ro', 'ru'] as const) {
     const big = Number(await page.locator('.trust-list li').nth(1).locator('b').innerText());
     expect([schedule.length, adult.length]).toContain(big);
     await expect(page.locator('.hero-value')).toContainText(String(big));
+    await expect(page.locator('meta[name="description"]')).toHaveAttribute('content', new RegExp(`\\b${big}\\b`));
   });
 }
 

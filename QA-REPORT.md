@@ -1,13 +1,13 @@
 # QA report — Life Fitness v1
 
-Date: 2026-10-29 · Scope: all 10 pages (5 RO + 5 RU, plus the 404), Chromium and WebKit, 320–1920 px, light and dark.
+Date: 2026-10-29 · Scope: 10 pages (5 RO + 5 RU) in the layout matrix, plus the RO and RU 404 (status and language) in the routes and SEO tests. Chromium and WebKit, 320–1920 px, light and dark.
 
 ## Summary
 
 **Ready: yes, as a demo for the owner to review. Not yet for public launch.** Four placeholders and one data question have to be settled first (see *Questions for the owner*).
 
 - `npm run qa` (build plus every Playwright project): **366 passed, 0 failed**.
-- 15 defects found and fixed: 6 P1 and 9 P2. Each fix is its own commit. No P0.
+- 10 defects in v1 found and fixed (#1, #2, #4–#12): 5 P1, 1 P2 that is P1 in RU, and 4 P2. No P0. Each fix is its own commit. On top of that: one regression I introduced and fixed before finishing (#3), two polish changes (#13–#14) and one test adjustment (#15).
 - Mobile Lighthouse is unchanged at 99–100 in every category, with CLS 0 and TBT 0.
 - The "Track lanes" direction is kept as it was. Polish only: no new sections, pages, fonts, colours or tokens, so `global.css` tokens and `DESIGN.md` are untouched.
 - No facts were changed: prices, schedule, trainer names and contacts are all as before. Placeholders are still visibly marked, and a test checks that they stay that way.
@@ -26,7 +26,7 @@ Date: 2026-10-29 · Scope: all 10 pages (5 RO + 5 RU, plus the 404), Chromium an
 |---|---|---|---|---|---|
 | 1 | P1 | Hero lanes, all pages | "Next class" only looked at today and tomorrow, so from Friday night to Sunday every lane fell back to "see the schedule". | Look a full week ahead; days after tomorrow show the weekday name. | 7743c02 |
 | 2 | P1 | Unknown URLs | There was no 404 page. | One static bilingual 404, with RU copy under `/ru/`. It is noindexed and kept out of the sitemap. | 97c18b8 |
-| 3 | P1 | 404 side effect, phones | The 404's `global.css` import made Rollup split a shared CSS chunk that loaded after page CSS. As a result `.btn` beat `.header-cta{display:none}` and the header CTA overflowed on phones. | Inline the global and chrome CSS on the 404 only. | e513926 |
+| 3 | Regression (mine) | 404 side effect, phones | Introduced by 97c18b8 and fixed before finishing; never in v1. The 404's `global.css` import made Rollup split a shared CSS chunk that loaded after page CSS. As a result `.btn` beat `.header-cta{display:none}` and the header CTA overflowed on phones. | Inline the global and chrome CSS on the 404 only. | e513926 |
 | 4 | P1 | RU header, 900–1200 px | "Бесплатное занятие" was clipped. | Use the existing short label and tighten nav spacing in that range. | 1034120 |
 | 5 | P1 | Footer, phones | The last footer lines sat behind the fixed mobile bar, because the bar padding came before the base `.site-footer` rule and lost the cascade. | Move the padding after the base rule. | 50a77f9 |
 | 6 | P1 | RU kids section, 320 px | Horizontal overflow: the grid track and the CTAs could not shrink below their content width. | `minmax(0,1fr)`; the CTAs wrap. | d5ade71 |
@@ -36,9 +36,9 @@ Date: 2026-10-29 · Scope: all 10 pages (5 RO + 5 RU, plus the 404), Chromium an
 | 10 | P2 | Header CTA, direction pages | It opened the sheet on "don't know yet", while the mobile bar and the page CTA already preselect the direction. | The header uses the same choice as the mobile bar. | 479b86a |
 | 11 | P2 | Mobile menu | Opening it left focus on the button, so keyboard and screen-reader users started outside the nav. | Focus moves to the first nav link; Esc returns focus to the button. | afd20d3 |
 | 12 | P2 | Phone copy in the sheet | With the clipboard blocked (permissions or an insecure context), the button did nothing. | Fall back to selecting the number so it can be copied by hand. | d2b9f68 |
-| 13 | P2 | Team, phones | Six full-width placeholder squares took three screens at 390 px. | A list with a 5.5rem square on the left; the whole team fits in about one screen. | c8d1c89 |
-| 14 | P2 | Kids CTAs, phones | One full-width button sat over one ragged one. | Both span the column. | a6acf90 |
-| 15 | — | Test | The class-count assertion had guessed the answer to an open data question (see Q1). | It now accepts either honest count and checks that the strip and the hero agree. | 4910f35 |
+| 13 | Polish | Team, phones | Six full-width placeholder squares took three screens at 390 px. | A list with a 5.5rem square on the left; the whole team fits in about one screen. | c8d1c89 |
+| 14 | Polish | Kids CTAs, phones | One full-width button sat over one ragged one. | Both span the column. | a6acf90 |
+| 15 | — | Test | The class-count assertion had guessed the answer to an open data question (see Q1). | It now accepts either honest count (34 or 32) and checks that the strip, the hero and the meta description agree. | 4910f35 |
 
 The tooling is in devDependencies only: Playwright, `@axe-core/playwright`, Lighthouse and chrome-launcher (91a9f4b). No runtime JS dependency was added. The client JS changes are a few lines in `src/scripts/main.ts`: menu focus and the copy fallback.
 
