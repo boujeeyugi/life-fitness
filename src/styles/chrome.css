@@ -98,7 +98,6 @@
   .mobile-bar { transition: transform 0.25s var(--ease-out, ease-out), visibility 0s; }
   .mobile-bar.is-tucked { transform: translateY(100%); visibility: hidden; transition: transform 0.25s var(--ease-out, ease-out), visibility 0s 0.25s; }
   @media (prefers-reduced-motion: reduce) { .mobile-bar, .mobile-bar.is-tucked { transition: none; } }
-  .site-footer { padding-bottom: calc(2rem + 4.25rem + env(safe-area-inset-bottom)); }
 }
 
 /* ECG line: drawn once, then a light pulse travels along it */
@@ -181,6 +180,8 @@
 /* Footer */
 .site-footer { background: var(--band); color: var(--on-band-muted); padding-block: 1.5rem 2rem; border-top: 1px solid oklch(from var(--on-band) l c h / 0.12); }
 .site-footer .wordmark { color: var(--on-band); }
+/* Room for the fixed mobile bar; after the base rule so it actually wins. */
+@media (max-width: 899.98px) { .site-footer { padding-bottom: calc(2rem + 4.25rem + env(safe-area-inset-bottom)); } }
 .footer-row { display: flex; flex-wrap: wrap; align-items: center; gap: 1rem 2rem; }
 .footer-row .brand { margin-right: 0; }
 .footer-row nav { margin-right: auto; }
