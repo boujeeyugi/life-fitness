@@ -51,6 +51,8 @@
   .lane-num { font-size: 3rem; }
   .lane-body { margin-top: auto; gap: 0.6rem; padding-right: 3.5rem; }
   .lane-word { font-size: clamp(3rem, 19cqi, 6rem); line-height: 0.84; overflow-wrap: anywhere; }
+  /* Narrow desktop: three lanes leave ~175 px for the word, so "Движение" at the 3rem floor broke mid-word. */
+  @media (max-width: 1023.98px) { .lane-word { font-size: clamp(2.25rem, 16cqi, 6rem); } }
   .lane-sub { font-size: 1.0625rem; max-width: 26ch; }
   .lane-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-top: 0.4rem; }
   .lane-chips span { font-size: 0.8125rem; font-weight: 600; padding: 0.3rem 0.6rem; border-radius: 999px;
