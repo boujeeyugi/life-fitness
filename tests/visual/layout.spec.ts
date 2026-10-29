@@ -1,4 +1,4 @@
-// Visual matrix: 10 pages × 8 widths (light) + 390/1440 (dark). Layout assertions everywhere; full-page shots at 390 and 1440
+// Visual matrix: 10 pages × 10 widths (light) + 390/1440 (dark). Layout assertions everywhere; full-page shots at 390 and 1440
 // go to .qa/screenshots/<QA_LABEL>/<browser>/ for the before/after comparison. Shots are evidence, not baselines.
 import { test, expect, type Page } from '@playwright/test';
 import { mkdirSync } from 'node:fs';

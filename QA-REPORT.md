@@ -1,13 +1,13 @@
 # QA report — Life Fitness v1
 
-Date: 2026-10-29 · Scope: 10 pages (5 RO + 5 RU) in the layout matrix, plus the RO and RU 404 (status and language) in the routes and SEO tests. Chromium and WebKit, 320–1920 px, light and dark.
+Date: 2026-10-29 · Scope: 10 pages (5 RO + 5 RU) in the layout matrix, plus the RO and RU 404 (status and language) in the routes and SEO tests. Chromium at 320–1920 px; WebKit at 390 and 1440 px plus the `@webkit`-tagged e2e tests. Light and dark.
 
 ## Summary
 
 **Ready: yes, as a demo for the owner to review. Not yet for public launch.** Four placeholders and one data question have to be settled first (see *Questions for the owner*).
 
 - `npm run qa` (build plus every Playwright project): **366 passed, 0 failed**.
-- 10 defects in v1 found and fixed (#1, #2, #4–#12): 5 P1, 1 P2 that is P1 in RU, and 4 P2. No P0. Each fix is its own commit. On top of that: one regression I introduced and fixed before finishing (#3), two polish changes (#13–#14) and one test adjustment (#15).
+- 11 defects in v1 found and fixed (#1, #2, #4–#12): 5 P1, 1 P2 that is P1 in RU, and 5 P2. No P0. Each fix is its own commit. On top of that: one regression I introduced and fixed before finishing (#3), two polish changes (#13–#14) and one test adjustment (#15).
 - Mobile Lighthouse is unchanged at 99–100 in every category, with CLS 0 and TBT 0.
 - The "Track lanes" direction is kept as it was. Polish only: no new sections, pages, fonts, colours or tokens, so `global.css` tokens and `DESIGN.md` are untouched.
 - No facts were changed: prices, schedule, trainer names and contacts are all as before. Placeholders are still visibly marked, and a test checks that they stay that way.
@@ -143,7 +143,7 @@ The images are in `.qa/before-after/`, as `<case>-before.png` and `<case>-after.
 
 | # | Question | Why it matters | Where it shows |
 |---|---|---|---|
-| Q1 | The trust strip and the hero say **"34 group classes per week"**. That total includes the **2 kids gymnastics slots**; there are 32 adult classes. Should the number be 34, or 32 for adults only? | The label says "group classes" without "for adults". A parent or an adult could each read it their own way. It is unchanged at 34 until you decide. | Home RO and RU: trust strip, hero subtitle |
+| Q1 | The trust strip and the hero say **"34 group classes per week"**. That total includes the **2 kids gymnastics slots**; there are 32 adult classes. Should the number be 34, or 32 for adults only? | The label says "group classes" without "for adults". A parent or an adult could each read it their own way. It is unchanged at 34 until you decide. | Home RO and RU: trust strip, hero subtitle, meta description |
 | Q2 | **Address** of the club. | Placeholder ("Adresă: de completat"). Required before launch. | `#contact` |
 | Q3 | **Opening hours.** | Placeholder ("Program: de completat"). Required before launch. | `#contact` |
 | Q4 | **Telegram bot username.** | Placeholder ("Bot: de completat"). All 202 booking links point to the placeholder bot, so none of them will work until the real username replaces it. | Every booking link |
