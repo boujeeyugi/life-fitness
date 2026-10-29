@@ -1,0 +1,5 @@
+{
+ "note": "/ru/ mobile performance/LCP(ms), 5 interleaved runs per build on one plain gzip static server. old = 873f879, new = HEAD. The 98/99 split is a ~150 ms LCP step that shows up on both builds.",
+ "old": ["98/2412", "98/2406", "98/2408", "98/2407", "98/2404"],
+ "new": ["99/2260", "99/2258", "99/2257", "99/2257", "98/2407"]
+}
