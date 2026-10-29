@@ -21,7 +21,7 @@
 .btn-line { background: transparent; color: var(--c-on); border-color: currentColor; }
 .btn-line:hover { background: var(--c-on); color: var(--c-fill); }
 .dir-hero :focus-visible { outline-color: var(--c-on); }
-.dir-ecg { position: absolute; left: 0; right: 0; bottom: 1rem; height: 44px; color: var(--c-on); opacity: 0.55; pointer-events: none; }
+.dir-ecg { --ecg-s: 0.7; --ecg-o: 0.55; position: absolute; left: 0; right: 0; bottom: 1rem; color: var(--c-on); }
 
 /* What you do here */
 .what { display: grid; border-top: 1px solid var(--rule-strong); }

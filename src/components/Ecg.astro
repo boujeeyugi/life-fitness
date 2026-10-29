@@ -1,14 +1,22 @@
 ---
-// The brand pulse line. Drawn once on load (see .ecg-draw in global.css), static under reduced motion.
-interface Props { class?: string; animate?: boolean; vertical?: boolean }
-const { class: cls, animate = false, vertical = false } = Astro.props;
-// One flat run, a beat, flat again: the finish line across the lanes.
-const h = 'M0 50 H560 L585 50 L600 20 L620 86 L642 4 L664 74 L680 50 H1200';
-// Vertical: the same run with x and y swapped, for lanes stacked as rows on mobile.
-const v = 'M50 0 V560 L50 585 L20 600 L86 620 L4 642 L74 664 L50 680 V1200';
-const d = vertical ? v : h;
+// The brand pulse line: flat baseline, one heartbeat, flat again. Swept in once on load (see .ecg-draw in chrome.css),
+// static under reduced motion. Only the baselines stretch; the beat keeps its size at any width (scaled by --ecg-s).
+interface Props { class?: string; style?: string; animate?: boolean; vertical?: boolean; flat?: boolean }
+const { class: cls, style, animate = false, vertical = false, flat = false } = Astro.props;
+// PQRST on a 176×90 box, baseline at y 56: P bump (12% of R), flat PR, Q dip, tall narrow R, deeper S (28%), flat ST, asymmetric T (32%).
+const beat = 'M512 56 H520 C526 56 530 50 538 50 C546 50 550 56 556 56 H572 L577 61 L588 6 L597 70 L604 56 H628 C638 56 643 40 656 40 C667 40 671 56 682 56 H688';
+// Vertical: the same beat with x and y swapped, for lanes stacked as rows on mobile; peaks point left, toward the text.
+const beatV = 'M56 512 V520 C56 526 50 530 50 538 C50 546 56 550 56 556 V572 L61 577 L6 588 L70 597 L56 604 V628 C56 638 40 643 40 656 C40 667 56 671 56 682 V688';
+const run = vertical ? { box: '0 0 90 100', d: 'M56 0 V100' } : { box: '0 0 100 90', d: 'M0 56 H100' };
+const pulse = vertical ? { box: '0 512 90 176', d: beatV } : { box: '512 0 176 90', d: beat };
+const layers = animate ? ['ecg-line', 'ecg-line ecg-glow'] : ['ecg-line'];
 ---
-<svg class:list={['ecg', cls, { 'ecg-draw': animate }]} viewBox={vertical ? '0 0 90 1200' : '0 0 1200 90'} preserveAspectRatio="none" aria-hidden="true" focusable="false">
-  <path class="ecg-base" d={d} pathLength="1" />
-  {animate && <path class="ecg-spark" d={d} pathLength="1" />}
-</svg>
+<span class:list={['ecg', cls, { 'ecg-v': vertical, 'ecg-draw': animate }]} style={style} aria-hidden="true">
+  {layers.map((layer) => (
+    <span class={layer}>
+      <svg class="ecg-run" viewBox={run.box} preserveAspectRatio="none" focusable="false"><path d={run.d} /></svg>
+      {!flat && <svg class="ecg-beat" viewBox={pulse.box} focusable="false"><path d={pulse.d} /></svg>}
+      {!flat && <svg class="ecg-run" viewBox={run.box} preserveAspectRatio="none" focusable="false"><path d={run.d} /></svg>}
+    </span>
+  ))}
+</span>

@@ -103,17 +103,33 @@
   @media (prefers-reduced-motion: reduce) { .mobile-bar, .mobile-bar.is-tucked { transition: none; } }
 }
 
-/* ECG line: drawn once, then a light pulse travels along it */
-.ecg { display: block; width: 100%; height: 56px; overflow: visible; color: var(--energie); }
+/* ECG line. The beat is a fixed 176:90 box (~160×82 px at --ecg-s 1, baseline 51 px down); only the runs stretch.
+   --ecg-o dims the line, not the sweep head. --ecg-d / --ecg-t delay and time the sweep (lanes chain theirs). */
+.ecg { --ecg-s: 1; --ecg-h: calc(82px * var(--ecg-s)); display: flex; width: 100%; height: var(--ecg-h); color: var(--energie); pointer-events: none; }
+.ecg-v { flex-direction: column; width: var(--ecg-h); height: 100%; }
+.ecg-line { display: flex; flex-direction: inherit; width: 100%; height: 100%; opacity: var(--ecg-o, 1); }
+.ecg svg { display: block; overflow: visible; min-width: 0; min-height: 0; }
+.ecg-run { flex: 1 1 0; height: 100%; }
+.ecg-beat { flex: none; height: 100%; aspect-ratio: 176 / 90; }
+.ecg-v .ecg-run { width: 100%; height: auto; }
+.ecg-v .ecg-beat { width: 100%; height: auto; aspect-ratio: 90 / 176; }
 .ecg path { fill: none; stroke: currentColor; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.ecg-spark { stroke: var(--on-fill) !important; stroke-width: 3.5 !important; stroke-dasharray: 0.05 0.95; stroke-dashoffset: 1; opacity: 0; }
-.ecg-draw .ecg-base { stroke-dasharray: 1; stroke-dashoffset: 1; animation: ecg-draw 1.4s var(--ease-out) 0.25s forwards; }
-.ecg-draw .ecg-spark { animation: ecg-spark 2.6s linear 1.6s 2; }
-@keyframes ecg-draw { to { stroke-dashoffset: 0; } }
-@keyframes ecg-spark { 0% { stroke-dashoffset: 1; opacity: 1; } 90% { opacity: 1; } 100% { stroke-dashoffset: 0; opacity: 0; } }
+/* Monitor sweep, once: the line is revealed behind a bright head with a fading trail. At rest the line is whole and the head off. */
+.ecg-draw .ecg-line { mask: linear-gradient(90deg, #000 50%, transparent 0) 0 0 / 200% 100% no-repeat;
+  animation: ecg-reveal var(--ecg-t, 1.2s) linear calc(0.25s + var(--ecg-d, 0s)) backwards; }
+.ecg-draw .ecg-glow { position: absolute; inset: 0; opacity: 1; filter: drop-shadow(0 0 3px currentColor);
+  mask: linear-gradient(90deg, transparent 30%, #000 50%, transparent 0) -30% 0 / 200% 100% no-repeat;
+  animation-name: ecg-sweep; animation-duration: calc(var(--ecg-t, 1.2s) * 1.3); }
+.ecg-draw .ecg-glow path { stroke-width: 3.5; }
+.ecg-draw.ecg-v .ecg-line { mask-image: linear-gradient(180deg, #000 50%, transparent 0); mask-size: 100% 200%; animation-name: ecg-reveal-v; }
+.ecg-draw.ecg-v .ecg-glow { mask-image: linear-gradient(180deg, transparent 30%, #000 50%, transparent 0); mask-position: 0 -30%; animation-name: ecg-sweep-v; }
+@keyframes ecg-reveal { from { mask-position: 100% 0; } to { mask-position: 0 0; } }
+@keyframes ecg-sweep { from { mask-position: 100% 0; } to { mask-position: -30% 0; } }
+@keyframes ecg-reveal-v { from { mask-position: 0 100%; } to { mask-position: 0 0; } }
+@keyframes ecg-sweep-v { from { mask-position: 0 100%; } to { mask-position: 0 -30%; } }
 @media (prefers-reduced-motion: reduce) {
-  .ecg-draw .ecg-base { animation: none; stroke-dashoffset: 0; }
-  .ecg-draw .ecg-spark { animation: none; }
+  .ecg-draw .ecg-line { animation: none; mask: none; }
+  .ecg-draw .ecg-glow { display: none; }
 }
 
 /* Booking sheet */
@@ -169,7 +185,8 @@ html:has(.sheet[open]) { overflow: hidden; }
 
 /* Contact band */
 .band { position: relative; background: var(--band); color: var(--on-band); padding-block: clamp(4rem, 10vw, 7rem) clamp(3rem, 8vw, 5rem); }
-.band-ecg { position: absolute; inset: -28px 0 auto; color: var(--energie-fill); }
+/* Baseline sits 3 px below the band edge; the beat rises out of the band. */
+.band-ecg { position: absolute; left: 0; right: 0; top: calc(3px - 51px * var(--ecg-s)); color: var(--energie-fill); }
 .band .lead { color: var(--on-band-muted); }
 .band-grid { display: grid; gap: 3rem; }
 @media (min-width: 900px) { .band-grid { grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); align-items: end; column-gap: 4rem; } }
