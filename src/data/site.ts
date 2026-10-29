@@ -13,7 +13,7 @@ export const site = {
   address: null as null | { ro: string; ru: string },
   hours: null as null | { ro: string; ru: string },
   // Shows the "DEMO / v1" ribbon. Set to false for the real launch.
-  demo: true,
+  demo: false,
   timezone: 'Europe/Chisinau',
   // Assumed class length, used only for the "now" marker in the schedule.
   classMinutes: 60,

@@ -90,6 +90,6 @@ test('placeholders for unknown facts stay visible and look like placeholders', a
       const style = await el.evaluate((e) => { const s = getComputedStyle(e); return s.borderStyle + s.textDecorationStyle + s.fontStyle + s.backgroundColor; });
       expect(style, 'placeholder has a distinct treatment').toMatch(/dashed|dotted|italic|wavy|oklch|rgb/);
     }
-    await expect(page.locator('.demo-ribbon')).toBeVisible();
+    await expect(page.locator('.demo-ribbon'), 'demo ribbon is off for launch').toHaveCount(0);
   }
 });

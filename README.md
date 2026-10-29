@@ -69,7 +69,7 @@ Telegram links are `https://t.me/{telegramBot}?start={param}`. Parameters are at
 2. **Address and hours:** fill `address` and `hours` in `site.ts` (both languages). While `null`, the site shows a dashed placeholder and the JSON-LD leaves them out.
 3. **Photos:** the images in `src/assets/photos/` are Unsplash stock (sources in `photos.ts`). Replace them with real photos of the gym under the same file names, or update the imports.
 4. **Unconfirmed data:** check the trainer to direction mapping, the Kids prices and ages, the kids box and stretching times, and the 60 minute class length.
-5. **Demo ribbon:** set `demo: false` in `site.ts`.
+5. **Demo ribbon:** done, `demo: false` in `site.ts`. Set it back to `true` to show the "DEMO / v1" ribbon on a preview build.
 
 ## Design
 
