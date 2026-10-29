@@ -36,12 +36,16 @@ const lanes = directions.map((d, i) => {
   </div>
   <div class="wrap">
     <nav class="lanes" id="directions" aria-label={t.directionsTitle}>
-      <Ecg class="hero-ecg" animate />
-      <Ecg class="hero-ecg-v" animate vertical />
+      {/* The finish line is one line in three pieces: ink across the gaps (this one, painted under the lanes) and a white
+          segment inside each lane; only Energie's carries the beat, so it stays centred on that lane while lanes resize. */}
+      <Ecg class="hero-ecg" animate flat style="--ecg-t: 1.5s" />
+      <Ecg class="hero-ecg-v" animate vertical flat style="--ecg-t: 1.5s" />
       {lanes.map(({ d, n, slots, chips, photo }, i) => (
         <a class={`lane d-${d.id}`} href={pathFor(lang, d.id)}>
           <Image class="lane-photo" src={photo.src} alt="" widths={[400, 640, 800, 1080]} quality={40}
             sizes="(min-width: 900px) 50vw, calc(100vw - 2rem)" loading="eager" fetchpriority="high" />
+          <Ecg class="lane-ecg" animate flat={i !== 1} style={`--ecg-d: ${i * 0.5}s; --ecg-t: 0.5s`} />
+          <Ecg class="lane-ecg-v" animate vertical flat={i !== 1} style={`--ecg-d: ${i * 0.5}s; --ecg-t: 0.5s`} />
           <span class="lane-top">
             <span class="lane-num display" aria-hidden="true">{n}</span>
             <Icon name={d.icon} size={28} class="lane-icon" />

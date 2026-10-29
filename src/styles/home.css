@@ -32,11 +32,15 @@
   transition: transform 0.4s var(--ease-out), background-color 0.3s var(--ease-out); }
 .lane:hover .lane-go { transform: translateX(3px); }
 
-/* Mobile: lanes are rows, so the finish line runs down across all three, just before the arrows. */
-.ecg.hero-ecg { display: none; }
-/* Baseline 4.85rem from the lane edge: 1rem clear of the arrow; the R peak (~23 px, pointing at the text) stays inside the body padding. */
-.ecg.hero-ecg-v { --ecg-s: 0.5; --ecg-o: 0.75; position: absolute; z-index: 2; top: 0; bottom: 0; right: calc(4.85rem - var(--ecg-h) * 34 / 90);
-  color: var(--on-fill); }
+/* Finish line (see Hero.astro): white over the fills, ink across the gaps. Every piece is placed from the same
+   --ecg-x / --ecg-y, measured from the lane edge, which is also the .lanes edge, so the pieces meet as one line. */
+.lanes { --ecg-x: 4.85rem; --ecg-y: 8rem; }
+.ecg.hero-ecg, .ecg.hero-ecg-v { --ecg-o: 0.75; color: var(--ink); }
+.ecg.lane-ecg, .ecg.lane-ecg-v { --ecg-o: 0.75; color: var(--on-fill); }
+/* Mobile: lanes are rows, so the line runs down through all three, 1rem clear of the arrows; the R peak (~23 px,
+   pointing at the text) stays inside the body padding. */
+.ecg.hero-ecg, .ecg.lane-ecg { display: none; }
+.ecg.hero-ecg-v, .ecg.lane-ecg-v { --ecg-s: 0.5; position: absolute; top: 0; bottom: 0; right: calc(var(--ecg-x) - var(--ecg-h) * 34 / 90); }
 @media (max-width: 899.98px) { .lane-body { padding-right: 1.75rem; } }
 
 @media (min-width: 900px) {
@@ -61,11 +65,9 @@
   .lane-next { font-size: 0.9375rem; padding-top: 0.75rem; border-top: 1px solid color-mix(in oklch, currentColor 40%, transparent); }
   .lane-go { position: absolute; right: 1.5rem; bottom: 1.75rem; }
   .lane:hover .lane-go, .lane:focus-visible .lane-go { background: var(--c-on); color: var(--c-fill); }
-  /* The finish line runs across all three lanes. */
-  .ecg.hero-ecg-v { display: none; }
-  /* Baseline 8rem down, so the R peak clears the lane number and icon. */
-  .ecg.hero-ecg { --ecg-o: 0.75; display: flex; position: absolute; z-index: 2; left: 0; right: 0; top: calc(8rem - 51px * var(--ecg-s));
-    color: var(--on-fill); }
+  /* Desktop: the line runs across all three lanes, baseline 8rem down so the R peak clears the lane number and icon. */
+  .ecg.hero-ecg-v, .ecg.lane-ecg-v { display: none; }
+  .ecg.hero-ecg, .ecg.lane-ecg { display: flex; position: absolute; left: 0; right: 0; top: calc(var(--ecg-y) - 51px * var(--ecg-s)); }
 }
 
 /* Trust strip */
