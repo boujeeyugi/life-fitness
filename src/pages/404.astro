@@ -1,6 +1,8 @@
 ---
 // One static 404 for both languages: the host serves it for every unknown path, so the RU block wins under /ru/ (no-JS shows RO).
-import '../styles/global.css';
+// Inlined, not imported: a plain import here splits the shared CSS chunk and reorders it after page CSS on every other page.
+import globalCss from '../styles/global.css?inline';
+import chromeCss from '../styles/chrome.css?inline';
 import { ui } from '../data/ui';
 import { site } from '../data/site';
 import Ecg from '../components/Ecg.astro';
@@ -18,6 +20,7 @@ const langs = ['ro', 'ru'] as const;
   <script is:inline>
     if (location.pathname.startsWith('/ru/')) document.documentElement.lang = 'ru';
   </script>
+  <style is:inline set:html={globalCss + chromeCss}></style>
   <style>
     .nf { min-height: 100dvh; display: grid; align-content: center; gap: 1.25rem; }
     .nf-code { color: var(--energie); }
