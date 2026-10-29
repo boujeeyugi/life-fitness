@@ -31,15 +31,24 @@ if (menuBtn && nav) {
   if (header) new ResizeObserver(place).observe(header);
   addEventListener('resize', place);
   addEventListener('scroll', () => { if (document.body.classList.contains('menu-open')) place(); }, { passive: true });
-  const set = (open: boolean) => { if (open) place(); menuBtn.setAttribute('aria-expanded', String(open)); document.body.classList.toggle('menu-open', open); };
+  let lockY = 0;
+  const set = (open: boolean) => {
+    const body = document.body;
+    if (open === body.classList.contains('menu-open')) return;
+    if (open) { place(); lockY = scrollY; body.style.top = `${-lockY}px`; }
+    menuBtn.setAttribute('aria-expanded', String(open));
+    body.classList.toggle('menu-open', open);
+    // Put the page back where it was before an in-page link (if any) takes over.
+    if (!open) { body.style.top = ''; scrollTo({ top: lockY, behavior: 'instant' }); }
+  };
   menuBtn.addEventListener('click', () => {
     const open = menuBtn.getAttribute('aria-expanded') !== 'true';
     set(open);
     // Start keyboard and screen-reader users inside the menu they just opened.
-    if (open) nav.querySelector<HTMLAnchorElement>('a')?.focus();
+    if (open) nav.querySelector<HTMLAnchorElement>('a')?.focus({ preventScroll: true });
   });
   nav.addEventListener('click', (e) => { if ((e.target as Element).closest('a')) set(false); });
-  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { set(false); menuBtn.focus(); } });
+  addEventListener('keydown', (e) => { if (e.key === 'Escape' && menuBtn.getAttribute('aria-expanded') === 'true') { set(false); menuBtn.focus({ preventScroll: true }); } });
 }
 
 // Booking sheet

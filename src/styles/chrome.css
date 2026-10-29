@@ -63,8 +63,9 @@
     height: calc(100dvh - var(--menu-top, var(--header-h)));
     background: var(--ground); padding: 1.5rem var(--gutter); overflow-y: auto; overscroll-behavior: contain;
   }
-  /* iOS ignores overflow on body alone; lock the root too, as for the sheet. */
-  html:has(body.menu-open), body.menu-open { overflow: hidden; }
+  /* Scroll lock: body is pinned at its scroll offset (top set in main.ts), which holds on iOS too. An overflow lock on the root
+     shifted WebKit's scroll on open, and on body it made body a scroll container and unstuck the header. */
+  body.menu-open { position: fixed; left: 0; right: 0; }
   body.menu-open .main-nav { display: block; }
   .main-nav ul { flex-direction: column; gap: 0; }
   .main-nav a {

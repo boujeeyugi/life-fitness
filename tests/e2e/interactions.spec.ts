@@ -97,18 +97,32 @@ test.describe('at 390 px @webkit', () => {
       await page.goto('/');
       await page.evaluate((top) => scrollTo({ top, behavior: 'instant' }), y);
       await expect.poll(() => page.evaluate(() => Math.round(scrollY))).toBe(y);
-      await page.locator('[data-menu]').click();
+      // Where the page content sits on screen: the lock may pin body, so scrollY alone can't tell whether the page moved.
+      const content = () => page.evaluate(() => Math.round(document.querySelector('main')!.getBoundingClientRect().top));
+      const before = await content();
+      // Tap at the button's spot: locator.click() first scrolls the sticky button "into view", which moves the page itself.
+      const tap = async () => { const r = (await page.locator('[data-menu]').boundingBox())!; await page.mouse.click(r.x + r.width / 2, r.y + r.height / 2); };
+      await tap();
       await expect(page.locator('#main-nav')).toBeVisible();
       const m = await page.evaluate(() => {
         const box = (s: string) => document.querySelector(s)!.getBoundingClientRect();
-        return { header: box('.site-header').bottom, nav: box('#main-nav').top, logo: box('.brand').bottom, btn: box('[data-menu]').bottom };
+        return { top: box('.site-header').top, header: box('.site-header').bottom, nav: box('#main-nav').top, logo: box('.brand').bottom, btn: box('[data-menu]').bottom };
       });
+      // The header stays stuck in view and opening the menu doesn't move the page.
+      expect(await content()).toBe(before);
+      expect(m.top).toBeGreaterThanOrEqual(0);
       expect(Math.abs(m.nav - m.header)).toBeLessThanOrEqual(1);
       expect(m.logo).toBeLessThanOrEqual(m.nav);
       expect(m.btn).toBeLessThanOrEqual(m.nav);
-      // The close button is on top, not under the overlay.
-      await page.locator('[data-menu]').click();
+      // Scroll is locked: wheeling over the overlay leaves the page where it was.
+      await page.mouse.move(200, 700);
+      await page.mouse.wheel(0, 800);
+      await page.waitForTimeout(200);
+      expect(await content()).toBe(before);
+      // The close button is on top, not under the overlay; closing keeps the page where it was.
+      await tap();
       await expect(page.locator('[data-menu]')).toHaveAttribute('aria-expanded', 'false');
+      expect(await page.evaluate(() => Math.round(scrollY))).toBe(y);
     });
   }
 
