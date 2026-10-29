@@ -4,10 +4,11 @@ import type { Lang } from '../data/directions';
 import { ui } from '../data/ui';
 import { tgLink, trialParam } from '../lib/data';
 import Icon from './Icon.astro';
-interface Props { lang: Lang; what?: string; label?: string; class?: string; arrow?: boolean }
-const { lang, what = 'nehotarat', label, class: cls = 'btn btn-primary', arrow = false } = Astro.props;
+// `short` adds a second label that CSS swaps in where the full one doesn't fit (the header between 900 and 1200 px).
+interface Props { lang: Lang; what?: string; label?: string; short?: string; class?: string; arrow?: boolean }
+const { lang, what = 'nehotarat', label, short, class: cls = 'btn btn-primary', arrow = false } = Astro.props;
 const param = trialParam(what);
 ---
 <a class={cls} href={tgLink(param)} data-book="trial" data-param={param}>
-  <span>{label ?? ui[lang].ctaTrial}</span>{arrow && <Icon name="arrow" size={20} />}
+  <span class={short && 'lbl-long'}>{label ?? ui[lang].ctaTrial}</span>{short && <span class="lbl-short">{short}</span>}{arrow && <Icon name="arrow" size={20} />}
 </a>

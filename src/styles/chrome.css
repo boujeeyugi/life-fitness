@@ -74,6 +74,15 @@
   .menu-btn { display: none; }
   .header-cta { margin-left: 0.5rem; }
 }
+/* Between 900 and 1200 px the full nav and the long CTA don't fit side by side (RU is ~140 px over at 900). */
+.header-cta .lbl-short { display: none; }
+@media (min-width: 900px) and (max-width: 1199.98px) {
+  .header-row { gap: 0.5rem; }
+  .main-nav ul { gap: 0; }
+  .main-nav a { padding-inline: 0.5rem; font-size: 0.875rem; }
+  .header-cta .lbl-long { display: none; }
+  .header-cta .lbl-short { display: inline; }
+}
 
 /* Mobile bottom bar */
 .mobile-bar { display: none; }
