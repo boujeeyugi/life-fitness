@@ -90,7 +90,7 @@ test.describe('head', () => {
     expect(locs.sort()).toEqual(pages.map((p) => `https://lifefitness.md${p.path}`).sort());
   });
 
-  test('JSON-LD is an ExerciseGym without address and hours while they are unknown', async ({ page }) => {
+  test('JSON-LD is an ExerciseGym with address, phone and Instagram, without hours while they are unknown', async ({ page }) => {
     for (const path of ['/', '/ru/']) {
       await page.goto(path);
       const blocks = await page.locator('script[type="application/ld+json"]').allTextContents();
@@ -98,9 +98,10 @@ test.describe('head', () => {
       expect(gym, path).toBeTruthy();
       expect(gym['@context']).toMatch(/schema\.org/);
       expect(gym.name).toMatch(/Life Fitness/);
-      expect(gym.telephone).toBeTruthy();
+      expect(gym.telephone).toBe('+37360044448');
       expect(gym.url).toMatch(/^https:\/\/lifefitness\.md\/?$/);
-      expect(gym).not.toHaveProperty('address');
+      expect(gym.address).toEqual({ '@type': 'PostalAddress', streetAddress: 'str. Albișoara 82/8', addressLocality: 'Chișinău', addressCountry: 'MD' });
+      expect(gym.sameAs).toEqual(['https://www.instagram.com/lifefitness_md/']);
       expect(gym).not.toHaveProperty('openingHours');
       expect(gym).not.toHaveProperty('openingHoursSpecification');
     }

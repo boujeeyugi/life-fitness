@@ -94,6 +94,22 @@ for (const lang of ['ro', 'ru'] as const) {
   });
 }
 
+for (const lang of ['ro', 'ru'] as const) {
+  test(`contacts: local phone, address with a map link, Instagram (${lang})`, async ({ page }) => {
+    await page.goto(pathOf('home', lang));
+    const facts = page.locator('.band-facts');
+    await expect(facts.locator('a[href="tel:+37360044448"]')).toHaveText('060 044 448');
+    await expect(facts).toContainText(lang === 'ro' ? 'str. Albișoara 82/8, Chișinău' : 'ул. Албишоара 82/8, Кишинёв');
+    await expect(facts.locator('a[href^="https://www.google.com/maps/search/?api=1&query=Albi%C8%99oara"]')).toBeVisible();
+    for (const where of ['.band-facts', '.site-footer']) {
+      const ig = page.locator(`${where} a[href="https://www.instagram.com/lifefitness_md/"]`);
+      await expect(ig).toContainText('@lifefitness_md');
+      await expect(ig).toHaveAttribute('rel', 'noopener');
+      await expect(ig).toHaveAttribute('target', '_blank');
+    }
+  });
+}
+
 test('promo dates: live from the first to the last day, by the Chișinău calendar', () => {
   const p = { active: true, startsAt: '2026-12-10', endsAt: '2027-01-15' };
   expect(promoLive(p, new Date('2026-12-09T21:59:00Z'))).toBe(false);

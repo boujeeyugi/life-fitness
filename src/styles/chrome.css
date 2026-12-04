@@ -200,6 +200,10 @@ html:has(.sheet[open]) { overflow: hidden; }
 .band-facts a { color: var(--on-band); text-underline-offset: 0.2em; }
 .band :focus-visible { outline-color: var(--on-band); }
 
+/* Icon and handle */
+.with-icon { display: inline-flex; align-items: baseline; gap: 0.5rem; }
+.with-icon svg { align-self: center; }
+
 /* Footer */
 .site-footer { background: var(--band); color: var(--on-band-muted); padding-block: 1.5rem 2rem; border-top: 1px solid oklch(from var(--on-band) l c h / 0.12); }
 .site-footer .wordmark { color: var(--on-band); }
@@ -212,6 +216,8 @@ html:has(.sheet[open]) { overflow: hidden; }
 .foot-dir { display: inline-flex; align-items: center; gap: 0.45rem; min-height: 44px; color: var(--on-band); text-decoration: none; font-weight: 550; }
 .foot-dir::before { content: ''; width: 0.9rem; height: 3px; border-radius: 2px; background: var(--c-fill); }
 .foot-dir:hover { text-decoration: underline; text-underline-offset: 0.25em; }
+.foot-social { align-items: center; min-height: 44px; color: var(--on-band); font-weight: 550; text-decoration: none; }
+.foot-social:hover { text-decoration: underline; text-underline-offset: 0.25em; }
 .site-footer .lang-switch { color: var(--on-band); border-color: oklch(from var(--on-band) l c h / 0.3); }
 .site-footer .lang-switch:hover { background: oklch(from var(--on-band) l c h / 0.08); }
 .site-footer :focus-visible { outline-color: var(--on-band); }

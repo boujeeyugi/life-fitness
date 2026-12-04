@@ -1,6 +1,6 @@
 ---
 // Inline stroke icons. Decorative by default (aria-hidden); pass label to expose one.
-type Name = 'dumbbell' | 'pulse' | 'lotus' | 'arrow' | 'telegram' | 'phone' | 'copy' | 'sun' | 'moon' | 'menu' | 'close' | 'check' | 'kids';
+type Name = 'dumbbell' | 'pulse' | 'lotus' | 'arrow' | 'telegram' | 'phone' | 'copy' | 'sun' | 'moon' | 'menu' | 'close' | 'check' | 'kids' | 'instagram';
 interface Props { name: Name; size?: number; label?: string; class?: string }
 const { name, size = 24, label, class: cls } = Astro.props;
 const paths: Record<Name, string> = {
@@ -16,6 +16,7 @@ const paths: Record<Name, string> = {
   menu: '<path d="M4 7h16M4 12h16M4 17h10"/>',
   close: '<path d="M6 6l12 12M18 6 6 18"/>',
   check: '<path d="m5 12.5 4.5 4.5L19 7.5"/>',
+  instagram: '<rect x="4" y="4" width="16" height="16" rx="4.5"/><circle cx="12" cy="12" r="3.6"/><path d="M16.4 7.6h.01"/>',
   kids: '<circle cx="12" cy="6" r="2.5"/><path d="M5 10.5 12 12l7-1.5M12 12v3.5l-3.5 5M12 15.5l3.5 5"/>',
 };
 ---
