@@ -62,9 +62,9 @@ export async function settle(page: Page) {
   await page.evaluate(async () => {
     await document.fonts.ready;
     const step = innerHeight * 0.8;
-    for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo(0, y); await new Promise((r) => setTimeout(r, 40)); }
+    for (let y = 0; y < document.documentElement.scrollHeight; y += step) { scrollTo({ top: y, behavior: 'instant' }); await new Promise((r) => setTimeout(r, 40)); }
     await Promise.all([...document.images].map((i) => (i.complete ? null : new Promise((r) => { i.onload = i.onerror = r; }))));
-    scrollTo(0, 0);
+    scrollTo({ top: 0, behavior: 'instant' });
   });
 }
 // Brief's fixed moments, written with the Chișinău offset (+02:00 after the 25 Oct 2026 switch).
