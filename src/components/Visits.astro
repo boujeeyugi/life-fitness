@@ -1,0 +1,25 @@
+---
+// Single visit and memberships with a number of visits.
+import type { Lang } from '../data/directions';
+import { plans, visitPacks } from '../data/plans';
+import { ui } from '../data/ui';
+import { planParam, visitParam } from '../lib/data';
+import PriceRow from './PriceRow.astro';
+import TrialButton from './TrialButton.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+const single = plans.find((p) => p.id === 'vizita')!;
+---
+<div class="price-block" id="vizite">
+  <h3 class="h3">{t.visitsTitle}</h3>
+  <ul class="price-list">
+    <PriceRow lang={lang} name={t.visits(1)} price={single.price} book={{ param: planParam(single.id), kind: t.plansTitle }}>
+      <TrialButton lang={lang} label={t.freeFirst} class="text-link price-free" />
+    </PriceRow>
+    {visitPacks.map((v) => (
+      <PriceRow lang={lang} name={t.visits(v.visits)} detail={t.validFor(t.months(v.months))} price={v.price}
+        book={{ param: visitParam(v.visits), kind: t.sheetTitlePlan }} />
+    ))}
+  </ul>
+</div>

@@ -14,7 +14,8 @@ export type Direction = {
   icon: 'dumbbell' | 'pulse' | 'lotus';
   extras: Extra[];
   photo: string; // key in photos.ts
-  plans: string[]; // ids from plans.ts / packages.ts shown on the direction page
+  plans: string[]; // ids from plans.ts shown on the direction page
+  training?: boolean; // also show the personal training prices
 };
 
 export const directions: Direction[] = [
@@ -30,7 +31,8 @@ export const directions: Direction[] = [
     },
     icon: 'dumbbell',
     photo: 'miscare',
-    plans: ['12luni', 'pt10'],
+    plans: ['12luni'],
+    training: true,
     extras: [
       {
         id: 'floor',
@@ -44,8 +46,8 @@ export const directions: Direction[] = [
         id: 'pt',
         name: { ro: 'Antrenor personal', ru: 'Персональный тренер' },
         text: {
-          ro: 'Program făcut pentru tine, tehnică corectă și plan de alimentație.',
-          ru: 'Программа под вас, правильная техника и план питания.',
+          ro: 'Program făcut pentru tine și tehnică corectă de la prima ședință.',
+          ru: 'Программа под вас и правильная техника с первого занятия.',
         },
       },
     ],
@@ -62,7 +64,7 @@ export const directions: Direction[] = [
     },
     icon: 'pulse',
     photo: 'energie',
-    plans: ['12luni', 'grup10'],
+    plans: ['12luni', '6luni', '3luni', '1luna'],
     extras: [
       {
         id: 'tabletennis',
@@ -86,7 +88,7 @@ export const directions: Direction[] = [
     },
     icon: 'lotus',
     photo: 'stare',
-    plans: ['12luni', 'daytime'],
+    plans: ['12luni', '6luni', '3luni', '1luna'],
     extras: [
       {
         id: 'massage',
@@ -100,8 +102,8 @@ export const directions: Direction[] = [
         id: 'solarium',
         name: { ro: 'Solariu', ru: 'Солярий' },
         text: {
-          ro: 'Solariu în club. Minute incluse în abonamentele lungi.',
-          ru: 'Солярий в клубе. Минуты включены в длинные абонементы.',
+          ro: 'Solariu în club, la minut sau cu abonament de 30 de minute.',
+          ru: 'Солярий в клубе, поминутно или по абонементу на 30 минут.',
         },
       },
     ],

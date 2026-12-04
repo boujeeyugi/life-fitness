@@ -37,16 +37,60 @@ for (const lang of ['ro', 'ru'] as const) {
   });
 }
 
-test('plan prices per month and struck-through package prices', async ({ page }) => {
-  await page.goto('/');
-  const months = (await page.locator('.plan-month').allInnerTexts()).map((t) => Number(t.replace(/\s/g, '').match(/\d+/)![0]));
-  expect(months.slice(0, 3)).toEqual([580, 720, 860]);
-  const struck = (await page.locator('.pack-price s').allInnerTexts()).map((t) => t.replace(/\s/g, ''));
-  const now = (await page.locator('.pack-price b').allInnerTexts()).map((t) => t.replace(/\s|MDL/g, ''));
-  expect(struck).toEqual(['4000', '1200']);
-  expect(now).toEqual(['3500', '900']);
-  expect(await page.locator('.pack-price s').evaluateAll((e) => e.map((x) => getComputedStyle(x).textDecorationLine))).toEqual(['line-through', 'line-through']);
-});
+// The official price list (30.08.2026), typed by hand: Telegram param → price. Every bookable price on the home page.
+const priceList: Record<string, number> = {
+  abon_12luni: 7700, abon_12luni_st: 6500, abon_6luni: 4700, abon_6luni_st: 4100, abon_3luni: 2600, abon_3luni_st: 2200,
+  abon_1luna: 990, abon_1luna_st: 880, abon_vizita: 200,
+  viz_10: 800, viz_20: 1700, viz_45: 3200,
+  pt_1_m: 400, pt_1_nm: 600, pt_5_m: 1750, pt_5_nm: 2050, pt_10_m: 3500, pt_10_nm: 3800, pt_split10_m: 5000, pt_split10_nm: 5600,
+  serv_masaj30: 350, serv_masaj60: 500,
+};
+const digits = (s: string) => Number(s.replace(/\D/g, ''));
+
+for (const lang of ['ro', 'ru'] as const) {
+  test(`every bookable price matches the price list (${lang})`, async ({ page }) => {
+    await page.goto(pathOf('home', lang));
+    const links = await page.locator('#abonamente a[data-book="plan"]').evaluateAll((as) =>
+      as.map((a) => [a.getAttribute('data-param')!, a.getAttribute('data-facts')!, (a.closest('.swap > div, .price-row, td')!.querySelector('.plan-price, .price-sum') ?? a).textContent!]));
+    for (const [param] of links) expect(param).toMatch(/^[A-Za-z0-9_-]{1,64}$/);
+    // The price in the booking sheet and the price on the page.
+    const inSheet = links.map(([p, facts]) => [p, digits(JSON.parse(facts).at(-1)[1])]);
+    expect(Object.fromEntries(inSheet)).toEqual(priceList);
+    for (const [p, , text] of links.filter(([p]) => !p.startsWith('pt_'))) expect(digits(text), p).toBe(priceList[p]);
+    for (const [p, , text] of links.filter(([p]) => p.startsWith('pt_'))) expect(text.replace(/\s/g, ''), p).toContain(`:${priceList[p]}MDL`);
+    const info = await page.locator('#servicii .price-sum').allInnerTexts();
+    expect(info.map(digits)).toEqual([350, 500, 7, 160, 5, 200, 500]);
+  });
+
+  test(`student / 70+ switch swaps prices in place, by keyboard (${lang}) @webkit`, async ({ page }) => {
+    await page.goto(pathOf('home', lang));
+    const list = page.locator('.members .plans');
+    const read = async (sel: string) => (await list.locator(`${sel}:visible`).allInnerTexts()).map(digits);
+    expect(await read('.plan-price')).toEqual([7700, 4700, 2600, 990]);
+    expect(await read('.plan-month')).toEqual([640, 780, 870]);
+    await expect(page.locator('.tariff-note')).toBeHidden();
+    const before = await page.locator('#abonamente').boundingBox();
+    await page.getByRole('radiogroup').getByRole('radio').first().focus();
+    await page.keyboard.press('ArrowRight');
+    await expect(page.locator('#tarif-redus')).toBeChecked();
+    expect(await read('.plan-price')).toEqual([6500, 4100, 2200, 880]);
+    expect(await read('.plan-month')).toEqual([540, 680, 730]);
+    await expect(page.locator('.tariff-note')).toBeVisible();
+    expect((await page.locator('#abonamente').boundingBox())!.height).toBe(before!.height);
+    await list.locator('.plan-cta:visible').first().click();
+    await expect(page.locator('[data-sheet-go]')).toHaveAttribute('href', /\?start=abon_12luni_st$/);
+    await expect(page.locator('[data-sheet-facts]')).toContainText('70+');
+  });
+
+  test(`the single visit says the first session is free and opens the trial sheet (${lang})`, async ({ page }) => {
+    await page.goto(pathOf('home', lang));
+    const row = page.locator('.price-row', { has: page.locator('[data-param="abon_vizita"]') });
+    const free = row.locator('[data-book="trial"]');
+    await expect(free).toHaveText(lang === 'ro' ? 'Prima ședință e gratuită' : 'Первое занятие бесплатно');
+    await free.click();
+    await expect(page.locator('[data-sheet-pick]')).toBeVisible();
+  });
+}
 
 for (const p of pages.filter((x) => ['miscare', 'energie', 'stare'].includes(x.key))) {
   test(`direction ${p.path} lists only its own classes, with true counts`, async ({ page }) => {

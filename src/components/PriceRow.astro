@@ -1,0 +1,23 @@
+---
+// One line of a price list: name, detail, price and an optional booking link. The slot adds a line under the name.
+import type { Lang } from '../data/directions';
+import { ui } from '../data/ui';
+import { formatMDL, bookPrice } from '../lib/data';
+interface Props { lang: Lang; name: string; detail?: string; price: number; book?: { param: string; kind: string } }
+const { lang, name, detail, price, book } = Astro.props;
+const t = ui[lang];
+const mdl = `${formatMDL(price)} MDL`;
+---
+<li class="price-row">
+  <div class="price-what">
+    <span class="price-name">{name}</span>
+    {detail && <span class="price-detail num">{detail}</span>}
+    <slot />
+  </div>
+  <span class="price-sum num">{mdl}</span>
+  {book && (
+    <a class="btn btn-ghost btn-sm" {...bookPrice(book.param, book.kind, detail ? `${name}, ${detail}` : name, [[t.sheetPrice, mdl]])}>
+      {t.choose} <span class="sr-only">{name}</span>
+    </a>
+  )}
+</li>

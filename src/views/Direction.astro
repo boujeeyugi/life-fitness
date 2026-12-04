@@ -14,6 +14,7 @@ import TrialButton from '../components/TrialButton.astro';
 import WeekGrid from '../components/WeekGrid.astro';
 import Trainers from '../components/Trainers.astro';
 import Plans from '../components/Plans.astro';
+import Training from '../components/Training.astro';
 import Icon from '../components/Icon.astro';
 import Ecg from '../components/Ecg.astro';
 interface Props { lang: Lang; id: DirectionId }
@@ -91,9 +92,12 @@ const others = directions.filter((x) => x.id !== id);
     <div class="wrap split">
       <div class="section-head">
         <h2 class="h2" id="plan-title">{t.planFor}</h2>
-        <p><a class="text-link" href={`${pathFor(lang, 'home')}#plans`}>{t.allPlans}</a></p>
+        <p><a class="text-link" href={`${pathFor(lang, 'home')}#abonamente`}>{t.allPlans}</a></p>
       </div>
-      <div class="plan-pair"><Plans lang={lang} only={d.plans} /></div>
+      <div class="dir-plans">
+        <Plans lang={lang} only={d.plans} />
+        {d.training && <Training lang={lang} />}
+      </div>
     </div>
   </section>
 

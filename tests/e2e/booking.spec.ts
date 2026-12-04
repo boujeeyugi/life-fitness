@@ -37,7 +37,7 @@ test('every Telegram link in dist has a valid start param; the list goes to .qa/
       rows.push({ page: f.replace(/^dist|index\.html$/g, '') || '/', kind: m[2], param, cls: attrs.match(/class="([^"]+)"/)?.[1] ?? '' });
     }
   }
-  const formats = { class: /^[a-z]+_(lu|ma|mi|jo|vi|sa)_\d{4}$/, trial: /^trial_[a-z-]+$/, plan: /^abon_[a-z0-9]+$/ } as Record<string, RegExp>;
+  const formats = { class: /^[a-z]+_(lu|ma|mi|jo|vi|sa)_\d{4}$/, trial: /^trial_[a-z-]+$/, plan: /^(abon_[a-z0-9]+(_st)?|viz_\d+|pt_(split)?\d+_n?m|serv_masaj\d+)$/ } as Record<string, RegExp>;
   for (const r of rows) expect(r.param, `${r.page} ${r.kind}`).toMatch(formats[r.kind]);
   mkdirSync('.qa', { recursive: true });
   writeFileSync('.qa/booking-params.json', JSON.stringify(rows, null, 1));
@@ -55,11 +55,11 @@ async function open(page: Page, selector: string) {
 }
 
 test.describe('entry points @webkit', () => {
-  test('home: header, hero, schedule row, plan, package, kids, final band', async ({ page }) => {
+  test('home: header, hero, schedule row, plan, visits, personal training, kids, final band', async ({ page }) => {
     await page.goto('/');
     const points = [
       ['.header-cta', 'trial'], ['.hero [data-book="trial"]', 'trial'], ['#day-1 .sched-book', 'class'],
-      ['.plan-cta', 'plan'], ['.pack a[data-book]', 'plan'], ['.btn-ink[data-book]', 'trial'], ['#contact [data-book]', 'trial'],
+      ['.plan-cta', 'plan'], ['.price-row [data-book="plan"]', 'plan'], ['.pt a[data-book]', 'plan'], ['.btn-ink[data-book]', 'trial'], ['#contact [data-book]', 'trial'],
     ] as const;
     for (const [sel, kind] of points) {
       const param = await open(page, sel);

@@ -77,7 +77,7 @@ if (sheet && typeof sheet.showModal === 'function') {
     const type = a.dataset.book!;
     const param = a.dataset.param!;
     sheet.className = `sheet ${a.dataset.dir ?? ''}`.trim();
-    kind.textContent = type === 'trial' ? '' : (type === 'plan' ? sheet.dataset.tPlan : sheet.dataset.tClass) ?? '';
+    kind.textContent = type === 'trial' ? '' : a.dataset.kind ?? sheet.dataset.tClass ?? '';
     kind.hidden = type === 'trial';
     title.textContent = type === 'trial' ? sheet.dataset.tTrial! : a.dataset.title ?? '';
     const rows: [string, string][] = a.dataset.facts ? JSON.parse(a.dataset.facts) : [];

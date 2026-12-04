@@ -1,0 +1,21 @@
+---
+// Massage, solarium and membership services. Only massage can be booked.
+import type { Lang } from '../data/directions';
+import { services } from '../data/services';
+import { ui } from '../data/ui';
+import { serviceParam } from '../lib/data';
+import PriceRow from './PriceRow.astro';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<div class="price-block" id="servicii">
+  <h3 class="h3">{t.servicesTitle}</h3>
+  <p class="muted">{t.servicesLead}</p>
+  <ul class="price-list price-list-2">
+    {services.map((s) => (
+      <PriceRow lang={lang} name={s.name[lang]} detail={s.detail?.[lang]} price={s.price}
+        book={s.bookable ? { param: serviceParam(s.id), kind: t.servicesTitle } : undefined} />
+    ))}
+  </ul>
+</div>

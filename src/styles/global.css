@@ -178,6 +178,9 @@ a { color: inherit; text-decoration-thickness: 1px; text-underline-offset: 0.22e
 .btn-dir:hover { --b-bg: oklch(from var(--c-fill) calc(l - 0.05) c h); }
 .btn-sm { min-height: 44px; padding: 0.5rem 0.95rem; font-size: 0.9375rem; }
 
+.text-link { color: var(--ink); font-weight: 600; text-underline-offset: 0.2em; text-decoration-thickness: 1px; }
+.text-link:hover { text-decoration-thickness: 2px; }
+
 /* Direction tag: a short lane mark plus the word */
 .tag { display: inline-flex; align-items: center; gap: 0.4rem; font-size: 0.8125rem; font-weight: 600; color: var(--c); white-space: nowrap; }
 .tag::before { content: ''; width: 0.9rem; height: 3px; background: currentColor; border-radius: 2px; }

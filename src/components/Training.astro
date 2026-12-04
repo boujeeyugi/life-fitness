@@ -1,0 +1,37 @@
+---
+// Personal training prices. Every price is a booking link.
+import type { Lang } from '../data/directions';
+import { training, splitNote } from '../data/training';
+import { ui } from '../data/ui';
+import { formatMDL, trainingParam, bookPrice } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+<div class="price-block" id="antrenor">
+  <h3 class="h3" id="antrenor-title">{t.trainingTitle}</h3>
+  <p class="muted">{t.trainingLead}</p>
+  <table class="pt" aria-labelledby="antrenor-title">
+    <thead>
+      <tr><td></td><th scope="col">{t.member}</th><th scope="col">{t.nonMember}</th></tr>
+    </thead>
+    <tbody>
+      {training.map((x) => {
+        const name = `${t.sessions(x.sessions)}${x.split ? ' Split' : ''}`;
+        return (
+          <tr>
+            <th scope="row">{name}</th>
+            {[{ member: true, price: x.member, who: t.member }, { member: false, price: x.nonMember, who: t.nonMember }].map((c) => (
+              <td>
+                <a class="btn btn-ghost btn-sm num" {...bookPrice(trainingParam(x.id, c.member), t.training, name, [[t.tariff, c.who], [t.sheetPrice, `${formatMDL(c.price)} MDL`]])}>
+                  <span class="sr-only">{t.choose} {name}, {c.who}: </span>{formatMDL(c.price)}<span class="sr-only"> MDL</span>
+                </a>
+              </td>
+            ))}
+          </tr>
+        );
+      })}
+    </tbody>
+  </table>
+  <p class="price-note">{splitNote[lang]}</p>
+</div>

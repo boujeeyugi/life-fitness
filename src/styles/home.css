@@ -142,46 +142,69 @@
 }
 
 /* ---------- Plans ---------- */
+.members { display: grid; gap: 1.5rem; }
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; justify-self: start; border: 1.5px solid var(--rule-strong); border-radius: var(--radius); }
+.seg label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0.4rem 1rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-align: center; }
+.seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
+.seg label:has(:checked) { background: var(--ink); color: var(--ground); }
+.seg label:has(:focus-visible) { outline: 2px solid var(--ink); outline-offset: 3px; border-radius: 2px; }
+/* Both tariffs stay in the layout; only one is visible and focusable. */
+.swap { display: grid; }
+.swap > * { grid-area: 1 / 1; display: flex; flex-direction: column; align-items: flex-start; gap: 0.75rem; }
+.only-reduced { visibility: hidden; }
+:root:has(#tarif-redus:checked) .only-std { visibility: hidden; }
+:root:has(#tarif-redus:checked) .only-reduced { visibility: visible; }
+.tariff-note, .price-note { font-size: 0.875rem; color: var(--muted); }
+
 .plans { display: grid; gap: 0; border-top: 1px solid var(--rule-strong); }
-.plan { position: relative; display: grid; align-content: start; gap: 0.75rem; padding: 1.75rem 0 2rem; border-bottom: 1px solid var(--rule); }
-.plan-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; }
+.plan { display: grid; grid-template-rows: auto 1fr; gap: 0.75rem; padding: 1.75rem 0 2rem; border-bottom: 1px solid var(--rule); }
+.plan-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; min-height: 2rem; }
 .plan-flag { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--on-fill); background: var(--energie-fill); padding: 0.3rem 0.6rem; border-radius: 2px; }
 .plan-name { font-size: 2rem; }
 .plan-price { display: flex; align-items: baseline; gap: 0.4rem; }
 .plan-price b { font-size: clamp(2.75rem, 9vw, 3.75rem); line-height: 0.9; }
 .plan-price span { font-weight: 700; color: var(--muted); }
-.plan-month { font-weight: 600; }
-.plan-month small { display: block; font-weight: 400; font-size: 0.875rem; color: var(--muted); }
-.plan-perks { display: grid; gap: 0.5rem; margin-block: 0.5rem 0.75rem; }
-.plan-perks li { display: flex; gap: 0.5rem; align-items: flex-start; }
-.plan-perks svg { flex: none; margin-top: 0.2rem; color: var(--miscare); }
-.plan-cta { justify-self: start; }
-.plan.is-best { background: var(--band); color: var(--on-band); margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); border-bottom: 0; }
-.plan.is-best .plan-price span, .plan.is-best .plan-month small { color: var(--on-band-muted); }
-.plan.is-best .plan-perks svg { color: currentColor; }
+.plan-month { font-weight: 600; margin-bottom: 0.5rem; }
+.plan-cta { margin-top: auto; }
+.plan.is-best { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+.plan.is-best {
+  background: var(--band); color: var(--on-band);
+  & .plan-price span { color: var(--on-band-muted); }
+  & .plan-cta { background: var(--energie-fill); border-color: var(--energie-fill); color: var(--on-fill); }
+  & :focus-visible { outline-color: var(--on-band); }
+}
 @media (min-width: 700px) {
-  .plans { grid-template-columns: repeat(2, 1fr); column-gap: 2rem; }
-  .plan.is-best { margin-inline: 0; padding-inline: 1.5rem; }
+  .plans { grid-template-columns: repeat(2, 1fr); }
+  .plans-1 { grid-template-columns: 1fr; }
+  .plan, .plan.is-best { margin-inline: 0; padding-inline: 1.5rem; }
 }
 @media (min-width: 1100px) {
-  .plans { grid-template-columns: 1.25fr repeat(3, 1fr); column-gap: 0; }
-  .plan { padding-inline: 1.5rem; border-bottom: 0; border-left: 1px solid var(--rule); }
-  .plan.is-best { border-left: 0; padding-block: 2.25rem 2.5rem; }
-  .plans-few { grid-template-columns: repeat(auto-fit, minmax(16rem, 26rem)); }
+  .plans-4 { grid-template-columns: 1.25fr repeat(3, 1fr); }
+  .plans-4 .plan { border-bottom: 0; }
+  .plans-4 .plan + .plan { border-left: 1px solid var(--rule); }
 }
-.packages { margin-top: clamp(3rem, 7vw, 4.5rem); display: grid; gap: 1.25rem; }
-.pack-list { display: grid; gap: 0; border-top: 1px solid var(--rule-strong); }
-.pack { display: grid; gap: 0.75rem; padding-block: 1.5rem; border-bottom: 1px solid var(--rule); }
-.pack-head { display: grid; gap: 0.25rem; }
-.pack-name { font-weight: 700; font-size: 1.125rem; }
-.pack-price b { font-size: 1.75rem; }
-.pack-price s { text-decoration-thickness: 2px; text-decoration-color: var(--energie); }
-.pack-items { display: grid; gap: 0.25rem; color: var(--muted); }
-.pack-items li::before { content: '+ '; color: var(--ink); font-weight: 700; }
-.pack .btn { justify-self: start; }
+
+/* Price lists under the memberships: visits, personal training, services. */
+.price-cols, .price-block { display: grid; align-content: start; }
+.price-cols { gap: 3rem; margin-block: clamp(3rem, 7vw, 4.5rem) 3rem; }
+.price-block { gap: 0.75rem; }
+.price-list { border-top: 1px solid var(--rule-strong); margin-top: 0.5rem; }
+.price-row { display: flex; align-items: center; gap: 1rem; min-height: 4rem; padding-block: 0.6rem; border-bottom: 1px solid var(--rule); }
+.price-what { flex: 1; min-width: 0; display: grid; justify-items: start; }
+.price-name { font-weight: 650; line-height: 1.3; }
+.price-detail { font-size: 0.875rem; color: var(--muted); }
+.price-free { display: inline-flex; align-items: center; min-height: 44px; font-size: 0.9375rem; }
+.price-sum { font-weight: 700; white-space: nowrap; }
+.pt { width: 100%; margin-top: 0.5rem; border-collapse: collapse; table-layout: fixed; border-top: 1px solid var(--rule-strong); }
+.pt th, .pt td { padding: 0.6rem 0.5rem 0.6rem 0; text-align: left; font-weight: 650; line-height: 1.3; }
+.pt th + th, .pt td:last-child { padding-right: 0; }
+.pt thead th { font-size: 0.8125rem; color: var(--muted); vertical-align: bottom; }
+.pt tr { border-bottom: 1px solid var(--rule); }
+.pt .btn { width: 100%; }
 @media (min-width: 900px) {
-  .pack { grid-template-columns: 1.2fr 1.4fr auto; align-items: center; gap: 2rem; }
+  .price-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; }
+  .price-list-2 { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); column-gap: 4rem; }
 }
 
 /* ---------- Life Kids ---------- */
