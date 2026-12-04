@@ -155,6 +155,14 @@ for (const lang of ['ro', 'ru'] as const) {
   });
 }
 
+test('direction pages link to the promo while it runs', async ({ page }) => {
+  test.skip(!promoLive(promo), 'promo is off');
+  for (const p of pages.filter((x) => ['miscare', 'energie', 'stare'].includes(x.key))) {
+    await page.goto(p.path);
+    await expect(page.locator('.promo-line a')).toHaveAttribute('href', `${pathOf('home', p.lang)}#abonamente`);
+  }
+});
+
 for (const p of pages.filter((x) => ['miscare', 'energie', 'stare'].includes(x.key))) {
   test(`direction ${p.path} lists only its own classes, with true counts`, async ({ page }) => {
     await page.goto(p.path);

@@ -7,6 +7,7 @@ import type { Lang, DirectionId } from '../data/directions';
 import { directions, directionById } from '../data/directions';
 import { photos, type PhotoKey } from '../data/photos';
 import { ui } from '../data/ui';
+import { promo, promoLive } from '../data/promo';
 import { classesIn, timesPerWeek, countFor } from '../lib/data';
 import { pathFor } from '../lib/routes';
 import Base from '../layouts/Base.astro';
@@ -93,6 +94,7 @@ const others = directions.filter((x) => x.id !== id);
       <div class="section-head">
         <h2 class="h2" id="plan-title">{t.planFor}</h2>
         <p><a class="text-link" href={`${pathFor(lang, 'home')}#abonamente`}>{t.allPlans}</a></p>
+        {promoLive(promo) && <p class="promo-line"><a class="text-link" href={`${pathFor(lang, 'home')}#abonamente`}>{promo.line[lang]}<Icon name="arrow" size={18} /></a></p>}
       </div>
       <div class="dir-plans">
         <Plans lang={lang} only={d.plans} />
