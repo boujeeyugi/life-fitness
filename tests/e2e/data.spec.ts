@@ -56,7 +56,7 @@ for (const lang of ['ro', 'ru'] as const) {
       as.map((a) => [a.getAttribute('data-param')!, a.getAttribute('data-facts')!, (a.closest('.swap > div, .price-row, td, .promo .plan')!.querySelector('.plan-price, .price-sum') ?? a).textContent!]));
     for (const [param] of links) expect(param).toMatch(/^[A-Za-z0-9_-]{1,64}$/);
     // The price in the booking sheet and the price on the page.
-    const inSheet = links.map(([p, facts]) => [p, digits(JSON.parse(facts).at(-1)[1])]);
+    const inSheet = links.map(([p, facts]) => [p, digits(facts.split('=').at(-1)!)]);
     expect(Object.fromEntries(inSheet)).toEqual(priceList);
     for (const [p, , text] of links.filter(([p]) => !p.startsWith('pt_'))) expect(digits(text), p).toBe(priceList[p]);
     for (const [p, , text] of links.filter(([p]) => p.startsWith('pt_'))) expect(text.replace(/\s/g, ''), p).toContain(`:${priceList[p]}MDL`);

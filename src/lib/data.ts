@@ -36,7 +36,10 @@ export const formatMDL = (n: number) => n.toLocaleString('ro-MD').replace(/[Â â€
 
 export const tgLink = (param: string) => `https://t.me/${site.telegramBot}?start=${param}`;
 
+// Summary rows for the booking sheet, as "label=value|label=value" (JSON quotes would be escaped and bloat the page).
+export const sheetFacts = (rows: string[][]) => rows.map((r) => r.join('=')).join('|');
+
 // Attributes for a link that opens the booking sheet with a summary (plain Telegram link without JS).
 export const bookPrice = (param: string, kind: string, title: string, facts: [string, string][]) => ({
-  href: tgLink(param), 'data-book': 'plan', 'data-param': param, 'data-kind': kind, 'data-title': title, 'data-facts': JSON.stringify(facts),
+  href: tgLink(param), 'data-book': 'plan', 'data-param': param, 'data-kind': kind, 'data-title': title, 'data-facts': sheetFacts(facts),
 });

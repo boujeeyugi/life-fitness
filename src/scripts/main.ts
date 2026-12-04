@@ -80,7 +80,7 @@ if (sheet && typeof sheet.showModal === 'function') {
     kind.textContent = type === 'trial' ? '' : a.dataset.kind ?? sheet.dataset.tClass ?? '';
     kind.hidden = type === 'trial';
     title.textContent = type === 'trial' ? sheet.dataset.tTrial! : a.dataset.title ?? '';
-    const rows: [string, string][] = a.dataset.facts ? JSON.parse(a.dataset.facts) : [];
+    const rows = a.dataset.facts ? a.dataset.facts.split('|').map((r) => r.split('=')) : [];
     facts.replaceChildren(...rows.map(([k, v]) => {
       const d = document.createElement('div');
       const dt = document.createElement('dt'); dt.textContent = k;

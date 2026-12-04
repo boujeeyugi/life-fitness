@@ -76,8 +76,8 @@ const jsonLd = {
   <script is:inline>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  {/* Hides the promo if this build is older than its last day (Chișinău time). */}
   {promoOn && <script is:inline>
-    // Hide the promo if this build is older than its last day (Chișinău time).
     (function (r) { if (r.dataset.promoEnds && new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Chisinau' }).format(new Date()) > r.dataset.promoEnds) r.classList.remove('promo-on'); })(document.documentElement);
   </script>}
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />

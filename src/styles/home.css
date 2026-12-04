@@ -167,7 +167,8 @@
 .plan-price { display: flex; align-items: baseline; gap: 0.4rem; }
 .plan-price b { font-size: clamp(2.75rem, 9vw, 3.75rem); line-height: 0.9; }
 .plan-price span { font-weight: 700; color: var(--muted); }
-.plan-month { font-weight: 600; margin-bottom: 0.5rem; }
+.plan-month { font-weight: 600; }
+.plan-month, .plan-price:has(+ .plan-cta) { margin-bottom: 0.5rem; }
 .plan-cta { margin-top: auto; }
 /* One best value at a time: the promo's 12 + 2 while it runs, the 12-month card otherwise and always for students and 70+. */
 :is(:root:not(.promo-on) .members, :root:has(#tarif-redus:checked) .members, :root:not(:has(#tarif-redus:checked)) .promo) .is-best {
