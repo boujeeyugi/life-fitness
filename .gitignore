@@ -10,3 +10,4 @@ playwright-report/
 .DS_Store
 .qa/test-results/
 .qa/report/
+.qa/pricing-update/

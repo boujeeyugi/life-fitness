@@ -51,13 +51,49 @@
   "page": "/energie/",
   "kind": "plan",
   "param": "abon_12luni",
-  "cls": "btn btn-primary plan-cta"
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
   "kind": "plan",
-  "param": "abon_grup10",
-  "cls": "btn btn-ghost btn-sm"
+  "param": "abon_12luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/energie/",
+  "kind": "plan",
+  "param": "abon_6luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/energie/",
+  "kind": "plan",
+  "param": "abon_6luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/energie/",
+  "kind": "plan",
+  "param": "abon_3luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/energie/",
+  "kind": "plan",
+  "param": "abon_3luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/energie/",
+  "kind": "plan",
+  "param": "abon_1luna",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/energie/",
+  "kind": "plan",
+  "param": "abon_1luna_st",
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
@@ -290,13 +326,43 @@
  {
   "page": "/",
   "kind": "plan",
+  "param": "promo_12p2",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "promo_6p1",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "promo_3p1",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
   "param": "abon_12luni",
-  "cls": "btn btn-primary plan-cta"
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_12luni_st",
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_6luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_6luni_st",
   "cls": "btn btn-ghost plan-cta"
  },
  {
@@ -308,19 +374,109 @@
  {
   "page": "/",
   "kind": "plan",
-  "param": "abon_daytime",
+  "param": "abon_3luni_st",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
-  "param": "abon_pt10",
+  "param": "abon_1luna",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_1luna_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "text-link price-free"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "abon_vizita",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/",
   "kind": "plan",
-  "param": "abon_grup10",
+  "param": "viz_10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "viz_20",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "viz_45",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "pt_1_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "pt_1_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "pt_5_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "pt_5_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "pt_10_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "pt_10_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "pt_split10_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "pt_split10_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "serv_masaj30",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/",
+  "kind": "plan",
+  "param": "serv_masaj60",
   "cls": "btn btn-ghost btn-sm"
  },
  {
@@ -441,13 +597,61 @@
   "page": "/miscare/",
   "kind": "plan",
   "param": "abon_12luni",
-  "cls": "btn btn-primary plan-cta"
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
-  "param": "abon_pt10",
-  "cls": "btn btn-ghost btn-sm"
+  "param": "abon_12luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "pt_1_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "pt_1_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "pt_5_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "pt_5_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "pt_10_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "pt_10_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "pt_split10_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/miscare/",
+  "kind": "plan",
+  "param": "pt_split10_nm",
+  "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/miscare/",
@@ -525,13 +729,61 @@
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "abon_12luni",
-  "cls": "btn btn-primary plan-cta"
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
-  "param": "abon_pt10",
-  "cls": "btn btn-ghost btn-sm"
+  "param": "abon_12luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "pt_1_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "pt_1_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "pt_5_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "pt_5_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "pt_10_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "pt_10_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "pt_split10_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/dvizhenie/",
+  "kind": "plan",
+  "param": "pt_split10_nm",
+  "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/dvizhenie/",
@@ -597,13 +849,49 @@
   "page": "/ru/energiya/",
   "kind": "plan",
   "param": "abon_12luni",
-  "cls": "btn btn-primary plan-cta"
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "plan",
-  "param": "abon_grup10",
-  "cls": "btn btn-ghost btn-sm"
+  "param": "abon_12luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "plan",
+  "param": "abon_6luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "plan",
+  "param": "abon_6luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "plan",
+  "param": "abon_3luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "plan",
+  "param": "abon_3luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "plan",
+  "param": "abon_1luna",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/energiya/",
+  "kind": "plan",
+  "param": "abon_1luna_st",
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
@@ -741,12 +1029,48 @@
   "page": "/ru/garmoniya/",
   "kind": "plan",
   "param": "abon_12luni",
-  "cls": "btn btn-primary plan-cta"
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "plan",
-  "param": "abon_daytime",
+  "param": "abon_12luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "plan",
+  "param": "abon_6luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "plan",
+  "param": "abon_6luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "plan",
+  "param": "abon_3luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "plan",
+  "param": "abon_3luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "plan",
+  "param": "abon_1luna",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/garmoniya/",
+  "kind": "plan",
+  "param": "abon_1luna_st",
   "cls": "btn btn-ghost plan-cta"
  },
  {
@@ -980,13 +1304,43 @@
  {
   "page": "/ru/",
   "kind": "plan",
+  "param": "promo_12p2",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "promo_6p1",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "promo_3p1",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
   "param": "abon_12luni",
-  "cls": "btn btn-primary plan-cta"
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_12luni_st",
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_6luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_6luni_st",
   "cls": "btn btn-ghost plan-cta"
  },
  {
@@ -998,19 +1352,109 @@
  {
   "page": "/ru/",
   "kind": "plan",
-  "param": "abon_daytime",
+  "param": "abon_3luni_st",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
-  "param": "abon_pt10",
+  "param": "abon_1luna",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_1luna_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/ru/",
+  "kind": "trial",
+  "param": "trial_nehotarat",
+  "cls": "text-link price-free"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "abon_vizita",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/ru/",
   "kind": "plan",
-  "param": "abon_grup10",
+  "param": "viz_10",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "viz_20",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "viz_45",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "pt_1_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "pt_1_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "pt_5_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "pt_5_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "pt_10_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "pt_10_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "pt_split10_m",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "pt_split10_nm",
+  "cls": "btn btn-ghost btn-sm num"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "serv_masaj30",
+  "cls": "btn btn-ghost btn-sm"
+ },
+ {
+  "page": "/ru/",
+  "kind": "plan",
+  "param": "serv_masaj60",
   "cls": "btn btn-ghost btn-sm"
  },
  {
@@ -1191,12 +1635,48 @@
   "page": "/stare-de-bine/",
   "kind": "plan",
   "param": "abon_12luni",
-  "cls": "btn btn-primary plan-cta"
+  "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "plan",
-  "param": "abon_daytime",
+  "param": "abon_12luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "plan",
+  "param": "abon_6luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "plan",
+  "param": "abon_6luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "plan",
+  "param": "abon_3luni",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "plan",
+  "param": "abon_3luni_st",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "plan",
+  "param": "abon_1luna",
+  "cls": "btn btn-ghost plan-cta"
+ },
+ {
+  "page": "/stare-de-bine/",
+  "kind": "plan",
+  "param": "abon_1luna_st",
   "cls": "btn btn-ghost plan-cta"
  },
  {
