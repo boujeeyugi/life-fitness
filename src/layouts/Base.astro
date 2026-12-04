@@ -8,6 +8,7 @@ import { seo } from '../data/seo';
 import { site } from '../data/site';
 import { photos } from '../data/photos';
 import { ui } from '../data/ui';
+import { promo, promoLive } from '../data/promo';
 import Header from '../components/Header.astro';
 import ContactBand from '../components/ContactBand.astro';
 import MobileBar from '../components/MobileBar.astro';
@@ -23,6 +24,7 @@ const ro = new URL(pathFor('ro', page), site.url).href;
 const ru = new URL(pathFor('ru', page), site.url).href;
 const og = await getImage({ src: photos.miscare.src, width: 1200, height: 630, fit: 'cover', format: 'jpg' });
 const ogUrl = new URL(og.src, site.url).href;
+const promoOn = promoLive(promo);
 const GA4 = import.meta.env.PUBLIC_GA4_ID;
 const PIXEL = import.meta.env.PUBLIC_META_PIXEL_ID;
 
@@ -40,7 +42,7 @@ const jsonLd = {
 };
 ---
 <!doctype html>
-<html lang={t.htmlLang}>
+<html lang={t.htmlLang} class={promoOn ? 'promo-on' : undefined} data-promo-ends={promoOn && promo.endsAt ? promo.endsAt : undefined}>
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
@@ -72,6 +74,10 @@ const jsonLd = {
   <script is:inline>
     try { const t = localStorage.getItem('theme'); if (t) document.documentElement.dataset.theme = t; } catch (e) {}
   </script>
+  {promoOn && <script is:inline>
+    // Hide the promo if this build is older than its last day (Chișinău time).
+    (function (r) { if (r.dataset.promoEnds && new Intl.DateTimeFormat('sv-SE', { timeZone: 'Europe/Chisinau' }).format(new Date()) > r.dataset.promoEnds) r.classList.remove('promo-on'); })(document.documentElement);
+  </script>}
   <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />
   {GA4 && <script is:inline async src={`https://www.googletagmanager.com/gtag/js?id=${GA4}`}></script>}
   {GA4 && <script is:inline define:vars={{ GA4 }}>

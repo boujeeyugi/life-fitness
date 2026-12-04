@@ -3,13 +3,17 @@
 import type { Lang } from '../data/directions';
 import { ui } from '../data/ui';
 import { site } from '../data/site';
+import { promo, promoLive } from '../data/promo';
+import Icon from './Icon.astro';
 import { totalClassesPerWeek, trainerCount } from '../lib/data';
 interface Props { lang: Lang }
-const t = ui[Astro.props.lang];
+const { lang } = Astro.props;
+const t = ui[lang];
 const facts = [t.trust.machines(site.machineTypes), t.trust.classes(totalClassesPerWeek), t.trust.trainers(trainerCount), t.trust.trial];
 ---
 <div class="trust">
   <ul class="wrap trust-list">
     {facts.map(([big, label]) => <li><b class="display num">{big}</b><span>{label}</span></li>)}
   </ul>
+  {promoLive(promo) && <p class="wrap promo-line"><a class="text-link" href="#abonamente">{promo.line[lang]}<Icon name="arrow" size={18} /></a></p>}
 </div>

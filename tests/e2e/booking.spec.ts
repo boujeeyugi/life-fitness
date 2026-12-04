@@ -37,7 +37,7 @@ test('every Telegram link in dist has a valid start param; the list goes to .qa/
       rows.push({ page: f.replace(/^dist|index\.html$/g, '') || '/', kind: m[2], param, cls: attrs.match(/class="([^"]+)"/)?.[1] ?? '' });
     }
   }
-  const formats = { class: /^[a-z]+_(lu|ma|mi|jo|vi|sa)_\d{4}$/, trial: /^trial_[a-z-]+$/, plan: /^(abon_[a-z0-9]+(_st)?|viz_\d+|pt_(split)?\d+_n?m|serv_masaj\d+)$/ } as Record<string, RegExp>;
+  const formats = { class: /^[a-z]+_(lu|ma|mi|jo|vi|sa)_\d{4}$/, trial: /^trial_[a-z-]+$/, plan: /^(abon_[a-z0-9]+(_st)?|viz_\d+|pt_(split)?\d+_n?m|serv_masaj\d+|promo_\d+p\d)$/ } as Record<string, RegExp>;
   for (const r of rows) expect(r.param, `${r.page} ${r.kind}`).toMatch(formats[r.kind]);
   mkdirSync('.qa', { recursive: true });
   writeFileSync('.qa/booking-params.json', JSON.stringify(rows, null, 1));

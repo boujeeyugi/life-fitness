@@ -26,6 +26,7 @@ export const trialParam = (what: string) => safe(`trial_${what}`);
 export const planParam = (id: string, reduced = false) => safe(`abon_${id}${reduced ? '_st' : ''}`);
 export const visitParam = (visits: number) => safe(`viz_${visits}`);
 export const trainingParam = (id: string, member: boolean) => safe(`pt_${id}_${member ? 'm' : 'nm'}`);
+export const promoParam = (id: string) => safe(`promo_${id}`);
 export const serviceParam = (id: string) => safe(`serv_${id}`);
 
 // Price per month, rounded to 10 MDL.

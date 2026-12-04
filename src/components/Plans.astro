@@ -11,9 +11,12 @@ const t = ui[lang];
 const list = plans.flatMap((p) => (p.months && (!only || only.includes(p.id)) ? [{ ...p, months: p.months }] : []));
 ---
 <div class="members">
-  <div class="seg" role="radiogroup" aria-label={t.tariff}>
-    <label><input type="radio" name="tarif" value="standard" checked /><span>{t.tariffStd}</span></label>
-    <label><input type="radio" name="tarif" value="redus" id="tarif-redus" /><span>{t.tariffReduced}</span></label>
+  <div class="members-head">
+    <h3 class="h3">{t.unlimitedTitle}</h3>
+    <div class="seg" role="radiogroup" aria-label={t.tariff}>
+      <label><input type="radio" name="tarif" value="standard" checked /><span>{t.tariffStd}</span></label>
+      <label><input type="radio" name="tarif" value="redus" id="tarif-redus" /><span>{t.tariffReduced}</span></label>
+    </div>
   </div>
   <ul class={`plans plans-${list.length}`}>
     {list.map((p) => {
@@ -25,7 +28,7 @@ const list = plans.flatMap((p) => (p.months && (!only || only.includes(p.id)) ? 
       return (
         <li class={`plan${p.best ? ' is-best' : ''}`}>
           <div class="plan-head">
-            <h3 class="plan-name display">{name}</h3>
+            <h4 class="plan-name display">{name}</h4>
             {p.best && <p class="plan-flag">{t.bestValue}</p>}
           </div>
           <div class="swap">

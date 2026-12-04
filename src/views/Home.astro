@@ -6,6 +6,7 @@ import Base from '../layouts/Base.astro';
 import Hero from '../components/Hero.astro';
 import TrustStrip from '../components/TrustStrip.astro';
 import Schedule from '../components/Schedule.astro';
+import Promo from '../components/Promo.astro';
 import Plans from '../components/Plans.astro';
 import Visits from '../components/Visits.astro';
 import Training from '../components/Training.astro';
@@ -28,6 +29,7 @@ const t = ui[lang];
         <h2 class="h2" id="plans-title">{t.plansTitle}</h2>
         <p class="lead">{t.plansLead}</p>
       </div>
+      <Promo lang={lang} />
       <Plans lang={lang} />
       <div class="price-cols">
         <Visits lang={lang} />

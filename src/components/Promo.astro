@@ -1,0 +1,38 @@
+---
+// Holiday offers on top of the pricing section. Rendered only while the promo runs; Base.astro hides it if the build outlives it.
+import type { Lang } from '../data/directions';
+import { promo, promoLive } from '../data/promo';
+import { ui } from '../data/ui';
+import { perMonth, formatMDL, promoParam, bookPrice } from '../lib/data';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const t = ui[lang];
+---
+{promoLive(promo) && (
+  <div class="promo" aria-labelledby="promo-title" role="region">
+    <div class="promo-head">
+      <h3 class="h3" id="promo-title">{promo.title[lang]}</h3>
+      <p class="muted">{promo.lead[lang]}</p>
+    </div>
+    <ul class="plans plans-3">
+      {promo.offers.map((o) => {
+        const gift = t.giftMonths(o.free);
+        const what = [`${t.months(o.months)} + ${o.free} ${t.giftFree}`, o.extra?.[lang]].filter(Boolean).join(' + ');
+        return (
+          <li class={`plan${o.best ? ' is-best' : ''}`}>
+            <div class="plan-head">
+              <h4 class="plan-name display">{gift}</h4>
+              {o.best && <p class="plan-flag">{t.bestValue}</p>}
+            </div>
+            <p class="promo-what">{what}</p>
+            <p class="plan-price"><b class="display num">{formatMDL(o.price)}</b> <span>MDL</span></p>
+            <p class="plan-month num">{t.perMonth(formatMDL(perMonth(o.price, o.months + o.free)))}</p>
+            <a class="btn btn-ghost plan-cta" {...bookPrice(promoParam(o.id), promo.title[lang], what, [[t.sheetPrice, `${formatMDL(o.price)} MDL`]])}>
+              {t.choose} <span class="sr-only">{what}</span>
+            </a>
+          </li>
+        );
+      })}
+    </ul>
+  </div>
+)}

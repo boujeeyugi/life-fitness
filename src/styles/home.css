@@ -143,7 +143,8 @@
 
 /* ---------- Plans ---------- */
 .members { display: grid; gap: 1.5rem; }
-.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; justify-self: start; border: 1.5px solid var(--rule-strong); border-radius: var(--radius); }
+.members-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; }
+.seg { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; border: 1.5px solid var(--rule-strong); border-radius: var(--radius); }
 .seg label { position: relative; display: grid; place-items: center; min-height: 44px; padding: 0.4rem 1rem; font-size: 0.9375rem; font-weight: 600; line-height: 1.2; text-align: center; }
 .seg input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: pointer; }
 .seg label:has(:checked) { background: var(--ink); color: var(--ground); }
@@ -159,7 +160,8 @@
 .plans { display: grid; gap: 0; border-top: 1px solid var(--rule-strong); }
 .plan { display: grid; grid-template-rows: auto 1fr; gap: 0.75rem; padding: 1.75rem 0 2rem; border-bottom: 1px solid var(--rule); }
 .plan-head { display: flex; flex-wrap: wrap; align-items: center; gap: 0.4rem 0.75rem; min-height: 2rem; }
-.plan-flag { font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
+/* Hidden, not removed, so a card keeps its size when it stops being the best value. */
+.plan-flag { visibility: hidden; font-size: 0.8125rem; font-weight: 700; letter-spacing: 0.04em; text-transform: uppercase;
   color: var(--on-fill); background: var(--energie-fill); padding: 0.3rem 0.6rem; border-radius: 2px; }
 .plan-name { font-size: 2rem; }
 .plan-price { display: flex; align-items: baseline; gap: 0.4rem; }
@@ -167,23 +169,42 @@
 .plan-price span { font-weight: 700; color: var(--muted); }
 .plan-month { font-weight: 600; margin-bottom: 0.5rem; }
 .plan-cta { margin-top: auto; }
-.plan.is-best { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
-.plan.is-best {
+/* One best value at a time: the promo's 12 + 2 while it runs, the 12-month card otherwise and always for students and 70+. */
+:is(:root:not(.promo-on) .members, :root:has(#tarif-redus:checked) .members, :root:not(:has(#tarif-redus:checked)) .promo) .is-best {
   background: var(--band); color: var(--on-band);
   & .plan-price span { color: var(--on-band-muted); }
+  @media (max-width: 699.98px) { margin-inline: calc(-1 * var(--gutter)); padding-inline: var(--gutter); }
+  & .plan-flag { visibility: visible; }
+  & .promo-what { color: inherit; }
   & .plan-cta { background: var(--energie-fill); border-color: var(--energie-fill); color: var(--on-fill); }
   & :focus-visible { outline-color: var(--on-band); }
 }
 @media (min-width: 700px) {
   .plans { grid-template-columns: repeat(2, 1fr); }
-  .plans-1 { grid-template-columns: 1fr; }
-  .plan, .plan.is-best { margin-inline: 0; padding-inline: 1.5rem; }
+  .plans-1, .plans-3 { grid-template-columns: 1fr; }
+  .plan { padding-inline: 1.5rem; }
+}
+@media (min-width: 900px) {
+  .plans-3 { grid-template-columns: 1.35fr 1fr 1fr; }
+  .plans-3 .plan + .plan { border-left: 1px solid var(--rule); }
 }
 @media (min-width: 1100px) {
   .plans-4 { grid-template-columns: 1.25fr repeat(3, 1fr); }
   .plans-4 .plan { border-bottom: 0; }
   .plans-4 .plan + .plan { border-left: 1px solid var(--rule); }
 }
+
+/* Holiday promo */
+:root:not(.promo-on) :is(.promo, .promo-line) { display: none; }
+.promo { margin-bottom: clamp(3rem, 7vw, 4.5rem); }
+.promo-head { display: grid; gap: 0.5rem; margin-bottom: 1.5rem; }
+.promo-head::before { content: ''; width: 2.5rem; height: 3px; border-radius: 2px; background: var(--energie); }
+.promo .plan { grid-template-rows: auto auto auto auto 1fr; }
+@media (min-width: 900px) { .promo .plan { grid-row: span 5; grid-template-rows: subgrid; } }
+.promo-what { color: var(--muted); }
+.promo .plan-cta { justify-self: start; align-self: end; }
+.promo-line { padding-block: 0.25rem; border-top: 1px solid var(--rule); }
+.promo-line a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 44px; }
 
 /* Price lists under the memberships: visits, personal training, services. */
 .price-cols, .price-block { display: grid; align-content: start; }
