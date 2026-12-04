@@ -203,6 +203,9 @@ A colored panel per direction: the lane number and icon, the huge italic lane wo
 ### Schedule row and meter (signature)
 Each row: the time in display numerals, the class name and tagged lane, an intensity meter (three bars of 40/70/100% height, lit to the level), and a book button. Now is a filled badge with the lane fill; Next is an outlined badge in the lane color; past rows go muted and lose their book button.
 
+### Memberships and price lists
+Memberships are columns divided by hairlines; only the best value sits on the Night Band, and there is one best value at a time. A two-part switch (4px outline, ink fill on the selected half) swaps standard and student / 70+ prices in the same cell, so nothing moves. Everything else (visits, personal training, services) is rows with hairlines, never cards. A promo uses the same columns plus a short 3px Crimson bar over its title.
+
 ### Booking sheet
 A native dialog: bottom sheet on phones, centered card from 700px, sliding in over 0.32s. Picks are bordered tiles with a lane-colored icon square; the confirm button is full width at 52px.
 

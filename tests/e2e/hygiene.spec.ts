@@ -82,7 +82,7 @@ test('placeholders for unknown facts stay visible and look like placeholders', a
   for (const path of ['/', '/ru/']) {
     await page.goto(path);
     const ph = page.locator('#contact .placeholder');
-    await expect(ph).toHaveCount(3);
+    await expect(ph).toHaveCount(2);
     for (const el of await ph.all()) {
       await el.scrollIntoViewIfNeeded();
       await expect(el).toBeVisible();

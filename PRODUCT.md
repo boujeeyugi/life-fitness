@@ -38,7 +38,7 @@ A neighborhood gym with the full spread under one roof: strength floor (20+ mach
 - Telegram deep link `https://t.me/{BOT}?start={param}`, param ≤64 chars `[A-Za-z0-9_-]`.
 - Optional GA4 / Meta Pixel via env vars.
 - Lighthouse mobile: Perf ≥95, A11y ≥95, LCP <2.0s, CLS <0.05.
-- **Unknown, must stay visible placeholders:** street address, opening hours, real photos, real bot name.
+- **Unknown, must stay visible placeholders:** opening hours, real photos, real bot name.
 - Removable "DEMO / v1 for review" ribbon via one config flag.
 
 ## Brand Commitments
@@ -51,9 +51,9 @@ A neighborhood gym with the full spread under one roof: strength floor (20+ mach
 
 ## Evidence on Hand
 
-- Real: schedule, membership and package prices, trainer names and roles (Vladimir: trainer & nutritionist; Antonia: yoga instructor; Tatiana: nutritionist), phone +373 600 44 448, email life.fitness.new@gmail.com, "20+ machine types".
-- Absent, never fabricate: testimonials, Google reviews, address, opening hours, trainer photos, gym photos (stock in v1, swappable from one file).
-- `reference/` folder (poster, demo.html) was not present in the project; schedule taken from the brief text.
+- Real: schedule, trainer names and roles (Vladimir: trainer & nutritionist; Antonia: yoga instructor; Tatiana: nutritionist), prices from the official list of 30.08.2026, phone 060 044 448, address str. Albișoara 82/8, Instagram @lifefitness_md, email life.fitness.new@gmail.com, "20+ machine types".
+- Absent, never fabricate: testimonials, Google reviews, opening hours, trainer photos, gym photos (stock in v1, swappable from one file).
+- `reference/` holds the official price list and the winter promo poster. The schedule was taken from the brief text.
 
 ## Product Principles
 

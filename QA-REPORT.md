@@ -2,6 +2,8 @@
 
 Date: 2026-10-29 · Scope: 10 pages (5 RO + 5 RU) in the layout matrix, plus the RO and RU 404 (status and language) in the routes and SEO tests. Chromium at 320–1920 px; WebKit at 390 and 1440 px plus the `@webkit`-tagged e2e tests. Light and dark.
 
+> Update, 2026-12-04: the price list, Telegram params for plans, phone format and address described below were replaced. Current params are in `.qa/booking-params.json`. The rest of this report is a record of the v1 check.
+
 ## Summary
 
 **Ready: yes, as a demo for the owner to review. Not yet for public launch.** Four placeholders and one data question have to be settled first (see *Questions for the owner*).

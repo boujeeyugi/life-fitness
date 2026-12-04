@@ -1,4 +1,13 @@
 import type { L } from './directions';
+import { plans } from './plans';
+import { training } from './training';
+import { serviceById } from './services';
+import { formatMDL } from '../lib/data';
+
+// Prices in the answers come from the price data.
+const mdl = (n: number) => `${formatMDL(n)} MDL`;
+const year = plans.find((p) => p.id === '12luni')!;
+const [pt1, pt10] = ['1', '10'].map((id) => training.find((x) => x.id === id)!);
 
 export const faq: { q: L; a: L }[] = [
   {
@@ -30,17 +39,38 @@ export const faq: { q: L; a: L }[] = [
     },
   },
   {
-    q: { ro: 'Ce include Day Time?', ru: 'Что входит в Day Time?' },
+    q: { ro: 'Ce include abonamentul?', ru: 'Что входит в абонемент?' },
     a: {
-      ro: 'Acces la club între 08:00 și 16:00, plus 7 zile bonus și 20 de minute de solariu. Bun dacă te antrenezi dimineața sau în pauza de prânz.',
-      ru: 'Доступ в клуб с 08:00 до 16:00, плюс 7 бонусных дней и 20 минут солярия. Удобно, если вы тренируетесь утром или в обед.',
+      ro: 'Cu un abonament nelimitat vii de câte ori vrei în perioada aleasă. Cu unul pe vizite ai un număr fix de intrări. Antrenamentele personale, masajul și solariul se achită separat.',
+      ru: 'С безлимитным абонементом вы приходите сколько угодно раз за выбранный срок. С абонементом на посещения число визитов фиксировано. Персональные тренировки, массаж и солярий оплачиваются отдельно.',
     },
   },
   {
-    q: { ro: 'Ce sunt zilele bonus?', ru: 'Что такое бонусные дни?' },
+    q: { ro: 'Există prețuri pentru studenți și 70+?', ru: 'Есть ли цены для студентов и людей 70+?' },
     a: {
-      ro: 'Zile adăugate gratuit la abonament. La 12 luni primești încă 90 de zile, deci plătești un an și te antrenezi 15 luni.',
-      ru: 'Дни, которые добавляются к абонементу бесплатно. К 12 месяцам идут ещё 90 дней: платите за год, тренируетесь 15 месяцев.',
+      ro: `Da, la abonamentele nelimitate. De exemplu, 12 luni costă ${mdl(year.priceReduced!)} în loc de ${mdl(year.price)}. Statutul se confirmă cu un document.`,
+      ru: `Да, на безлимитные абонементы. Например, 12 месяцев стоят ${mdl(year.priceReduced!)} вместо ${mdl(year.price)}. Статус нужно подтвердить документом.`,
+    },
+  },
+  {
+    q: { ro: 'Cât costă un antrenament personal?', ru: 'Сколько стоит персональная тренировка?' },
+    a: {
+      ro: `O ședință de 60 de minute costă ${mdl(pt1.member)} dacă ai abonament activ și ${mdl(pt1.nonMember)} fără abonament. 10 ședințe costă ${mdl(pt10.member)}, respectiv ${mdl(pt10.nonMember)}.`,
+      ru: `Занятие на 60 минут стоит ${mdl(pt1.member)} с действующим абонементом и ${mdl(pt1.nonMember)} без него. 10 занятий стоят ${mdl(pt10.member)} и ${mdl(pt10.nonMember)} соответственно.`,
+    },
+  },
+  {
+    q: { ro: 'Pot îngheța abonamentul?', ru: 'Можно ли заморозить абонемент?' },
+    a: {
+      ro: `Da, pentru 30 de zile. Costă ${mdl(serviceById.inghetare.price)}.`,
+      ru: `Да, на 30 дней. Это стоит ${mdl(serviceById.inghetare.price)}.`,
+    },
+  },
+  {
+    q: { ro: 'Pot trece abonamentul pe altă persoană?', ru: 'Можно ли передать абонемент другому человеку?' },
+    a: {
+      ro: `Da. Transferul costă ${mdl(serviceById.transfer.price)}.`,
+      ru: `Да. Переоформление стоит ${mdl(serviceById.transfer.price)}.`,
     },
   },
 ];
