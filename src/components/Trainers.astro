@@ -1,5 +1,6 @@
 ---
-// Team. Portraits stay as visible placeholders until real photos exist (trainers.ts photo: null).
+// Team. A trainer without a photo (trainers.ts photo: null) keeps a visible placeholder.
+import { Image } from 'astro:assets';
 import type { Lang, DirectionId } from '../data/directions';
 import { directionById } from '../data/directions';
 import { trainers } from '../data/trainers';
@@ -13,10 +14,12 @@ const list = picked.length ? picked : trainers;
 <ul class="team">
   {list.map((x) => (
     <li class="trainer">
-      <div class="trainer-photo" role="img" aria-label={`${x.name[lang]}: ${t.photoSoon}`}><span aria-hidden="true">{t.photoSoon}</span></div>
+      {x.photo
+        ? <Image class="trainer-photo" src={x.photo} alt={x.name[lang]} widths={[240, 480]} sizes="(min-width: 700px) 18rem, 5.5rem" loading="lazy" />
+        : <div class="trainer-photo" role="img" aria-label={`${x.name[lang]}: ${t.photoSoon}`}><span aria-hidden="true">{t.photoSoon}</span></div>}
       <p class="trainer-name display">{x.name[lang]}</p>
       <p class="trainer-role">{x.role[lang]}</p>
-      <p class="trainer-tags">{x.directions.map((d) => <span class={`tag d-${d}`}>{directionById[d].word[lang]}</span>)}</p>
+      {x.directions.length > 0 && <p class="trainer-tags">{x.directions.map((d) => <span class={`tag d-${d}`}>{directionById[d].word[lang]}</span>)}</p>}
     </li>
   ))}
 </ul>

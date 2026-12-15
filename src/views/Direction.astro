@@ -14,6 +14,7 @@ import Base from '../layouts/Base.astro';
 import TrialButton from '../components/TrialButton.astro';
 import WeekGrid from '../components/WeekGrid.astro';
 import Trainers from '../components/Trainers.astro';
+import { trainers } from '../data/trainers';
 import Plans from '../components/Plans.astro';
 import Training from '../components/Training.astro';
 import Icon from '../components/Icon.astro';
@@ -26,6 +27,7 @@ const n = directions.indexOf(d) + 1;
 const photo = photos[d.photo as PhotoKey];
 const list = classesIn(id);
 const others = directions.filter((x) => x.id !== id);
+const hasTeam = trainers.some((x) => x.directions.includes(id)); // no section until a trainer is assigned here
 ---
 <Base lang={lang} page={id}>
   <header class={`dir-hero d-${id}`}>
@@ -82,12 +84,14 @@ const others = directions.filter((x) => x.id !== id);
     </section>
   )}
 
-  <section class="section" aria-labelledby="team-title">
-    <div class="wrap split">
-      <div class="section-head"><h2 class="h2" id="team-title">{t.teamFor}</h2></div>
-      <div><Trainers lang={lang} only={id} /></div>
-    </div>
-  </section>
+  {hasTeam && (
+    <section class="section" aria-labelledby="team-title">
+      <div class="wrap split">
+        <div class="section-head"><h2 class="h2" id="team-title">{t.teamFor}</h2></div>
+        <div><Trainers lang={lang} only={id} /></div>
+      </div>
+    </section>
+  )}
 
   <section class="section plans-section" aria-labelledby="plan-title">
     <div class="wrap split">

@@ -51,8 +51,8 @@ A neighborhood gym with the full spread under one roof: strength floor (20+ mach
 
 ## Evidence on Hand
 
-- Real: schedule, trainer names and roles (Vladimir: trainer & nutritionist; Antonia: yoga instructor; Tatiana: nutritionist), prices from the official list of 30.08.2026, phone 060 044 448, address str. Albișoara 82/8, Instagram @lifefitness_md, email life.fitness.new@gmail.com, "20+ machine types".
-- Absent, never fabricate: testimonials, Google reviews, opening hours, trainer photos, gym photos (stock in v1, swappable from one file).
+- Real: schedule, trainer names and portraits (Denis, Inna, Irina, Maria, Sorina; roles and directions not yet confirmed, shown as "Antrenor"), prices from the official list of 30.08.2026, phone 060 044 448, address str. Albișoara 82/8, Instagram @lifefitness_md, email life.fitness.new@gmail.com, "20+ machine types".
+- Absent, never fabricate: testimonials, Google reviews, opening hours, gym photos (stock in v1, swappable from one file).
 - `reference/` holds the official price list and the winter promo poster. The schedule was taken from the brief text.
 
 ## Product Principles
