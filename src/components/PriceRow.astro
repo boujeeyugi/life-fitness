@@ -16,7 +16,7 @@ const mdl = `${formatMDL(price)} MDL`;
   </div>
   <span class="price-sum num">{mdl}</span>
   {book && (
-    <a class="btn btn-ghost btn-sm" {...bookPrice(book.param, book.kind, detail ? `${name}, ${detail}` : name, [[t.sheetPrice, mdl]])}>
+    <a class="btn btn-ghost btn-sm" {...bookPrice(lang, book.param, book.kind, detail ? `${name}, ${detail}` : name, [[t.sheetPrice, mdl]])}>
       {t.choose} <span class="sr-only">{name}</span>
     </a>
   )}

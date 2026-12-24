@@ -2,7 +2,7 @@
 import type { L } from './directions';
 
 export type Training = {
-  id: string; // Telegram param: pt_{id}_m (member) or pt_{id}_nm (non-member)
+  id: string; // Booking param: pt_{id}_m (member) or pt_{id}_nm (non-member)
   sessions: number;
   split?: boolean;
   member: number; // has an active membership

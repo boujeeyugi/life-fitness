@@ -7,7 +7,7 @@ export type Extra = { id: string; name: L; text: L };
 export type Direction = {
   id: DirectionId;
   slug: L; // URL segment per language
-  param: string; // Telegram trial param suffix
+  param: string; // Booking trial param suffix
   word: L;
   subtitle: L;
   intro: L;

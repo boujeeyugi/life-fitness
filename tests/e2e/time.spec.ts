@@ -101,7 +101,7 @@ test.describe('without JavaScript @webkit', () => {
     await expect(rows(page, 1)).toHaveCount(7);
     await expect(lane(page, 'miscare')).toHaveText('Vezi orarul');
     const href = await page.locator('#day-1 a.sched-book').first().getAttribute('href');
-    expect(href).toMatch(/^https:\/\/t\.me\/[A-Za-z0-9_]+\?start=pilates_lu_0900$/);
+    expect(decodeURIComponent(href!)).toBe('https://t.me/+37360044448?text=Bună ziua! Vreau să mă înscriu la Pilates, luni, 09:00.');
     await expect(page.locator('.plan').first()).toBeVisible();
   });
 });

@@ -80,7 +80,9 @@ for (const lang of ['ro', 'ru'] as const) {
     await expect(page.locator('.tariff-note')).toBeVisible();
     expect((await page.locator('#abonamente').boundingBox())!.height).toBe(before!.height);
     await list.locator('.plan-cta:visible').first().click();
-    await expect(page.locator('[data-sheet-go]')).toHaveAttribute('href', /\?start=abon_12luni_st$/);
+    const text = decodeURIComponent((await page.locator('[data-sheet-go]').getAttribute('href'))!);
+    expect(text).toContain('70+');
+    expect(digits(text.split(',').pop()!)).toBe(6500);
     await expect(page.locator('[data-sheet-facts]')).toContainText('70+');
   });
 

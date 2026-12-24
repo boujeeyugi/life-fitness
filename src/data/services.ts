@@ -2,7 +2,7 @@
 import type { L } from './directions';
 
 export type Service = {
-  id: string; // Telegram param for bookable ones: serv_{id}
+  id: string; // Booking param for bookable ones: serv_{id}
   name: L;
   detail: L | null;
   price: number;

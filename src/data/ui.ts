@@ -111,6 +111,11 @@ export const ui = {
     pickKidsText: 'Pentru copii',
     sheetNote: 'Se deschide Telegram cu detaliile deja completate. Trimiți mesajul și noi confirmăm.',
     openTelegram: 'Deschide Telegram',
+    // Messages pre-filled in the Telegram chat
+    msgClass: (name: string, day: string, time: string) => `Bună ziua! Vreau să mă înscriu la ${name}, ${day}, ${time}.`,
+    msgTrial: (what: string) => `Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: ${what}.`,
+    msgTrialUnsure: 'Bună ziua! Vreau să vin la prima ședință gratuită. Încă nu știu ce să aleg, mă puteți ajuta?',
+    msgPrice: (what: string) => `Bună ziua! Mă interesează: ${what}.`,
     orCall: 'Sau sună',
     copy: 'Copiază',
     copied: 'Copiat',
@@ -242,6 +247,10 @@ export const ui = {
     pickKidsText: 'Для детей',
     sheetNote: 'Откроется Telegram с уже заполненными деталями. Отправьте сообщение, и мы подтвердим.',
     openTelegram: 'Открыть Telegram',
+    msgClass: (name: string, day: string, time: string) => `Здравствуйте! Хочу записаться: ${name}, ${day}, ${time}.`,
+    msgTrial: (what: string) => `Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: ${what}.`,
+    msgTrialUnsure: 'Здравствуйте! Хочу прийти на первое бесплатное занятие. Пока не знаю, что выбрать, поможете?',
+    msgPrice: (what: string) => `Здравствуйте! Меня интересует: ${what}.`,
     orCall: 'Или позвоните',
     copy: 'Копировать',
     copied: 'Скопировано',
@@ -279,5 +288,5 @@ export const days = {
   ru: { long: ['Воскресенье', 'Понедельник', 'Вторник', 'Среда', 'Четверг', 'Пятница', 'Суббота'], short: ['Вс', 'Пн', 'Вт', 'Ср', 'Чт', 'Пт', 'Сб'] },
 };
 
-// Day codes used in Telegram params (index = JS getDay()).
+// Day codes used in booking params (index = JS getDay()).
 export const dayCodes = ['du', 'lu', 'ma', 'mi', 'jo', 'vi', 'sa'];

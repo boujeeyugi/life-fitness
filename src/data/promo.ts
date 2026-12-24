@@ -2,7 +2,7 @@
 import type { L } from './directions';
 
 export type Offer = {
-  id: string; // Telegram param: promo_{id}
+  id: string; // Booking param: promo_{id}
   months: number; // paid
   free: number; // added for free
   price: number; // MDL

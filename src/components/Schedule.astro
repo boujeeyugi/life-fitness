@@ -4,7 +4,7 @@ import type { Lang } from '../data/directions';
 import { directions, directionById } from '../data/directions';
 import { classById, type ClassGroup } from '../data/classes';
 import { ui, days } from '../data/ui';
-import { sheetFacts, groupOf, slotsOn, slotParam, tgLink, countFor } from '../lib/data';
+import { sheetFacts, groupOf, slotsOn, slotParam, slotLink, countFor } from '../lib/data';
 import { toMinutes } from '../scripts/clock';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
@@ -66,7 +66,7 @@ const groupName = (g: ClassGroup) => (g === 'kids' ? t.kidsTitle : directionById
                       <span class="sched-state" data-state>
                         <span class="meter" aria-hidden="true"><i></i><i></i><i></i></span><span data-state-text></span>
                       </span>
-                      <a class="btn btn-sm btn-dir sched-book" href={tgLink(param)} data-book="class" data-param={param}
+                      <a class="btn btn-sm btn-dir sched-book" href={slotLink(s, lang)} data-book="class" data-param={param}
                         data-title={c.name[lang]} data-facts={sheetFacts(facts)} data-dir={`d-${g}`}
                         aria-label={`${t.book}: ${c.name[lang]}, ${days[lang].long[d]} ${s.time}`}>{t.book}</a>
                     </li>

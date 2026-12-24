@@ -3,7 +3,7 @@
 import type { Lang } from '../data/directions';
 import { classById, type ClassGroup } from '../data/classes';
 import { ui, days } from '../data/ui';
-import { sheetFacts, slotsFor, slotParam, tgLink } from '../lib/data';
+import { sheetFacts, slotsFor, slotParam, slotLink } from '../lib/data';
 interface Props { lang: Lang; group: ClassGroup }
 const { lang, group } = Astro.props;
 const t = ui[lang];
@@ -20,7 +20,7 @@ const week = [1, 2, 3, 4, 5, 6].map((d) => ({ d, items: slots.filter((s) => s.da
             const c = classById[s.classId];
             return (
               <li>
-                <a class="week-slot" href={tgLink(slotParam(s))} data-book="class" data-param={slotParam(s)} data-title={c.name[lang]}
+                <a class="week-slot" href={slotLink(s, lang)} data-book="class" data-param={slotParam(s)} data-title={c.name[lang]}
                   data-dir={`d-${group}`}
                   data-facts={sheetFacts([[t.sheetDay, days[lang].long[d]], [t.sheetTime, s.time], [t.sheetStudio, t.studio(s.studio)]])}>
                   <b class="num">{s.time}</b>

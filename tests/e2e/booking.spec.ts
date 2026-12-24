@@ -1,10 +1,12 @@
-// Booking: every entry point opens the sheet with the right summary and the right Telegram deep link.
+// Booking: every entry point opens the sheet with the right summary and a Telegram link with the right message.
 import { test, expect, type Page } from '@playwright/test';
 import { readFileSync, readdirSync, statSync, writeFileSync, mkdirSync } from 'node:fs';
 import { join } from 'node:path';
 import { blockTelegram, moments } from '../helpers';
 
 const PARAM = /^[A-Za-z0-9_-]{1,64}$/;
+const CHAT = 'https://t.me/+37360044448?text=';
+const message = (href: string | null) => { expect(href!.startsWith(CHAT), href!).toBe(true); return decodeURIComponent(href!.slice(CHAT.length)); };
 const sheet = (page: Page) => page.locator('dialog#booking');
 const go = (page: Page) => page.locator('[data-sheet-go]');
 
@@ -21,11 +23,11 @@ test.beforeEach(async ({ context }) => {
   });
 });
 
-test('every Telegram link in dist has a valid start param; the list goes to .qa/booking-params.json', () => {
+test('every Telegram link in dist has a readable message and a valid param; the list goes to .qa/booking-params.json', () => {
   const files: string[] = [];
   const walk = (d: string) => readdirSync(d).forEach((f) => { const p = join(d, f); statSync(p).isDirectory() ? walk(p) : p.endsWith('.html') && files.push(p); });
   walk('dist');
-  const rows: { page: string; kind: string; param: string; cls: string }[] = [];
+  const rows: { page: string; kind: string; param: string; message: string; cls: string }[] = [];
   for (const f of files) {
     const html = readFileSync(f, 'utf8');
     for (const m of html.matchAll(/<a ([^>]*data-book="([^"]+)"[^>]*)>/g)) {
@@ -33,8 +35,12 @@ test('every Telegram link in dist has a valid start param; the list goes to .qa/
       const param = attrs.match(/data-param="([^"]+)"/)![1];
       const href = attrs.match(/href="([^"]+)"/)![1];
       expect(param, f).toMatch(PARAM);
-      expect(href, f).toBe(`https://t.me/${href.match(/t\.me\/([^?]+)/)![1]}?start=${param}`);
-      rows.push({ page: f.replace(/^dist|index\.html$/g, '') || '/', kind: m[2], param, cls: attrs.match(/class="([^"]+)"/)?.[1] ?? '' });
+      const text = message(href);
+      expect(text, `${f} ${param}`).toMatch(f.startsWith(join('dist', 'ru')) ? /^Здравствуйте! .{10,}[.?]$/ : /^Bună ziua! .{10,}[.?]$/);
+      expect(text, `${f} ${param}`).not.toMatch(/undefined|null|NaN|\[object|<|&/);
+      const time = m[2] === 'class' && param.match(/_(\d\d)(\d\d)$/);
+      if (time) expect(text, `${f} ${param}`).toContain(`${time[1]}:${time[2]}`);
+      rows.push({ page: f.replace(/^dist|index\.html$/g, '') || '/', kind: m[2], param, message: text, cls: attrs.match(/class="([^"]+)"/)?.[1] ?? '' });
     }
   }
   const formats = { class: /^[a-z]+_(lu|ma|mi|jo|vi|sa)_\d{4}$/, trial: /^trial_[a-z-]+$/, plan: /^(abon_[a-z0-9]+(_st)?|viz_\d+|pt_(split)?\d+_n?m|serv_masaj\d+|promo_\d+p\d)$/ } as Record<string, RegExp>;
@@ -48,9 +54,10 @@ async function open(page: Page, selector: string) {
   const a = page.locator(selector).first();
   await a.scrollIntoViewIfNeeded();
   const param = await a.getAttribute('data-param');
+  const href = await a.getAttribute('href');
   await a.click();
   await expect(sheet(page)).toBeVisible();
-  await expect(go(page)).toHaveAttribute('href', new RegExp(`\\?start=${param}$`));
+  await expect(go(page)).toHaveAttribute('href', href!);
   return param!;
 }
 
@@ -118,23 +125,38 @@ test('mobile bar opens the sheet at 390', async ({ browser }) => {
   await expect(bar).toBeVisible();
   await bar.tap();
   await expect(sheet(page)).toBeVisible();
-  await expect(go(page)).toHaveAttribute('href', /\?start=trial_nehotarat$/);
+  await expect(go(page)).toHaveAttribute('href', CHAT + encodeURIComponent('Bună ziua! Vreau să vin la prima ședință gratuită. Încă nu știu ce să aleg, mă puteți ajuta?'));
   await ctx.close();
 });
 
 test('the free-session picker rewrites the link, including "don\'t know yet"', async ({ page }) => {
   await page.goto('/');
   await open(page, '.hero [data-book="trial"]');
-  for (const p of await page.locator('[data-pick]').all()) {
-    const v = await p.getAttribute('data-pick');
+  const seen = new Set<string>();
+  const picks = await page.locator('[data-pick]').all();
+  for (const p of picks) {
+    const href = await p.getAttribute('data-href');
+    seen.add(message(href));
     await p.click();
     await expect(p).toHaveAttribute('aria-pressed', 'true');
-    await expect(go(page)).toHaveAttribute('href', new RegExp(`\\?start=${v}$`));
+    await expect(go(page)).toHaveAttribute('href', href!);
     await expect(page.locator('[data-pick][aria-pressed="true"]')).toHaveCount(1);
   }
+  expect(seen.size).toBe(picks.length);
   await page.locator('[data-pick="trial_nehotarat"]').click();
-  await expect(go(page)).toHaveAttribute('href', /\?start=trial_nehotarat$/);
+  expect(message(await go(page).getAttribute('href'))).toContain('Încă nu știu ce să aleg');
 });
+
+for (const [path, text] of [
+  ['/', 'Bună ziua! Vreau să mă înscriu la Pilates, luni, 09:00.'],
+  ['/ru/', 'Здравствуйте! Хочу записаться: Пилатес, понедельник, 09:00.'],
+]) {
+  test(`${path}: a class booking arrives in Telegram as a full sentence`, async ({ page }) => {
+    await page.goto(path);
+    await open(page, '#day-1 .sched-book');
+    expect(message(await go(page).getAttribute('href'))).toBe(text);
+  });
+}
 
 test('booking_click fires exactly once, with the param, on gtag and fbq', async ({ page, context }) => {
   await page.goto('/');

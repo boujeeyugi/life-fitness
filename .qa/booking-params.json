@@ -3,1692 +3,1974 @@
   "page": "/energie/",
   "kind": "trial",
   "param": "trial_energie",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Energie.",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/energie/",
   "kind": "trial",
   "param": "trial_energie",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Energie.",
   "cls": "btn btn-on"
  },
  {
   "page": "/energie/",
   "kind": "class",
   "param": "circuit_ma_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Circuit Training, marți, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/energie/",
   "kind": "class",
   "param": "box_ma_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Box (adulți), marți, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/energie/",
   "kind": "class",
   "param": "functional_jo_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Functional, joi, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/energie/",
   "kind": "class",
   "param": "interval_jo_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Interval Training, joi, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/energie/",
   "kind": "class",
   "param": "box_jo_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Box (adulți), joi, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/energie/",
   "kind": "class",
   "param": "step_vi_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Step coregrafic, vineri, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/energie/",
   "kind": "plan",
   "param": "abon_12luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 12 luni, Standard, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
   "kind": "plan",
   "param": "abon_12luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 12 luni, Student și 70+, 6 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
   "kind": "plan",
   "param": "abon_6luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 6 luni, Standard, 4 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
   "kind": "plan",
   "param": "abon_6luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 6 luni, Student și 70+, 4 100 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
   "kind": "plan",
   "param": "abon_3luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 3 luni, Standard, 2 600 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
   "kind": "plan",
   "param": "abon_3luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 3 luni, Student și 70+, 2 200 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
   "kind": "plan",
   "param": "abon_1luna",
+  "message": "Bună ziua! Mă interesează: Abonament, 1 lună, Standard, 990 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
   "kind": "plan",
   "param": "abon_1luna_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 1 lună, Student și 70+, 880 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/energie/",
   "kind": "trial",
   "param": "trial_energie",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Energie.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/energie/",
   "kind": "trial",
   "param": "trial_energie",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Energie.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Încă nu știu ce să aleg, mă puteți ajuta?",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Încă nu știu ce să aleg, mă puteți ajuta?",
   "cls": "btn btn-primary"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "pilates_lu_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, luni, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "glutes_lu_1000",
+  "message": "Bună ziua! Vreau să mă înscriu la Glutes, luni, 10:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "taichi_lu_1100",
+  "message": "Bună ziua! Vreau să mă înscriu la Tai Chi, luni, 11:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "fitball_lu_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Fitball Stability, luni, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "yoga_lu_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Yoga, luni, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "totalbody_lu_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Total Body, luni, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "pilates_lu_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, luni, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "pilates_ma_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, marți, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "gymkids_ma_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Gimnastică pentru copii, marți, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "core_ma_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Core Training, marți, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "circuit_ma_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Circuit Training, marți, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "box_ma_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Box (adulți), marți, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "stretching_ma_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Stretching, marți, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "pilates_mi_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, miercuri, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "abs_mi_1000",
+  "message": "Bună ziua! Vreau să mă înscriu la ABS, miercuri, 10:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "taichi_mi_1100",
+  "message": "Bună ziua! Vreau să mă înscriu la Tai Chi, miercuri, 11:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "bodysculpt_mi_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Body Sculpt, miercuri, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "yoga_mi_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Yoga, miercuri, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "upperbody_mi_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Upper Body, miercuri, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "yogalates_mi_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Yogalates, miercuri, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "pilates_jo_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, joi, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "gymkids_jo_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Gimnastică pentru copii, joi, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "functional_jo_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Functional, joi, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "interval_jo_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Interval Training, joi, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "box_jo_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Box (adulți), joi, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "healthyback_jo_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Healthy Back, joi, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "pilates_vi_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, vineri, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "totalbody_vi_1000",
+  "message": "Bună ziua! Vreau să mă înscriu la Total Body, vineri, 10:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "taichi_vi_1100",
+  "message": "Bună ziua! Vreau să mă înscriu la Tai Chi, vineri, 11:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "bodypump_vi_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Body Pump, vineri, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "yoga_vi_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Yoga, vineri, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "step_vi_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Step coregrafic, vineri, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "stretching_vi_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Stretching, vineri, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "class",
   "param": "yoga_sa_1000",
+  "message": "Bună ziua! Vreau să mă înscriu la Yoga, sâmbătă, 10:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "promo_12p2",
+  "message": "Bună ziua! Mă interesează: Ofertă de sărbători, 12 luni + 2 gratis, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "promo_6p1",
+  "message": "Bună ziua! Mă interesează: Ofertă de sărbători, 6 luni + 1 gratis + masaj 30 min, 4 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "promo_3p1",
+  "message": "Bună ziua! Mă interesează: Ofertă de sărbători, 3 luni + 1 gratis, 2 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_12luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 12 luni, Standard, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_12luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 12 luni, Student și 70+, 6 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_6luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 6 luni, Standard, 4 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_6luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 6 luni, Student și 70+, 4 100 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_3luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 3 luni, Standard, 2 600 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_3luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 3 luni, Student și 70+, 2 200 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_1luna",
+  "message": "Bună ziua! Mă interesează: Abonament, 1 lună, Standard, 990 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_1luna_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 1 lună, Student și 70+, 880 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Încă nu știu ce să aleg, mă puteți ajuta?",
   "cls": "text-link price-free"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "abon_vizita",
+  "message": "Bună ziua! Mă interesează: Fără abonament, 1 vizită, 200 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "viz_10",
+  "message": "Bună ziua! Mă interesează: Abonament, 10 vizite, valabil 1 lună, 800 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "viz_20",
+  "message": "Bună ziua! Mă interesează: Abonament, 20 de vizite, valabil 6 luni, 1 700 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "viz_45",
+  "message": "Bună ziua! Mă interesează: Abonament, 45 de vizite, valabil 12 luni, 3 200 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "pt_1_m",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 1 ședință, Cu abonament, 400 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "pt_1_nm",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 1 ședință, Fără abonament, 600 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "pt_5_m",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 5 ședințe, Cu abonament, 1 750 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "pt_5_nm",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 5 ședințe, Fără abonament, 2 050 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "pt_10_m",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 10 ședințe, Cu abonament, 3 500 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "pt_10_nm",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 10 ședințe, Fără abonament, 3 800 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "pt_split10_m",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 10 ședințe Split, Cu abonament, 5 000 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "pt_split10_nm",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 10 ședințe Split, Fără abonament, 5 600 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "serv_masaj30",
+  "message": "Bună ziua! Mă interesează: Servicii suplimentare, Masaj de spate, 30 min, 350 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/",
   "kind": "plan",
   "param": "serv_masaj60",
+  "message": "Bună ziua! Mă interesează: Servicii suplimentare, Masaj general, 60 min, 500 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Life Kids.",
   "cls": "btn btn-ink"
  },
  {
   "page": "/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Încă nu știu ce să aleg, mă puteți ajuta?",
   "cls": "btn btn-primary"
  },
  {
   "page": "/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Încă nu știu ce să aleg, mă puteți ajuta?",
   "cls": "btn btn-primary"
  },
  {
   "page": "/life-kids/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Life Kids.",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/life-kids/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Life Kids.",
   "cls": "btn btn-on"
  },
  {
   "page": "/life-kids/",
   "kind": "class",
   "param": "gymkids_ma_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Gimnastică pentru copii, marți, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/life-kids/",
   "kind": "class",
   "param": "gymkids_jo_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Gimnastică pentru copii, joi, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/life-kids/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Life Kids.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/life-kids/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Life Kids.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/miscare/",
   "kind": "trial",
   "param": "trial_miscare",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Mișcare.",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/miscare/",
   "kind": "trial",
   "param": "trial_miscare",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Mișcare.",
   "cls": "btn btn-on"
  },
  {
   "page": "/miscare/",
   "kind": "class",
   "param": "glutes_lu_1000",
+  "message": "Bună ziua! Vreau să mă înscriu la Glutes, luni, 10:00.",
   "cls": "week-slot"
  },
  {
   "page": "/miscare/",
   "kind": "class",
   "param": "totalbody_lu_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Total Body, luni, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/miscare/",
   "kind": "class",
   "param": "core_ma_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Core Training, marți, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/miscare/",
   "kind": "class",
   "param": "abs_mi_1000",
+  "message": "Bună ziua! Vreau să mă înscriu la ABS, miercuri, 10:00.",
   "cls": "week-slot"
  },
  {
   "page": "/miscare/",
   "kind": "class",
   "param": "bodysculpt_mi_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Body Sculpt, miercuri, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/miscare/",
   "kind": "class",
   "param": "upperbody_mi_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Upper Body, miercuri, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/miscare/",
   "kind": "class",
   "param": "totalbody_vi_1000",
+  "message": "Bună ziua! Vreau să mă înscriu la Total Body, vineri, 10:00.",
   "cls": "week-slot"
  },
  {
   "page": "/miscare/",
   "kind": "class",
   "param": "bodypump_vi_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Body Pump, vineri, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "abon_12luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 12 luni, Standard, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "abon_12luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 12 luni, Student și 70+, 6 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "pt_1_m",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 1 ședință, Cu abonament, 400 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "pt_1_nm",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 1 ședință, Fără abonament, 600 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "pt_5_m",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 5 ședințe, Cu abonament, 1 750 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "pt_5_nm",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 5 ședințe, Fără abonament, 2 050 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "pt_10_m",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 10 ședințe, Cu abonament, 3 500 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "pt_10_nm",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 10 ședințe, Fără abonament, 3 800 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "pt_split10_m",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 10 ședințe Split, Cu abonament, 5 000 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/miscare/",
   "kind": "plan",
   "param": "pt_split10_nm",
+  "message": "Bună ziua! Mă interesează: Antrenament personal, 10 ședințe Split, Fără abonament, 5 600 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/miscare/",
   "kind": "trial",
   "param": "trial_miscare",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Mișcare.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/miscare/",
   "kind": "trial",
   "param": "trial_miscare",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Mișcare.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "trial",
   "param": "trial_miscare",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Движение.",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "trial",
   "param": "trial_miscare",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Движение.",
   "cls": "btn btn-on"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "class",
   "param": "glutes_lu_1000",
+  "message": "Здравствуйте! Хочу записаться: Glutes, понедельник, 10:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "class",
   "param": "totalbody_lu_1900",
+  "message": "Здравствуйте! Хочу записаться: Total Body, понедельник, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "class",
   "param": "core_ma_1800",
+  "message": "Здравствуйте! Хочу записаться: Core Training, вторник, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "class",
   "param": "abs_mi_1000",
+  "message": "Здравствуйте! Хочу записаться: ABS, среда, 10:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "class",
   "param": "bodysculpt_mi_1800",
+  "message": "Здравствуйте! Хочу записаться: Body Sculpt, среда, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "class",
   "param": "upperbody_mi_1900",
+  "message": "Здравствуйте! Хочу записаться: Upper Body, среда, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "class",
   "param": "totalbody_vi_1000",
+  "message": "Здравствуйте! Хочу записаться: Total Body, пятница, 10:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "class",
   "param": "bodypump_vi_1800",
+  "message": "Здравствуйте! Хочу записаться: Body Pump, пятница, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "abon_12luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 12 месяцев, Стандарт, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "abon_12luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 12 месяцев, Студенты и 70+, 6 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "pt_1_m",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 1 занятие, С абонементом, 400 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "pt_1_nm",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 1 занятие, Без абонемента, 600 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "pt_5_m",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 5 занятий, С абонементом, 1 750 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "pt_5_nm",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 5 занятий, Без абонемента, 2 050 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "pt_10_m",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 10 занятий, С абонементом, 3 500 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "pt_10_nm",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 10 занятий, Без абонемента, 3 800 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "pt_split10_m",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 10 занятий Split, С абонементом, 5 000 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "plan",
   "param": "pt_split10_nm",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 10 занятий Split, Без абонемента, 5 600 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "trial",
   "param": "trial_miscare",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Движение.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/dvizhenie/",
   "kind": "trial",
   "param": "trial_miscare",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Движение.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/energiya/",
   "kind": "trial",
   "param": "trial_energie",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Энергия.",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "trial",
   "param": "trial_energie",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Энергия.",
   "cls": "btn btn-on"
  },
  {
   "page": "/ru/energiya/",
   "kind": "class",
   "param": "circuit_ma_1900",
+  "message": "Здравствуйте! Хочу записаться: Circuit Training, вторник, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/energiya/",
   "kind": "class",
   "param": "box_ma_2000",
+  "message": "Здравствуйте! Хочу записаться: Бокс для взрослых, вторник, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/energiya/",
   "kind": "class",
   "param": "functional_jo_1800",
+  "message": "Здравствуйте! Хочу записаться: Functional, четверг, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/energiya/",
   "kind": "class",
   "param": "interval_jo_1900",
+  "message": "Здравствуйте! Хочу записаться: Interval Training, четверг, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/energiya/",
   "kind": "class",
   "param": "box_jo_2000",
+  "message": "Здравствуйте! Хочу записаться: Бокс для взрослых, четверг, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/energiya/",
   "kind": "class",
   "param": "step_vi_1900",
+  "message": "Здравствуйте! Хочу записаться: Степ-аэробика, пятница, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/energiya/",
   "kind": "plan",
   "param": "abon_12luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 12 месяцев, Стандарт, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "plan",
   "param": "abon_12luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 12 месяцев, Студенты и 70+, 6 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "plan",
   "param": "abon_6luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 6 месяцев, Стандарт, 4 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "plan",
   "param": "abon_6luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 6 месяцев, Студенты и 70+, 4 100 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "plan",
   "param": "abon_3luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 3 месяца, Стандарт, 2 600 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "plan",
   "param": "abon_3luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 3 месяца, Студенты и 70+, 2 200 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "plan",
   "param": "abon_1luna",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 1 месяц, Стандарт, 990 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "plan",
   "param": "abon_1luna_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 1 месяц, Студенты и 70+, 880 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/energiya/",
   "kind": "trial",
   "param": "trial_energie",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Энергия.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/energiya/",
   "kind": "trial",
   "param": "trial_energie",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Энергия.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "trial",
   "param": "trial_stare-de-bine",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Гармония.",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "trial",
   "param": "trial_stare-de-bine",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Гармония.",
   "cls": "btn btn-on"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "pilates_lu_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, понедельник, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "taichi_lu_1100",
+  "message": "Здравствуйте! Хочу записаться: Тай-чи, понедельник, 11:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "fitball_lu_1800",
+  "message": "Здравствуйте! Хочу записаться: Фитбол, понедельник, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "yoga_lu_1900",
+  "message": "Здравствуйте! Хочу записаться: Йога, понедельник, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "pilates_lu_2000",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, понедельник, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "pilates_ma_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, вторник, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "stretching_ma_2000",
+  "message": "Здравствуйте! Хочу записаться: Стретчинг, вторник, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "pilates_mi_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, среда, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "taichi_mi_1100",
+  "message": "Здравствуйте! Хочу записаться: Тай-чи, среда, 11:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "yoga_mi_1900",
+  "message": "Здравствуйте! Хочу записаться: Йога, среда, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "yogalates_mi_2000",
+  "message": "Здравствуйте! Хочу записаться: Йогалатес, среда, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "pilates_jo_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, четверг, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "healthyback_jo_2000",
+  "message": "Здравствуйте! Хочу записаться: Здоровая спина, четверг, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "pilates_vi_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, пятница, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "taichi_vi_1100",
+  "message": "Здравствуйте! Хочу записаться: Тай-чи, пятница, 11:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "yoga_vi_1900",
+  "message": "Здравствуйте! Хочу записаться: Йога, пятница, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "stretching_vi_2000",
+  "message": "Здравствуйте! Хочу записаться: Стретчинг, пятница, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "class",
   "param": "yoga_sa_1000",
+  "message": "Здравствуйте! Хочу записаться: Йога, суббота, 10:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "plan",
   "param": "abon_12luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 12 месяцев, Стандарт, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "plan",
   "param": "abon_12luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 12 месяцев, Студенты и 70+, 6 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "plan",
   "param": "abon_6luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 6 месяцев, Стандарт, 4 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "plan",
   "param": "abon_6luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 6 месяцев, Студенты и 70+, 4 100 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "plan",
   "param": "abon_3luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 3 месяца, Стандарт, 2 600 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "plan",
   "param": "abon_3luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 3 месяца, Студенты и 70+, 2 200 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "plan",
   "param": "abon_1luna",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 1 месяц, Стандарт, 990 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "plan",
   "param": "abon_1luna_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 1 месяц, Студенты и 70+, 880 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "trial",
   "param": "trial_stare-de-bine",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Гармония.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/garmoniya/",
   "kind": "trial",
   "param": "trial_stare-de-bine",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Гармония.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Пока не знаю, что выбрать, поможете?",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/ru/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Пока не знаю, что выбрать, поможете?",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "pilates_lu_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, понедельник, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "glutes_lu_1000",
+  "message": "Здравствуйте! Хочу записаться: Glutes, понедельник, 10:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "taichi_lu_1100",
+  "message": "Здравствуйте! Хочу записаться: Тай-чи, понедельник, 11:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "fitball_lu_1800",
+  "message": "Здравствуйте! Хочу записаться: Фитбол, понедельник, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "yoga_lu_1900",
+  "message": "Здравствуйте! Хочу записаться: Йога, понедельник, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "totalbody_lu_1900",
+  "message": "Здравствуйте! Хочу записаться: Total Body, понедельник, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "pilates_lu_2000",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, понедельник, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "pilates_ma_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, вторник, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "gymkids_ma_1800",
+  "message": "Здравствуйте! Хочу записаться: Детская гимнастика, вторник, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "core_ma_1800",
+  "message": "Здравствуйте! Хочу записаться: Core Training, вторник, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "circuit_ma_1900",
+  "message": "Здравствуйте! Хочу записаться: Circuit Training, вторник, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "box_ma_2000",
+  "message": "Здравствуйте! Хочу записаться: Бокс для взрослых, вторник, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "stretching_ma_2000",
+  "message": "Здравствуйте! Хочу записаться: Стретчинг, вторник, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "pilates_mi_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, среда, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "abs_mi_1000",
+  "message": "Здравствуйте! Хочу записаться: ABS, среда, 10:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "taichi_mi_1100",
+  "message": "Здравствуйте! Хочу записаться: Тай-чи, среда, 11:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "bodysculpt_mi_1800",
+  "message": "Здравствуйте! Хочу записаться: Body Sculpt, среда, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "yoga_mi_1900",
+  "message": "Здравствуйте! Хочу записаться: Йога, среда, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "upperbody_mi_1900",
+  "message": "Здравствуйте! Хочу записаться: Upper Body, среда, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "yogalates_mi_2000",
+  "message": "Здравствуйте! Хочу записаться: Йогалатес, среда, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "pilates_jo_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, четверг, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "gymkids_jo_1800",
+  "message": "Здравствуйте! Хочу записаться: Детская гимнастика, четверг, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "functional_jo_1800",
+  "message": "Здравствуйте! Хочу записаться: Functional, четверг, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "interval_jo_1900",
+  "message": "Здравствуйте! Хочу записаться: Interval Training, четверг, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "box_jo_2000",
+  "message": "Здравствуйте! Хочу записаться: Бокс для взрослых, четверг, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "healthyback_jo_2000",
+  "message": "Здравствуйте! Хочу записаться: Здоровая спина, четверг, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "pilates_vi_0900",
+  "message": "Здравствуйте! Хочу записаться: Пилатес, пятница, 09:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "totalbody_vi_1000",
+  "message": "Здравствуйте! Хочу записаться: Total Body, пятница, 10:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "taichi_vi_1100",
+  "message": "Здравствуйте! Хочу записаться: Тай-чи, пятница, 11:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "bodypump_vi_1800",
+  "message": "Здравствуйте! Хочу записаться: Body Pump, пятница, 18:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "yoga_vi_1900",
+  "message": "Здравствуйте! Хочу записаться: Йога, пятница, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "step_vi_1900",
+  "message": "Здравствуйте! Хочу записаться: Степ-аэробика, пятница, 19:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "stretching_vi_2000",
+  "message": "Здравствуйте! Хочу записаться: Стретчинг, пятница, 20:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "class",
   "param": "yoga_sa_1000",
+  "message": "Здравствуйте! Хочу записаться: Йога, суббота, 10:00.",
   "cls": "btn btn-sm btn-dir sched-book"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "promo_12p2",
+  "message": "Здравствуйте! Меня интересует: Праздничное предложение, 12 месяцев + 2 бесплатно, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "promo_6p1",
+  "message": "Здравствуйте! Меня интересует: Праздничное предложение, 6 месяцев + 1 бесплатно + массаж 30 мин, 4 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "promo_3p1",
+  "message": "Здравствуйте! Меня интересует: Праздничное предложение, 3 месяца + 1 бесплатно, 2 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_12luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 12 месяцев, Стандарт, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_12luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 12 месяцев, Студенты и 70+, 6 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_6luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 6 месяцев, Стандарт, 4 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_6luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 6 месяцев, Студенты и 70+, 4 100 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_3luni",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 3 месяца, Стандарт, 2 600 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_3luni_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 3 месяца, Студенты и 70+, 2 200 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_1luna",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 1 месяц, Стандарт, 990 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_1luna_st",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 1 месяц, Студенты и 70+, 880 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/ru/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Пока не знаю, что выбрать, поможете?",
   "cls": "text-link price-free"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "abon_vizita",
+  "message": "Здравствуйте! Меня интересует: Без абонемента, 1 посещение, 200 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "viz_10",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 10 посещений, на 1 месяц, 800 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "viz_20",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 20 посещений, на 6 месяцев, 1 700 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "viz_45",
+  "message": "Здравствуйте! Меня интересует: Абонемент, 45 посещений, на 12 месяцев, 3 200 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "pt_1_m",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 1 занятие, С абонементом, 400 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "pt_1_nm",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 1 занятие, Без абонемента, 600 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "pt_5_m",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 5 занятий, С абонементом, 1 750 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "pt_5_nm",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 5 занятий, Без абонемента, 2 050 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "pt_10_m",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 10 занятий, С абонементом, 3 500 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "pt_10_nm",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 10 занятий, Без абонемента, 3 800 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "pt_split10_m",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 10 занятий Split, С абонементом, 5 000 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "pt_split10_nm",
+  "message": "Здравствуйте! Меня интересует: Персональная тренировка, 10 занятий Split, Без абонемента, 5 600 MDL.",
   "cls": "btn btn-ghost btn-sm num"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "serv_masaj30",
+  "message": "Здравствуйте! Меня интересует: Дополнительные услуги, Массаж спины, 30 мин, 350 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/ru/",
   "kind": "plan",
   "param": "serv_masaj60",
+  "message": "Здравствуйте! Меня интересует: Дополнительные услуги, Общий массаж, 60 мин, 500 MDL.",
   "cls": "btn btn-ghost btn-sm"
  },
  {
   "page": "/ru/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Life Kids.",
   "cls": "btn btn-ink"
  },
  {
   "page": "/ru/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Пока не знаю, что выбрать, поможете?",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/",
   "kind": "trial",
   "param": "trial_nehotarat",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Пока не знаю, что выбрать, поможете?",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/life-kids/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Life Kids.",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/ru/life-kids/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Life Kids.",
   "cls": "btn btn-on"
  },
  {
   "page": "/ru/life-kids/",
   "kind": "class",
   "param": "gymkids_ma_1800",
+  "message": "Здравствуйте! Хочу записаться: Детская гимнастика, вторник, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/life-kids/",
   "kind": "class",
   "param": "gymkids_jo_1800",
+  "message": "Здравствуйте! Хочу записаться: Детская гимнастика, четверг, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/ru/life-kids/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Life Kids.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/ru/life-kids/",
   "kind": "trial",
   "param": "trial_kids",
+  "message": "Здравствуйте! Хочу прийти на первое бесплатное занятие. Меня интересует: Life Kids.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "trial",
   "param": "trial_stare-de-bine",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Stare de bine.",
   "cls": "btn btn-primary btn-sm header-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "trial",
   "param": "trial_stare-de-bine",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Stare de bine.",
   "cls": "btn btn-on"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "pilates_lu_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, luni, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "taichi_lu_1100",
+  "message": "Bună ziua! Vreau să mă înscriu la Tai Chi, luni, 11:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "fitball_lu_1800",
+  "message": "Bună ziua! Vreau să mă înscriu la Fitball Stability, luni, 18:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "yoga_lu_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Yoga, luni, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "pilates_lu_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, luni, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "pilates_ma_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, marți, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "stretching_ma_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Stretching, marți, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "pilates_mi_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, miercuri, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "taichi_mi_1100",
+  "message": "Bună ziua! Vreau să mă înscriu la Tai Chi, miercuri, 11:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "yoga_mi_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Yoga, miercuri, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "yogalates_mi_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Yogalates, miercuri, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "pilates_jo_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, joi, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "healthyback_jo_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Healthy Back, joi, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "pilates_vi_0900",
+  "message": "Bună ziua! Vreau să mă înscriu la Pilates, vineri, 09:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "taichi_vi_1100",
+  "message": "Bună ziua! Vreau să mă înscriu la Tai Chi, vineri, 11:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "yoga_vi_1900",
+  "message": "Bună ziua! Vreau să mă înscriu la Yoga, vineri, 19:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "stretching_vi_2000",
+  "message": "Bună ziua! Vreau să mă înscriu la Stretching, vineri, 20:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "class",
   "param": "yoga_sa_1000",
+  "message": "Bună ziua! Vreau să mă înscriu la Yoga, sâmbătă, 10:00.",
   "cls": "week-slot"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "plan",
   "param": "abon_12luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 12 luni, Standard, 7 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "plan",
   "param": "abon_12luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 12 luni, Student și 70+, 6 500 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "plan",
   "param": "abon_6luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 6 luni, Standard, 4 700 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "plan",
   "param": "abon_6luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 6 luni, Student și 70+, 4 100 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "plan",
   "param": "abon_3luni",
+  "message": "Bună ziua! Mă interesează: Abonament, 3 luni, Standard, 2 600 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "plan",
   "param": "abon_3luni_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 3 luni, Student și 70+, 2 200 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "plan",
   "param": "abon_1luna",
+  "message": "Bună ziua! Mă interesează: Abonament, 1 lună, Standard, 990 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "plan",
   "param": "abon_1luna_st",
+  "message": "Bună ziua! Mă interesează: Abonament, 1 lună, Student și 70+, 880 MDL.",
   "cls": "btn btn-ghost plan-cta"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "trial",
   "param": "trial_stare-de-bine",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Stare de bine.",
   "cls": "btn btn-primary"
  },
  {
   "page": "/stare-de-bine/",
   "kind": "trial",
   "param": "trial_stare-de-bine",
+  "message": "Bună ziua! Vreau să vin la prima ședință gratuită. Mă interesează: Stare de bine.",
   "cls": "btn btn-primary"
  }
 ]

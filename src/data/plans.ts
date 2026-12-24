@@ -1,6 +1,6 @@
 // Official price list, updated 30.08.2026. All prices in MDL. Each price is typed here once; per-month values are computed.
 export type Plan = {
-  id: string; // Telegram param: abon_{id}, abon_{id}_st for the reduced price
+  id: string; // Booking param: abon_{id}, abon_{id}_st for the reduced price
   months: number | null; // null = a single visit
   price: number;
   priceReduced: number | null; // student / 70+
@@ -15,7 +15,7 @@ export const plans: Plan[] = [
   { id: 'vizita', months: null, price: 200, priceReduced: null },
 ];
 
-// Memberships with a number of visits. Telegram param: viz_{visits}
+// Memberships with a number of visits. Booking param: viz_{visits}
 export type VisitPack = { visits: number; months: number; price: number };
 
 export const visitPacks: VisitPack[] = [

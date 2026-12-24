@@ -14,7 +14,7 @@ const single = plans.find((p) => p.id === 'vizita')!;
 <div class="price-block" id="vizite">
   <h3 class="h3">{t.visitsTitle}</h3>
   <ul class="price-list">
-    <PriceRow lang={lang} name={t.visits(1)} price={single.price} book={{ param: planParam(single.id), kind: t.plansTitle }}>
+    <PriceRow lang={lang} name={t.visits(1)} price={single.price} book={{ param: planParam(single.id), kind: t.nonMember }}>
       <TrialButton lang={lang} label={t.freeFirst} class="text-link price-free" />
     </PriceRow>
     {visitPacks.map((v) => (

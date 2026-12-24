@@ -2,10 +2,9 @@
 export const site = {
   name: 'Life Fitness',
   url: 'https://lifefitness.md',
-  // Telegram bot username without "@". Booking links go to https://t.me/{telegramBot}?start={param}
-  telegramBot: 'lifefitness_md_bot',
-  // Placeholder until the owner confirms the real bot. While false, the handle is shown as "de completat".
-  telegramBotConfirmed: false,
+  // Telegram chat that receives bookings: a phone number as "+373…", or a username without "@".
+  // The account must exist and be findable by its number (Telegram > Settings > Privacy > Phone number).
+  telegram: '+37360044448',
   phone: '060 044 448',
   phoneHref: '+37360044448',
   email: 'life.fitness.new@gmail.com',

@@ -4,15 +4,15 @@ import type { Lang } from '../data/directions';
 import { directions } from '../data/directions';
 import { ui } from '../data/ui';
 import { site } from '../data/site';
-import { tgLink, trialParam } from '../lib/data';
+import { trialLink, trialParam } from '../lib/data';
 import Icon from './Icon.astro';
 interface Props { lang: Lang }
 const { lang } = Astro.props;
 const t = ui[lang];
 const picks = [
-  ...directions.map((d) => ({ cls: `d-${d.id}`, param: trialParam(d.param), name: d.word[lang], text: d.subtitle[lang], icon: d.icon })),
-  { cls: 'd-kids', param: trialParam('kids'), name: t.pickKids, text: t.pickKidsText, icon: 'kids' as const },
-  { cls: 'd-none', param: trialParam('nehotarat'), name: t.pickUnsure, text: t.pickUnsureText, icon: null },
+  ...directions.map((d) => ({ cls: `d-${d.id}`, what: d.param, name: d.word[lang], text: d.subtitle[lang], icon: d.icon })),
+  { cls: 'd-kids', what: 'kids', name: t.pickKids, text: t.pickKidsText, icon: 'kids' as const },
+  { cls: 'd-none', what: 'nehotarat', name: t.pickUnsure, text: t.pickUnsureText, icon: null },
 ];
 ---
 <dialog class="sheet" id="booking" aria-labelledby="sheet-title"
@@ -28,7 +28,7 @@ const picks = [
       <legend>{t.sheetPick}</legend>
       <div class="pick-list">
         {picks.map((p) => (
-          <button type="button" class:list={['pick', p.cls]} data-pick={p.param} aria-pressed="false">
+          <button type="button" class:list={['pick', p.cls]} data-pick={trialParam(p.what)} data-href={trialLink(p.what, lang)} aria-pressed="false">
             <span class="pick-mark">{p.icon && <Icon name={p.icon} size={22} />}</span>
             <span class="pick-name">{p.name}</span>
             <span class="pick-text">{p.text}</span>
@@ -37,7 +37,7 @@ const picks = [
       </div>
     </fieldset>
     <p class="sheet-note">{t.sheetNote}</p>
-    <a class="btn btn-primary sheet-go" href={tgLink(trialParam('nehotarat'))} target="_blank" rel="noopener" data-sheet-go data-tg-base={tgLink('')}>
+    <a class="btn btn-primary sheet-go" href={trialLink('nehotarat', lang)} target="_blank" rel="noopener" data-sheet-go>
       <Icon name="telegram" size={20} /><span>{t.openTelegram}</span>
     </a>
     <div class="sheet-call">

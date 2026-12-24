@@ -36,7 +36,7 @@ const list = plans.flatMap((p) => (p.months && (!only || only.includes(p.id)) ? 
               <div class={x.cls}>
                 <p class="plan-price"><b class="display num">{formatMDL(x.price)}</b> <span>MDL</span></p>
                 {p.months > 1 && <p class="plan-month num">{t.perMonth(formatMDL(perMonth(x.price, p.months)))}</p>}
-                <a class="btn btn-ghost plan-cta" {...bookPrice(planParam(p.id, x.reduced), t.sheetTitlePlan, name, [[t.tariff, x.tariff], [t.sheetPrice, `${formatMDL(x.price)} MDL`]])}>
+                <a class="btn btn-ghost plan-cta" {...bookPrice(lang, planParam(p.id, x.reduced), t.sheetTitlePlan, name, [[t.tariff, x.tariff], [t.sheetPrice, `${formatMDL(x.price)} MDL`]])}>
                   {t.choose} <span class="sr-only">{name}</span>
                 </a>
               </div>

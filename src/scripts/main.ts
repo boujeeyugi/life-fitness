@@ -60,15 +60,15 @@ if (sheet && typeof sheet.showModal === 'function') {
   const facts = $<HTMLDListElement>('[data-sheet-facts]');
   const pick = $<HTMLFieldSetElement>('[data-sheet-pick]');
   const go = $<HTMLAnchorElement>('[data-sheet-go]');
-  const base = go.dataset.tgBase!;
   const picks = [...sheet.querySelectorAll<HTMLButtonElement>('[data-pick]')];
 
-  const setParam = (param: string) => {
-    go.href = base + param;
+  // `href` is the Telegram chat with this choice's message already typed.
+  const setParam = (param: string, href: string) => {
+    go.setAttribute('href', href);
     go.dataset.param = param;
     picks.forEach((p) => p.setAttribute('aria-pressed', String(p.dataset.pick === param)));
   };
-  picks.forEach((p) => p.addEventListener('click', () => setParam(p.dataset.pick!)));
+  picks.forEach((p) => p.addEventListener('click', () => setParam(p.dataset.pick!, p.dataset.href!)));
 
   document.addEventListener('click', (e) => {
     const a = (e.target as Element).closest<HTMLAnchorElement>('a[data-book]');
@@ -90,7 +90,7 @@ if (sheet && typeof sheet.showModal === 'function') {
     }));
     facts.hidden = rows.length === 0;
     pick.hidden = type !== 'trial';
-    setParam(param);
+    setParam(param, a.getAttribute('href')!);
     sheet.showModal();
     (type === 'trial' ? sheet.querySelector<HTMLButtonElement>('[aria-pressed="true"]') ?? go : go).focus();
   });

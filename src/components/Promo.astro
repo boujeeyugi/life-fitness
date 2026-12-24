@@ -27,7 +27,7 @@ const t = ui[lang];
             <p class="promo-what">{what}</p>
             <p class="plan-price"><b class="display num">{formatMDL(o.price)}</b> <span>MDL</span></p>
             <p class="plan-month num">{t.perMonth(formatMDL(perMonth(o.price, o.months + o.free)))}</p>
-            <a class="btn btn-ghost plan-cta" {...bookPrice(promoParam(o.id), promo.title[lang], what, [[t.sheetPrice, `${formatMDL(o.price)} MDL`]])}>
+            <a class="btn btn-ghost plan-cta" {...bookPrice(lang, promoParam(o.id), promo.title[lang], what, [[t.sheetPrice, `${formatMDL(o.price)} MDL`]])}>
               {t.choose} <span class="sr-only">{what}</span>
             </a>
           </li>

@@ -23,7 +23,7 @@ const t = ui[lang];
             <th scope="row">{name}</th>
             {[{ member: true, price: x.member, who: t.member }, { member: false, price: x.nonMember, who: t.nonMember }].map((c) => (
               <td>
-                <a class="btn btn-ghost btn-sm num" {...bookPrice(trainingParam(x.id, c.member), t.training, name, [[t.tariff, c.who], [t.sheetPrice, `${formatMDL(c.price)} MDL`]])}>
+                <a class="btn btn-ghost btn-sm num" {...bookPrice(lang, trainingParam(x.id, c.member), t.training, name, [[t.tariff, c.who], [t.sheetPrice, `${formatMDL(c.price)} MDL`]])}>
                   <span class="sr-only">{t.choose} {name}, {c.who}: </span>{formatMDL(c.price)}<span class="sr-only"> MDL</span>
                 </a>
               </td>

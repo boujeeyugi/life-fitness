@@ -18,7 +18,7 @@ Adults in Chișinău, Moldova, mostly on a phone, arriving from Instagram, Googl
 
 ## Product Purpose
 
-The website of Life Fitness, a gym in Chișinău. Its single job: get a visitor to book a **free first session** or a **specific class** via Telegram. Success = a `booking_click` (Telegram open with a prefilled `start` param). v1 is a pitch build shown to the owner; it must look finished and be easy to change (content lives in data files).
+The website of Life Fitness, a gym in Chișinău. Its single job: get a visitor to book a **free first session** or a **specific class** via Telegram. Success = a `booking_click` (Telegram open with the message already typed). v1 is a pitch build shown to the owner; it must look finished and be easy to change (content lives in data files).
 
 ## Positioning
 
@@ -28,17 +28,17 @@ A neighborhood gym with the full spread under one roof: strength floor (20+ mach
 
 - Current site lifefitness.md (WordPress/Elementor, Romanian only, slow): reuse content, not structure or design.
 - Weekly schedule from the gym poster (two studios: Sala 1, Sala 3; no group classes on Sunday). Times in Europe/Chisinau.
-- Booking happens in Telegram via a bot (`lifefitness_md_bot` placeholder; bot out of scope). Phone is the fallback.
+- Booking happens in a Telegram chat with the gym's number; the message is prefilled and the visitor sends it. No bot. Phone is the fallback.
 - Prices in MDL.
 
 ## Capabilities and Constraints
 
 - Pages: home RO `/`, RU `/ru/`; one page per direction in both languages; Life Kids in both languages. Schedule, memberships, contact are home sections.
 - All copy in typed data files; computed values (counts, next class, price per month, times per week) derived from data.
-- Telegram deep link `https://t.me/{BOT}?start={param}`, param ≤64 chars `[A-Za-z0-9_-]`.
+- Telegram link `https://t.me/{phone or username}?text={message}`; analytics param ≤64 chars `[A-Za-z0-9_-]`.
 - Optional GA4 / Meta Pixel via env vars.
 - Lighthouse mobile: Perf ≥95, A11y ≥95, LCP <2.0s, CLS <0.05.
-- **Unknown, must stay visible placeholders:** opening hours, real photos, real bot name.
+- **Unknown, must stay visible placeholders:** opening hours, real photos.
 - Removable "DEMO / v1 for review" ribbon via one config flag.
 
 ## Brand Commitments

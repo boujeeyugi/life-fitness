@@ -3,7 +3,7 @@ import type { DirectionId, L } from './directions';
 export type ClassGroup = DirectionId | 'kids';
 
 export type GymClass = {
-  id: string; // used in Telegram params, letters only
+  id: string; // used in booking params, letters only
   name: L;
   group: ClassGroup;
   intensity: 1 | 2 | 3;

@@ -25,7 +25,7 @@ const home = pathFor(lang, 'home');
     </div>
     <dl class="band-facts">
       <div><dt>{t.phone}</dt><dd><a href={`tel:${site.phoneHref}`} class="num">{site.phone}</a></dd></div>
-      <div><dt>Telegram</dt><dd><a href={`https://t.me/${site.telegramBot}`}>{site.telegramBotConfirmed ? `@${site.telegramBot}` : <span class="placeholder">Bot: {t.tbd}</span>}</a></dd></div>
+      <div><dt>Telegram</dt><dd><a class="num" href={`https://t.me/${site.telegram}`}>{site.telegram.startsWith('+') ? site.phone : `@${site.telegram}`}</a></dd></div>
       <div><dt>Instagram</dt><dd><a class="with-icon" href={site.instagram} target="_blank" rel="noopener"><Icon name="instagram" size={20} />{site.instagramHandle}</a></dd></div>
       <div><dt>{t.email}</dt><dd><a href={`mailto:${site.email}`}>{site.email}</a></dd></div>
       <div><dt>{t.address}</dt><dd>{site.street[lang]}, {site.city[lang]}<br /><a href={site.mapsUrl} target="_blank" rel="noopener">{t.openMaps}</a></dd></div>

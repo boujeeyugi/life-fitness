@@ -49,7 +49,7 @@ All content is data in `src/data/*.ts`. Pages compute counts, "times per week", 
 
 | File | What it holds |
 |---|---|
-| `site.ts` | Bot username, `telegramBotConfirmed`, phone, email, address, map link, Instagram, `hours`, `demo` ribbon flag, class length |
+| `site.ts` | `telegram` (where bookings go: phone as `+373…` or a username without `@`), phone, email, address, map link, Instagram, `hours`, `demo` ribbon flag, class length |
 | `schedule.ts` | The weekly timetable (day, time, class id) |
 | `classes.ts` | Class names, descriptions, intensity, direction |
 | `directions.ts` | The three lanes plus Kids: words, subtitles, intro, extras, plans shown |
@@ -64,13 +64,13 @@ All content is data in `src/data/*.ts`. Pages compute counts, "times per week", 
 | `seo.ts` | Page titles and descriptions |
 | `ui.ts` | Interface strings in RO and RU |
 
-Telegram links are `https://t.me/{telegramBot}?start={param}`. Parameters are at most 64 characters of `A-Z a-z 0-9 _ -`; they are built and checked in `src/lib/`, and the build fails on a bad one.
+Booking links are `https://t.me/{telegram}?text={message}`: Telegram opens a chat with the gym and the message is already typed; the visitor presses Send. The message wording is in `ui.ts` (`msgClass`, `msgTrial`, `msgTrialUnsure`, `msgPrice`), the links are built in `src/lib/data.ts`. Each booking also has a short parameter (`data-param`, at most 64 characters of `A-Z a-z 0-9 _ -`), sent with the `booking_click` analytics event; the build fails on a bad one.
 
 The promo disappears by itself after `endsAt` (last day included, Chișinău time), even if the site isn't rebuilt. While `endsAt` is `null` it stays until you set `active: false` and rebuild.
 
 ### Before launch
 
-1. **Bot:** set `telegramBot` to the real username and `telegramBotConfirmed: true`. Until then the handle shows as a visible "de completat / будет добавлено" placeholder.
+1. **Telegram:** the number in `telegram` (`site.ts`) needs a Telegram account that anyone can find by number (Settings → Privacy → Phone Number). Test a booking from a phone that doesn't have the number saved. If the gym gets a username, put it there instead.
 2. **Hours and promo end date:** fill `hours` in `site.ts` (both languages; while `null`, the site shows a dashed placeholder) and `endsAt` in `promo.ts`.
 3. **Photos:** the images in `src/assets/photos/` are Unsplash stock (sources in `photos.ts`). Replace them with real photos of the gym under the same file names, or update the imports.
 4. **Unconfirmed data:** check the trainer to direction mapping, the Kids prices and ages, the kids box and stretching times, and the 60 minute class length.
