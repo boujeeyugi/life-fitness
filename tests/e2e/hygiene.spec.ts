@@ -1,6 +1,7 @@
 // Page hygiene on all ten pages: console, network, images, links, accessibility, language leakage, placeholders.
 import { test, expect } from '@playwright/test';
 import AxeBuilder from '@axe-core/playwright';
+import { readFileSync, existsSync } from 'node:fs';
 import { pages, watch, settle, blockTelegram } from '../helpers';
 
 const CYR = /[А-яЁё]/;
@@ -76,6 +77,24 @@ test('every internal link resolves', async ({ page, request }) => {
   for (const h of hrefs) { const r = await request.get(h); if (r.status() >= 400) bad.push(`${r.status()} ${h}`); }
   expect(bad).toEqual([]);
   expect(hrefs.size).toBeGreaterThan(9);
+});
+
+// Cloudflare applies public/_redirects only after deploy, so here we check the rules against the built site.
+test('old-site redirects lead to real pages and never hide one', () => {
+  const rules = readFileSync('public/_redirects', 'utf8').split('\n').filter((l) => l && !l.startsWith('#')).map((l) => l.split(' '));
+  const bad: string[] = [];
+  const seen = new Set<string>();
+  for (const [from, to, code, ...rest] of rules) {
+    const [path, id] = to.split('#');
+    const file = `dist${path}index.html`;
+    if (code !== '301' || rest.length || seen.has(from)) bad.push(`malformed or repeated: ${from}`);
+    seen.add(from);
+    if (!existsSync(file)) bad.push(`${from}: no page ${path}`);
+    else if (id && !readFileSync(file, 'utf8').includes(`id="${id}"`)) bad.push(`${from}: no #${id} on ${path}`);
+    if (existsSync(`dist${from.replace(/\/?\*?$/, '')}`)) bad.push(`${from}: hides a real page`);
+  }
+  expect(bad).toEqual([]);
+  expect(rules.length).toBeGreaterThan(40);
 });
 
 test('placeholders for unknown facts stay visible and look like placeholders', async ({ page }) => {
